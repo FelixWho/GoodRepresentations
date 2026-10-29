@@ -25,7 +25,7 @@ def plot_training(directory):
     for n in batch_sizes:
         selected = [run for run in runs if run["model"]["n"] == n]
         d = selected[0]["model"]["d"]
-        fig, axes = plt.subplots(2, 3, figsize=(13, 7.5), layout="constrained")
+        fig, axes = plt.subplots(2, 3, figsize=(15, 9), layout="constrained")
         for method in ["random", "spectral"]:
             group = [run for run in selected if run["method"] == method]
             if not group:
@@ -50,29 +50,42 @@ def plot_training(directory):
                     axis.plot(steps, [entry[key] for entry in history], color=color,
                               label=label, alpha=.75, linewidth=1.6)
                 axes[1, 1].plot(steps, [entry["variance_good"] for entry in history],
-                               color=color, label=f"{method}: good" if index==0 else None)
+                               color=color, label=f"{method}: stronger" if index==0 else None)
                 axes[1, 1].plot(steps, [entry["variance_bad"] for entry in history],
                                color=color, linestyle="--",
-                               label=f"{method}: less correlated" if index==0 else None)
+                               label=f"{method}: weaker" if index==0 else None)
                 axes[1, 2].semilogy(np.arange(1, d+1), np.maximum(run["final"]["eigenvalues"], 1e-16),
                                    color=color, label=label, alpha=.75)
             benchmark = next(b for b in manifest["benchmarks"] if b["model"]["n"] == n)
             axes[0, 0].axhline(benchmark["restricted"][method]["objective"],
                               color=color, linestyle=":", linewidth=1.2)
-        for axis, title in zip(axes.flat, ["Expected objective (each method's own)",
-                "Expected alignment", "Expected regularizer (each method's own)",
-                "Population effective rank", "Retained input-factor variance", "Population covariance spectrum"]):
+        for axis, title, ylabel in zip(axes.flat,
+                ["Full expected loss (own method)", "View agreement", "Gaussianity statistic (own method)",
+                 "Population participation ratio", "Retained input-factor variance", "Population covariance spectrum"],
+                [r"$J=A+\beta R$ (objective units; lower is better)",
+                 "A = view-to-view MSE / 4\n(squared representation units; lower is better)",
+                 "R = batch-scaled Epps–Pulley statistic\n(unweighted; lower is better)",
+                 f"Participation ratio (effective directions, 0–{d})",
+                 r"$V_g, V_b$ (squared representation units)",
+                 "Covariance eigenvalue (squared representation units; log scale)"]):
             axis.set_title(title, fontsize=11)
+            axis.set_ylabel(ylabel, fontsize=9)
             axis.set_xlabel("Training step" if axis is not axes[1, 2] else "Ordered eigenvalue index")
             axis.grid(alpha=.2)
         axes[0, 0].legend(fontsize=9)
         axes[1, 1].legend(fontsize=8)
         axes[1, 0].set_ylim(0, d*1.05)
-        axes[1, 2].set_ylabel("Eigenvalue, logarithmic scale")
+        axes[1, 1].axhline(1, color="gray", linestyle=":", linewidth=.8)
+        axes[1, 2].axhline(1, color="gray", linestyle=":", linewidth=.8)
         fig.suptitle(f"Unrestricted linear encoder | d={d}, N={n} | "
                      f"{selected[0]['loss_mode']} training\n"
                      "Each line is a seed; dotted objective lines are restricted two-variance benchmarks",
                      fontsize=13)
+        fig.supxlabel("β = λ / (1 − λ); J is a composite loss, not plain MSE or MAE. "
+                      "Variance 1: orthogonal-encoder baseline; near 0: suppression.\n"
+                      "Higher participation ratio: more evenly spread variance, not prediction accuracy. "
+                      "Spectrum display floor: 1e−16. Metric definitions: SIGReg/docs/METRICS.md",
+                      fontsize=9)
         for suffix in ["png", "pdf"]:
             fig.savefig(directory / f"diagnostics_n{n}.{suffix}", dpi=180)
         plt.close(fig)
@@ -108,13 +121,18 @@ def plot_sweep(filename):
                     axis.scatter(xx, yy, marker="x", s=20, color="white", linewidths=.8)
                 axis.set_xticks(range(len(ns)), [f"{n/d:g}" for n in ns], rotation=45)
                 axis.set_yticks(range(len(lambdas)), [f"{v:g}" for v in lambdas])
-                axis.set_xlabel("N / d")
+                axis.set_xlabel("Batch size / dimension, N / d (dimensionless)")
                 axis.set_ylabel("Regularization weight λ")
                 axis.set_title(f"{method}, d={d}")
-        fig.colorbar(im, ax=axes, label="Less-correlated variance in restricted family", shrink=.85)
+        fig.colorbar(im, ax=axes,
+                     label="Weaker-factor variance s_b (squared representation units)", shrink=.85)
         fig.suptitle(f"Two-variance numerical solutions | α={alpha}, ρg={rg}, ρb={rb}\n"
                      "White ×: sufficient theorem condition for every global linear minimizer",
                      fontsize=12)
+        fig.supxlabel("Color is retained variance, not MSE/MAE or a percentage. "
+                      "0: weaker factors suppressed; 1: orthogonal-encoder baseline.\n"
+                      "Restricted two-variance fits; no seed averaging. Metric definitions: SIGReg/docs/METRICS.md",
+                      fontsize=10)
         stem = filename.with_name(f"{filename.stem}_a{alpha}_g{rg}_b{rb}")
         for suffix in ["png", "pdf"]:
             fig.savefig(str(stem)+"."+suffix, dpi=180)

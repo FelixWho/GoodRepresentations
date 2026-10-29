@@ -247,6 +247,14 @@ Spectral & 0.935610 & 0.886150 & 0.337740 & 0.338976\\
 \bottomrule
 \end{tabular}
 \end{center}
+Here \(s_g,s_b\) are per-factor retained variances in squared representation
+units; an orthogonal encoder gives one in both groups. They are not errors.
+The two \(J\) columns are the full expected objectives
+\(\mathcal A+\beta R\), with \(\mathcal A\) equal to one quarter of the
+view-to-view mean squared error and \(R\) the unweighted, batch-scaled
+Epps--Pulley statistic for the indicated directions. Lower is better under
+each objective; neither column is plain MSE or MAE. The values are deterministic
+restricted fits, not averages over training seeds.
 The 48- and 96-node objective values agree to below \(10^{-10}\).
 This restricted numerical search is not a certificate for arbitrary \(W\).
 

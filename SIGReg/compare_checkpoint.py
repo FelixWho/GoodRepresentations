@@ -56,6 +56,10 @@ def main():
         parser.error("At least two directions required")
     results = [compare(filename, args.directions) for filename in args.checkpoints]
     args.output.write_text(json.dumps(results, indent=2, allow_nan=False)+"\n")
+    print("Delta J = trained minus restricted random-slice objective (positive favors benchmark); "
+          "J = view-to-view MSE/4 + beta * batch-scaled Epps-Pulley statistic, beta=lambda/(1-lambda). "
+          "+/- is one directional Monte Carlo SE in J units. log10 Vb is the base-10 log of "
+          "weaker-factor variance, not a loss. See SIGReg/docs/METRICS.md.")
     for result in results:
         print(f"{result['checkpoint']}: ΔJ={result['paired_objective_difference']:.9g} "
               f"± {result['paired_standard_error']:.3g} (SE), "

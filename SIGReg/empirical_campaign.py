@@ -108,6 +108,10 @@ def main():
     manifest.write_text(json.dumps(metadata, indent=2)+"\n")
     selected = [job for job in jobs if not args.groups or job["group"] in args.groups]
     print(f"Plan: {len(jobs)} runs; executing/resuming {len(selected)} with {args.workers} workers.", flush=True)
+    print("Metrics: Vb is weaker-factor variance (squared representation units); Vb/Vg is a dimensionless ratio; "
+          "participation ratio counts effective covariance directions. Jr/Je are full expected random/spectral "
+          "objectives: view-to-view MSE/4 + [lambda/(1-lambda)] * batch-scaled Epps-Pulley statistic "
+          "(lower is better for the loss). See SIGReg/docs/METRICS.md.", flush=True)
     failures = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(execute, job, str(args.output), sources): job for job in selected}
@@ -117,7 +121,7 @@ def main():
                 result = future.result()
                 f = result["final"]
                 print(f"{result['id']}: Vb/Vg={f['weak_to_good_ratio']:.5g}, "
-                      f"Vb={f['variance_bad']:.5g}, effrank={f['effective_rank']:.2f}, "
+                      f"Vb={f['variance_bad']:.5g}, participation_ratio={f['effective_rank']:.2f}, "
                       f"Jr={f['random_objective']:.6f}, Je={f['spectral_objective']:.6f}, "
                       f"{result['seconds']:.1f}s" + (" [reused]" if result["reused"] else ""), flush=True)
             except Exception as error:

@@ -10,7 +10,7 @@ help:
 	  'Run from the repository root after installing SIGReg/requirements.txt.' \
 	  'make test       Run the numerical and estimator tests.' \
 	  'make smoke      Train two small models and plot them in a fresh local directory.' \
-	  'make figures    Regenerate campaign figures and summaries from saved runs.' \
+	  'make figures    Regenerate all saved figures and summaries; no training.' \
 	  'make report     Regenerate figures and the main empirical report; no training.' \
 	  'make audit      Recompute theorem constants into results/local/audit.json.' \
 	  'Override the interpreter with PYTHON=python, or smoke output with RUN_DIR=path.'
@@ -28,6 +28,9 @@ smoke:
 figures:
 	"$(PYTHON)" SIGReg/analyze_campaign.py
 	"$(PYTHON)" SIGReg/analyze_campaign.py --directory SIGReg/results/empirical_followups --no-plots
+	"$(PYTHON)" SIGReg/plot_results.py --training SIGReg/results/empirical_d128_n32
+	"$(PYTHON)" SIGReg/plot_results.py --training SIGReg/results/expected_d128
+	"$(PYTHON)" SIGReg/plot_results.py --sweep SIGReg/results/sweep.csv
 
 report: figures
 	"$(PYTHON)" SIGReg/report_campaign.py

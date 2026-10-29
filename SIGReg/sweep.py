@@ -44,9 +44,10 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Saved {len(rows)} fits to {args.output}; max quadrature difference "
+    print(f"Saved {len(rows)} fits to {args.output}; max quadrature difference in full-objective units "
           f"{max(row['quadrature_difference'] for row in rows):.3g}; "
-          f"max KKT residual {max(row['kkt_residual'] for row in rows):.3g}")
+          f"max projected-gradient residual (objective units per variance unit) "
+          f"{max(row['kkt_residual'] for row in rows):.3g}; field definitions: SIGReg/docs/METRICS.md")
 
 
 if __name__ == "__main__":

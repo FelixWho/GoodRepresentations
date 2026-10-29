@@ -46,6 +46,11 @@ def main():
         raise RuntimeError("Incompatible existing follow-up plan")
     manifest.write_text(json.dumps(metadata, indent=2)+"\n")
     failures = []
+    print("Metrics: Vg/Vb are stronger/weaker per-factor variances (squared representation units); "
+          "Vb/Vg is dimensionless; participation ratio counts effective covariance directions. "
+          "Jr/Je are full expected random/spectral objectives (view-to-view MSE/4 + beta * "
+          "batch-scaled Epps-Pulley statistic, beta=lambda/(1-lambda); lower is better). "
+          "See SIGReg/docs/METRICS.md.", flush=True)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(execute, job, str(args.output), parent["source_hashes"]): job for job in jobs}
         for future in as_completed(futures):
@@ -53,7 +58,7 @@ def main():
             try:
                 result = future.result(); f = result["final"]
                 print(f"{result['id']}: Vg={f['variance_good']:.6g} Vb={f['variance_bad']:.6g} "
-                      f"ratio={f['weak_to_good_ratio']:.6g} rank={f['effective_rank']:.2f} "
+                      f"Vb/Vg={f['weak_to_good_ratio']:.6g} participation_ratio={f['effective_rank']:.2f} "
                       f"Jr={f['random_objective']:.6f} Je={f['spectral_objective']:.6f}", flush=True)
             except Exception as error:
                 failures.append(dict(id=job["id"], error=repr(error)))

@@ -4,7 +4,9 @@ This directory studies selective dimensional collapse under LeJEPA's
 alignment–SIGReg objective in a linear Gaussian model. Start with the
 [repository overview](../README.md) for the question and main finding.
 
-The [model guide](docs/MODEL.md) defines the mathematics and metrics. The
+The [metric guide](docs/METRICS.md) explains every plotted/reported quantity,
+its units, normalization, and error bars. The [model guide](docs/MODEL.md)
+defines the mathematics. The
 [empirical report](EMPIRICAL_REPORT.md) contains the main 140-run result, and the
 [theory guide](docs/THEORY.md) explains what the proof establishes. Commands live
 in the [reproduction guide](docs/REPRODUCING.md); saved outputs are described in

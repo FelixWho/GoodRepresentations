@@ -53,14 +53,18 @@ A smoke run is too short to reproduce the headline result.
 make report
 ```
 
-This regenerates campaign summaries, figures, and `SIGReg/EMPIRICAL_REPORT.md`
-from the shipped checkpoints and validation outputs. It does not retrain or
-rerun the independent validation. `make figures` only regenerates summaries and
-figures. Direct commands are:
+This regenerates campaign summaries, all seven saved figure pairs (PNG/PDF),
+and `SIGReg/EMPIRICAL_REPORT.md` from saved results. It includes the earlier
+training diagnostics and restricted sweep. It does not retrain or rerun the
+independent validation. `make figures` regenerates those summaries and figures
+without the Markdown report. Direct commands are:
 
 ```bash
 python SIGReg/analyze_campaign.py
 python SIGReg/analyze_campaign.py --directory SIGReg/results/empirical_followups --no-plots
+python SIGReg/plot_results.py --training SIGReg/results/empirical_d128_n32
+python SIGReg/plot_results.py --training SIGReg/results/expected_d128
+python SIGReg/plot_results.py --sweep SIGReg/results/sweep.csv
 python SIGReg/report_campaign.py
 ```
 
@@ -166,6 +170,14 @@ The first sweep produces 378 restricted fits and the sensitivity sweep produces
 prototype; the current audit uses deterministic quadrature.
 
 ## Output and interpretation
+
+Use the [metric guide](METRICS.md) to decode output numbers. In the original
+trainer's console, `Vg`/`Vb` are per-factor retained variances, `rank` is
+participation ratio, and `Jrandom`/`Jspectral` are composite objectives,
+$\operatorname{MSE}_{\rm views}/4+\beta R$. The `+/-` attached to
+`Jrandom` is one directional Monte Carlo standard error, not seed SD.
+The core trainer and its recorded source hashes remain unchanged by the
+presentation updates, so existing campaign provenance checks still apply.
 
 The [results index](../results/README.md) maps every saved experiment group,
 explains JSON and checkpoint fields, and separates reference results from local

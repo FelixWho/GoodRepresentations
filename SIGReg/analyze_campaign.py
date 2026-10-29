@@ -102,7 +102,7 @@ def plot_replication(directory, runs):
     anchor = [run for run in runs if run["job"]["group"] == "anchor"]
     if not anchor:
         return
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.5), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5.8), layout="constrained")
     for method_index, method in enumerate(["random", "spectral"]):
         group = [run for run in anchor if run["method"] == method]
         if not group:
@@ -123,21 +123,25 @@ def plot_replication(directory, runs):
             axes[2].bar(x, np.mean(values), width=.33, color=color,
                         label=method if objective_index==0 else None, alpha=.8)
             axes[2].scatter(x+np.linspace(-.1,.1,len(values)), values, color="black", s=8)
-    axes[0].set_xticks([0,1,3,4], ["Random\ngood", "Random\nweaker", "Spectral\ngood", "Spectral\nweaker"])
+    axes[0].set_xticks([0,1,3,4], ["Random\nstronger", "Random\nweaker", "Spectral\nstronger", "Spectral\nweaker"])
     axes[0].set_yscale("log")
-    axes[0].set_ylabel("Retained variance (log scale)")
-    axes[0].set_title("Independent training seeds")
-    axes[1].set_xlabel("Ordered covariance eigenvalue")
-    axes[1].set_ylabel("Eigenvalue (log scale)")
+    axes[0].set_ylabel("Per-factor variance (squared representation units; log scale)")
+    axes[0].set_title("Retained variance: seed dots and mean lines")
+    axes[1].set_xlabel("Covariance eigenvalue index (largest first)")
+    axes[1].set_ylabel("Eigenvalue (squared representation units; log scale)")
     axes[1].set_title("Population spectra: median and seed range")
     axes[1].legend()
     axes[2].set_xticks([0,1], ["Random-slice objective", "Spectral objective"])
-    axes[2].set_ylabel("Expected full objective")
-    axes[2].set_title("Cross-evaluation of learned encoders")
+    axes[2].set_ylabel(r"$J=\mathrm{MSE}_{\rm views}/4+\beta R$ (lower is better)")
+    axes[2].set_title("Full loss: seed-mean bars and seed dots")
     axes[2].legend(title="Training method")
     for axis in axes:
         axis.grid(axis="y", alpha=.2)
     fig.suptitle("Unrestricted empirical training | d=128, N=32 | 12,000 steps per run", fontsize=14)
+    fig.supxlabel("Variance 1: orthogonal-encoder baseline; near 0: suppression. "
+                  "Spectrum shading: full seed range.\n"
+                  "J uses custom objective units, not plain MSE/MAE; β = λ / (1 − λ); "
+                  "R = batch-scaled Epps–Pulley statistic. Lower J need not mean better retention.", fontsize=10)
     save(fig, directory, "replication")
 
 
@@ -160,15 +164,18 @@ def plot_robustness(directory, report):
     axis.set_yticks(range(len(groups)), [name.replace("_", " ") for name, _ in groups])
     axis.invert_yaxis()
     axis.set_xscale("log")
-    axis.set_xlabel("Weaker / stronger retained variance (log scale)")
+    axis.set_xlabel(r"$V_b/V_g$: weaker / stronger per-factor variance (dimensionless; log scale)")
     axis.set_title("Robustness checks | dots: seed means; whiskers: full seed range")
     axis.grid(axis="x", alpha=.2)
     axis.legend()
+    fig.supxlabel("1: equal per-factor retention; near 0: selective weaker-factor suppression. "
+                  "This ratio is not MSE/MAE.\nWhiskers are min–max across seeds, not confidence intervals. "
+                  "Metric definitions: SIGReg/docs/METRICS.md", fontsize=9)
     save(fig, directory, "robustness")
 
 
 def plot_controls(directory, report):
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(14, 5.2), layout="constrained")
     for method, color in COLORS.items():
         for axis, groups, xvalues in [
             (axes[0], ["dimension_64", "batch_512", "batch_1024"], [32, 512, 1024]),
@@ -194,11 +201,14 @@ def plot_controls(directory, report):
     axes[2].set_xlabel("View correlations; d=128, N=32")
     axes[2].set_title("Removing group asymmetry")
     for axis in axes:
-        axis.set_ylabel("Weaker / stronger retained variance")
+        axis.set_ylabel("Weaker / stronger per-factor variance\nVb / Vg (dimensionless)")
         axis.set_ylim(bottom=0)
         axis.grid(alpha=.2)
     axes[0].legend()
     fig.suptitle("Preservation and symmetry controls | means and full seed ranges", fontsize=14)
+    fig.supxlabel("1: equal per-factor retention; near 0: selective weaker-factor suppression. "
+                  "This ratio is not MSE/MAE.\nWhiskers are min–max across seeds, not standard errors. "
+                  "Metric definitions: SIGReg/docs/METRICS.md", fontsize=10)
     save(fig, directory, "controls")
 
 
@@ -215,8 +225,8 @@ def main():
     print(f"Completed {report['completed']}/{report['planned']}; "
           f"summed training time {report['total_training_seconds']:.1f}s")
     for name, group in report["groups"].items():
-        fields = [f"{method}: Vb/Vg={metrics['weak_to_good_ratio']['mean']:.6g}, "
-                  f"rank={metrics['effective_rank']['mean']:.2f}, n={metrics['variance_bad']['n']}"
+        fields = [f"{method}: weaker/stronger variance ratio={metrics['weak_to_good_ratio']['mean']:.6g}, "
+                  f"participation ratio={metrics['effective_rank']['mean']:.2f}, seeds={metrics['variance_bad']['n']}"
                   for method, metrics in group["methods"].items()]
         print(name+" | "+" | ".join(fields))
 

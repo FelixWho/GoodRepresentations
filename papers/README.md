@@ -242,6 +242,25 @@ general guarantee about large image models.
 ([§7, pp. 8–9](SharedGaussianization.pdf#page=8);
 [§8, pp. 9–10](SharedGaussianization.pdf#page=9))
 
+## What the papers' performance numbers measure
+
+The papers use different evaluation metrics. A training loss and a score on
+a later prediction task are not interchangeable. Here are the metrics behind
+the comparisons described above:
+
+| Paper | Main reported measures and how to read them |
+|---|---|
+| LeJEPA | Image classification results include **top-1 accuracy**, the percentage of examples whose highest-scoring predicted class is correct; higher is better. Few-shot results also report classification accuracy, using limited labeled examples. These are percentages, not MSE. ([§6.1, p. 14](LeJEPA.pdf#page=14); [Table 2, p. 16](LeJEPA.pdf#page=16)) |
+| KerJEPA | Tables 1–2 report **top-1 accuracy (%)**, higher is better. "Linear" means training a linear classifier on fixed representations; "k-NN" means classifying from neighboring representations. Those describe the evaluation procedure; the score is still accuracy. ([p. 8](KerJEPA.pdf#page=8)) |
+| VISReg | Many results report **classification accuracy (%)**, but Table 4 also uses **AUROC** for ChestXRay (0–1, higher is better; 0.5 is chance ranking) and **mean intersection over union (mIoU)** for ADE20K segmentation (percentage overlap between predicted and true pixel regions, averaged across classes; higher is better). Its gradient plots measure the **magnitude of a loss gradient**, not prediction accuracy. ([Figure 2, p. 4](VISReg.pdf#page=4); [Table 4, p. 7](VISReg.pdf#page=7)) |
+| Shared Gaussianization | **CKA** is a dimensionless representation-similarity score, with 1 indicating maximal similarity to the reference representation; it is not accuracy. The held-out style probe's **$R^2$** measures how well style can be predicted: 1 is perfect, 0 is the mean-prediction baseline, and negative values are possible. Here higher style $R^2$ means more unwanted style is recoverable. The **SG losses** are custom distributional objectives, lower is better for that loss; Table 1 displays them in units of $10^{-3}$. ([§7 and Table 1, p. 8](SharedGaussianization.pdf#page=8)) |
+
+For example, a displayed SG loss of 1.7 in that table means 0.0017, not 1.7%
+accuracy. The SG paper's loss and this repository's alignment-plus-SIGReg
+objective have different definitions even when both are written with the
+letter $J$. For our own results, use the
+[repository metric guide](../SIGReg/docs/METRICS.md).
+
 ## How these papers connect to this repository
 
 The following is our interpretation of how the papers inform the project.

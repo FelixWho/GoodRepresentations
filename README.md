@@ -18,14 +18,24 @@ at every global optimum. Unrestricted training exhibits selective near-collapse
 across seeds, dimensions, rotations, initializations, and optimizers.
 
 The empirical campaign contains **140 runs and 1,584,000 optimizer steps**.
-In the main setting, with dimension \(128\) and batch size \(32\), ten paired
+In the main setting, with dimension $128$ and batch size $32$, ten paired
 seeds give:
 
-| Mean over ten seeds | Random slicing | Matched spectral control |
+| Metric (mean over ten training seeds) | Random slicing | Matched spectral control |
 |---|---:|---:|
-| Variance retained from weaker shared factors | 0.00528 | 0.48578 |
+| Weaker-factor retained variance, $V_b$ (squared representation units) | 0.00528 | 0.48578 |
 | Participation ratio, maximum 128 | 56.88 | 125.38 |
-| Expected random-slice objective, lower is better | 0.21339 | 0.26085 |
+| Expected random-slice objective, $J_{\rm random}$ (lower is better) | 0.21339 | 0.26085 |
+
+**These are different metrics, not three prediction errors.** Retained
+variance measures squared encoder gain for unit-variance input factors:
+1 is the orthogonal-encoder baseline and near 0 indicates suppression.
+Participation ratio measures how evenly output variance is spread across
+dimensions. The objective is $J=\operatorname{MSE}_{\rm views}/4+ [\lambda/(1-\lambda)]R$, where $R$ is the batch-scaled Epps–Pulley
+Gaussianity statistic. Only its alignment component is a scaled MSE; the
+full objective is neither MSE nor MAE. Lower objective does not necessarily
+mean better information retention. The [metric guide](SIGReg/docs/METRICS.md)
+defines the units, normalizations, and uncertainty of every reported measure.
 
 The spectral control applies the same one-dimensional statistic along
 eigenvectors of the known population covariance. In every main seed pair, the
@@ -45,6 +55,7 @@ are separate forms of evidence.
 | If you want to… | Read |
 |---|---|
 | Understand the background papers in plain language | [Paper guide](papers/README.md) |
+| Identify a number, axis, or error bar | [Metric guide](SIGReg/docs/METRICS.md) |
 | Understand the model, objective, and terminology | [Model guide](SIGReg/docs/MODEL.md) |
 | Assess the empirical evidence | [Empirical report](SIGReg/EMPIRICAL_REPORT.md) |
 | Understand the mathematical guarantees | [Theory guide](SIGReg/docs/THEORY.md), then the [proof](SIGReg/theory/main.tex) |
@@ -80,7 +91,7 @@ papers/
 SIGReg/
   README.md              Code map and experiment workflow
   EMPIRICAL_REPORT.md    Main results, generated from saved runs
-  docs/                  Model, theory, reproduction, initial experiments
+  docs/                  Metrics, model, theory, reproduction, initial experiments
   theory/main.tex        Formal theorem and proof
   objective.py           Expected objective and deterministic benchmarks
   sigreg_full_matrix.py  Unrestricted linear encoder training

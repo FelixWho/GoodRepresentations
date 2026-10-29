@@ -61,6 +61,10 @@ def objective(s, method):
 
 # Optimize the two encoder variances
 results = {}
+print("Metrics: variances are squared encoder gains for unit-variance inputs (1 = orthogonal baseline); "
+      "near 0 means suppression. Participation ratio counts effective covariance directions. "
+      "J = view-to-view MSE/4 + beta * batch-scaled Epps-Pulley statistic; lower J is better "
+      "for this loss, not necessarily for retention. See SIGReg/docs/METRICS.md.")
 
 for method in ["random", "spectral"]:
     result = minimize(
@@ -81,16 +85,16 @@ for method in ["random", "spectral"]:
     )
 
     print(f"\n{method.upper()}")
-    print(f"Good-factor variance: {sg:.4f}")
-    print(f"Bad-factor variance:  {sb:.4f}")
-    print(f"Effective rank:       {effective_rank:.1f} / {d}")
-    print(f"Objective:            {result.fun:.5f}")
+    print(f"Stronger-factor variance (s_g): {sg:.4f}")
+    print(f"Weaker-factor variance (s_b):   {sb:.4f}")
+    print(f"Participation ratio:           {effective_rank:.1f} / {d}")
+    print(f"Full expected objective J:     {result.fun:.5f}")
 
 # Compare each learned encoder under both objectives
 print("\nCross-evaluation:")
 for method, s in results.items():
     print(
         f"{method:8s} encoder | "
-        f"random loss = {objective(s, 'random'):.5f} | "
-        f"spectral loss = {objective(s, 'spectral'):.5f}"
+        f"J_random = {objective(s, 'random'):.5f} | "
+        f"J_spectral = {objective(s, 'spectral'):.5f}"
     )
