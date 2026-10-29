@@ -174,7 +174,7 @@ prototype; the current audit uses deterministic quadrature.
 Use the [metric guide](METRICS.md) to decode output numbers. In the original
 trainer's console, `Vg`/`Vb` are per-factor retained variances, `rank` is
 participation ratio, and `Jrandom`/`Jspectral` are composite objectives,
-$\operatorname{MSE}_{\rm views}/4+\beta R$. The `+/-` attached to
+$\mathrm{MSE}_{\rm views}/4+\beta R$. The `+/-` attached to
 `Jrandom` is one directional Monte Carlo standard error, not seed SD.
 The core trainer and its recorded source hashes remain unchanged by the
 presentation updates, so existing campaign provenance checks still apply.

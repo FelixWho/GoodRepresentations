@@ -31,7 +31,7 @@ seeds give:
 variance measures squared encoder gain for unit-variance input factors:
 1 is the orthogonal-encoder baseline and near 0 indicates suppression.
 Participation ratio measures how evenly output variance is spread across
-dimensions. The objective is $J=\operatorname{MSE}_{\rm views}/4+ [\lambda/(1-\lambda)]R$, where $R$ is the batch-scaled Epps–Pulley
+dimensions. The objective is $J=\mathrm{MSE}_{\rm views}/4+ [\lambda/(1-\lambda)]R$, where $R$ is the batch-scaled Epps–Pulley
 Gaussianity statistic. Only its alignment component is a scaled MSE; the
 full objective is neither MSE nor MAE. Lower objective does not necessarily
 mean better information retention. The [metric guide](SIGReg/docs/METRICS.md)

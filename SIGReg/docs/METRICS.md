@@ -29,7 +29,7 @@ $Z^{(2)}=WX^{(2)}$, each with $d$ coordinates. The alignment metric is
 
 $$
 A=\frac{1}{4d}\mathbb{E}\left[\|Z^{(1)}-Z^{(2)}\|_2^2\right]
-  =\frac14\operatorname{MSE}_{\rm views}.
+  =\frac14\mathrm{MSE}_{\rm views}.
 $$
 
 The MSE averages over objects and representation coordinates. It compares

@@ -102,7 +102,7 @@ training losses; the full eigenvalue vector is saved only in `final`.
 | `relative_eigenvalue_ranks` | Count above each saved threshold times the largest eigenvalue |
 | `alignment` | Expected view-to-view MSE/4, squared representation units |
 | `random_regularizer`, `spectral_regularizer` | Expected unweighted, batch-scaled Epps–Pulley statistic $R$; lower is better for that statistic |
-| `random_objective`, `spectral_objective` | Full expected $J=\operatorname{MSE}_{\rm views}/4+\beta R$; custom objective units, lower is better |
+| `random_objective`, `spectral_objective` | Full expected $J=\mathrm{MSE}_{\rm views}/4+\beta R$; custom objective units, lower is better |
 | `random_objective_se` | Directional Monte Carlo standard error, in the same $J$ units |
 | `train_alignment`, `train_regularizer`, `train_objective` | Same loss scales, averaged over updates since the previous log entry |
 | `tail_trace_fraction` | Fraction of total variance in the bottom $d-r$ eigenvalues; added by the analyzer |

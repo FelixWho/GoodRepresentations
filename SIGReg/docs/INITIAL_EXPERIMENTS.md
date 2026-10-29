@@ -13,7 +13,7 @@ initial empirical runs optimize every entry of a dense encoder matrix. See
 In all tables below, $V_g,V_b$ (or $s_g,s_b$ in restricted fits) are
 per-factor retained variances in squared representation units, with 1 as the
 orthogonal-encoder baseline. They are not errors: near 0 means suppression.
-Every objective is $J=\operatorname{MSE}_{\rm views}/4+\beta R$, with
+Every objective is $J=\mathrm{MSE}_{\rm views}/4+\beta R$, with
 $\beta=\lambda/(1-\lambda)$ and $R$ the batch-scaled Gaussianity
 statistic. Lower $J$ is better for the stated loss, not necessarily for
 information retention; it is not plain MSE or MAE.

@@ -90,7 +90,7 @@ The random-slice objective is
 
 $$
 \mathcal{J}_{\mathrm{random}}(W)=\mathcal{A}(W)+
-\beta\,\mathbb{E}_{a\sim\operatorname{Unif}(S^{d-1})}
+\beta\,\mathbb{E}_{a\sim\mathrm{Unif}(S^{d-1})}
 G_N(a^\top WW^\top a).
 $$
 
@@ -154,8 +154,8 @@ A small $V_b/V_g$ indicates selective suppression of the weaker shared
 factors. Participation ratio measures spectral concentration:
 
 $$
-r_{\mathrm{eff}}=\frac{(\operatorname{tr}\Sigma_Z)^2}
-{\operatorname{tr}(\Sigma_Z^2)}.
+r_{\mathrm{eff}}=\frac{(\mathrm{tr}\,\Sigma_Z)^2}
+{\mathrm{tr}(\Sigma_Z^2)}.
 $$
 
 It is not algebraic rank or entropy-based RankMe. We also retain the full

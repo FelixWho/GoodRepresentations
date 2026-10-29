@@ -3,12 +3,13 @@
 PYTHON ?= .venv/bin/python
 RUN_DIR := SIGReg/results/local/smoke-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: help test smoke figures report audit
+.PHONY: help test check-docs smoke figures report audit
 
 help:
 	@printf '%s\n' \
 	  'Run from the repository root after installing SIGReg/requirements.txt.' \
 	  'make test       Run the numerical and estimator tests.' \
+	  'make check-docs Check Markdown math syntax and GitHub-blocked macros.' \
 	  'make smoke      Train two small models and plot them in a fresh local directory.' \
 	  'make figures    Regenerate all saved figures and summaries; no training.' \
 	  'make report     Regenerate figures and the main empirical report; no training.' \
@@ -17,6 +18,9 @@ help:
 
 test:
 	"$(PYTHON)" -m unittest discover -s SIGReg -p 'test_*.py' -v
+
+check-docs:
+	"$(PYTHON)" scripts/check_markdown_math.py
 
 smoke:
 	"$(PYTHON)" SIGReg/sigreg_full_matrix.py --d 32 --batch-sizes 32 --seeds 0 \
@@ -32,8 +36,9 @@ figures:
 	"$(PYTHON)" SIGReg/plot_results.py --training SIGReg/results/expected_d128
 	"$(PYTHON)" SIGReg/plot_results.py --sweep SIGReg/results/sweep.csv
 
-report: figures
+report: check-docs figures
 	"$(PYTHON)" SIGReg/report_campaign.py
+	"$(PYTHON)" scripts/check_markdown_math.py
 
 audit:
 	"$(PYTHON)" SIGReg/audit.py --output SIGReg/results/local/audit.json

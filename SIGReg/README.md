@@ -76,3 +76,10 @@ kept at stable paths so its figures, reports, and provenance remain connected.
 Edit `report_campaign.py` to change generated report wording, then run
 `make report`. Edit the guides in `docs/` directly. Earlier results and their
 settings are preserved in [Initial experiments](docs/INITIAL_EXPERIMENTS.md).
+
+Markdown targets GitHub: use `$...$` for inline math and `$$` on separate
+lines for display math. Use `\mathrm{MSE}`, `\mathrm{Unif}`, and
+`\mathrm{tr}` for these names; GitHub rejects the `\operatorname` macro.
+Run `make check-docs` after documentation edits. It checks delimiters and
+GitHub's known blocked macros offline; `make report` also runs it before
+and after generation. This check does not replace a browser rendering check.

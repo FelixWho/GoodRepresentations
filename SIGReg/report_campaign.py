@@ -56,7 +56,7 @@ def main():
         "additional spectral unevenness; the controls below identify that limitation.", "",
         "## How to read the metrics", "",
         "These results measure representation geometry and a composite training loss, not test-set MAE or reconstruction MSE. "
-        r"The full objective is $J=A+\beta R$, where $A=\operatorname{MSE}_{\rm views}/4$, "
+        r"The full objective is $J=A+\beta R$, where $A=\mathrm{MSE}_{\rm views}/4$, "
         r"$\beta=\lambda/(1-\lambda)$, and $R$ is the unweighted, batch-scaled Epps–Pulley Gaussianity statistic. "
         r"The MSE compares the two views' representations, averaging over objects and coordinates. "
         r"All $J$ values use this normalization; multiply by $1-\lambda$ to recover the original weighted loss. "
