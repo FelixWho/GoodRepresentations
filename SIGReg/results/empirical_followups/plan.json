@@ -1,0 +1,303 @@
+{
+  "plan": [
+    {
+      "id": "batch_exceeds_dimension_random_seed0",
+      "group": "batch_exceeds_dimension",
+      "purpose": "Collapse with N=2d, eliminating automatic minibatch rank deficiency",
+      "model": {
+        "d": 32,
+        "r": 16,
+        "n": 64,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "random",
+      "seed": 0,
+      "options": {
+        "steps": 8000,
+        "slices": 64,
+        "lr": 0.003,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 500,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "batch_exceeds_dimension_spectral_seed0",
+      "group": "batch_exceeds_dimension",
+      "purpose": "Collapse with N=2d, eliminating automatic minibatch rank deficiency",
+      "model": {
+        "d": 32,
+        "r": 16,
+        "n": 64,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "spectral",
+      "seed": 0,
+      "options": {
+        "steps": 8000,
+        "slices": 64,
+        "lr": 0.003,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 500,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "dimension_512_refined_random_seed0",
+      "group": "dimension_512_refined",
+      "purpose": "Residual suppression at d=512: quadruple steps and reduce learning rate",
+      "model": {
+        "d": 512,
+        "r": 256,
+        "n": 32,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "random",
+      "seed": 0,
+      "options": {
+        "steps": 32000,
+        "slices": 64,
+        "lr": 0.001,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 2000,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "batch_exceeds_dimension_random_seed1",
+      "group": "batch_exceeds_dimension",
+      "purpose": "Collapse with N=2d, eliminating automatic minibatch rank deficiency",
+      "model": {
+        "d": 32,
+        "r": 16,
+        "n": 64,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "random",
+      "seed": 1,
+      "options": {
+        "steps": 8000,
+        "slices": 64,
+        "lr": 0.003,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 500,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "batch_exceeds_dimension_spectral_seed1",
+      "group": "batch_exceeds_dimension",
+      "purpose": "Collapse with N=2d, eliminating automatic minibatch rank deficiency",
+      "model": {
+        "d": 32,
+        "r": 16,
+        "n": 64,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "spectral",
+      "seed": 1,
+      "options": {
+        "steps": 8000,
+        "slices": 64,
+        "lr": 0.003,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 500,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "dimension_512_refined_random_seed1",
+      "group": "dimension_512_refined",
+      "purpose": "Residual suppression at d=512: quadruple steps and reduce learning rate",
+      "model": {
+        "d": 512,
+        "r": 256,
+        "n": 32,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "random",
+      "seed": 1,
+      "options": {
+        "steps": 32000,
+        "slices": 64,
+        "lr": 0.001,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 2000,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "batch_exceeds_dimension_random_seed2",
+      "group": "batch_exceeds_dimension",
+      "purpose": "Collapse with N=2d, eliminating automatic minibatch rank deficiency",
+      "model": {
+        "d": 32,
+        "r": 16,
+        "n": 64,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "random",
+      "seed": 2,
+      "options": {
+        "steps": 8000,
+        "slices": 64,
+        "lr": 0.003,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 500,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "batch_exceeds_dimension_spectral_seed2",
+      "group": "batch_exceeds_dimension",
+      "purpose": "Collapse with N=2d, eliminating automatic minibatch rank deficiency",
+      "model": {
+        "d": 32,
+        "r": 16,
+        "n": 64,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "spectral",
+      "seed": 2,
+      "options": {
+        "steps": 8000,
+        "slices": 64,
+        "lr": 0.003,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 500,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    },
+    {
+      "id": "dimension_512_refined_random_seed2",
+      "group": "dimension_512_refined",
+      "purpose": "Residual suppression at d=512: quadruple steps and reduce learning rate",
+      "model": {
+        "d": 512,
+        "r": 256,
+        "n": 32,
+        "lam": 0.05,
+        "rho_good": 0.6,
+        "rho_bad": 0.2
+      },
+      "method": "random",
+      "seed": 2,
+      "options": {
+        "steps": 32000,
+        "slices": 64,
+        "lr": 0.001,
+        "min_lr_ratio": 0.01,
+        "optimizer": "adam",
+        "momentum": 0.9,
+        "initialization": "orthogonal",
+        "rotate_input": false,
+        "device": "cpu",
+        "double": false,
+        "threads": 1,
+        "loss_mode": "empirical",
+        "log_every": 2000,
+        "log_directions": 1024,
+        "eval_directions": 65536
+      }
+    }
+  ],
+  "source_hashes": {
+    "objective.py": "154e1c1c8a5b34ada9c94c5133bb8943bf6cba9b4bd3d6cdecec084fee09006f",
+    "sigreg_full_matrix.py": "9e55797a1dd08de03719dc1c3e2df3e346b3a4fe819e7a2734cf82557953cbd0"
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  },
+  "rationale": "Added after observing dimension-dependent residual variance and to test N>d explicitly"
+}

@@ -1,0 +1,106 @@
+{
+  "model": {
+    "d": 4096,
+    "r": 2048,
+    "n": 256,
+    "lam": 0.05,
+    "rho_good": 0.6,
+    "rho_bad": 0.2
+  },
+  "certificate": {
+    "Q4": 6.690938626166236,
+    "B0": 1.0524641547991607,
+    "H": 1706.1893496723903,
+    "K": 1.7769642512629371,
+    "threshold": 3191.407873950944,
+    "d_plus_2": 4098,
+    "collapse_certified": true,
+    "spectral_zero_slope": -20.302843145669595,
+    "spectral_full_rank_certified": true,
+    "Gprime_at_one": 0.48239741414474036,
+    "half_rank_coefficient": 0.24118423411131573
+  },
+  "restricted_asymptotic": {
+    "critical_N_over_d": 3.9388975962729753,
+    "limiting_s_good": 2.0,
+    "limiting_s_bad": 0.0
+  },
+  "regularizer_only_isotropic_variance": 0.9922022355469553,
+  "continuous_baseline": 1.0594257655144017,
+  "continuous_half_rank_coefficient": 0.2412004181860892,
+  "restricted": {
+    "random": {
+      "s_good": 1.8713936953760661,
+      "s_bad": 0.0,
+      "effective_rank": 2048.0,
+      "objective": 0.2487508261229184,
+      "successful_starts": 6,
+      "kkt_residual": 9.978129433818594e-14,
+      "gradient": [
+        -9.978129433818594e-14,
+        0.09826544953720334
+      ],
+      "random_objective": 0.2487508261229184,
+      "spectral_objective": 3.2698464809561933,
+      "quadrature_48_96_objective_difference": 2.7755575615628914e-17
+    },
+    "spectral": {
+      "s_good": 0.935609992865086,
+      "s_bad": 0.886149656694047,
+      "effective_rank": 4092.98302359395,
+      "objective": 0.33897568334863337,
+      "successful_starts": 6,
+      "kkt_residual": 2.309079955020721e-09,
+      "gradient": [
+        -9.839615233708798e-11,
+        2.309079955020721e-09
+      ],
+      "random_objective": 0.33774023742009224,
+      "spectral_objective": 0.33897568334863337,
+      "quadrature_48_96_objective_difference": 0.0
+    }
+  },
+  "asymptotic_convergence": [
+    {
+      "d": 64,
+      "N_over_d": 4,
+      "s_bad": 0.12350144261387293,
+      "s_good": 1.7482111514991,
+      "critical_N_over_d": 3.9388975962729753,
+      "limiting_s_good": 1.9847243990682437,
+      "limiting_s_bad": 0.015275600931756173
+    },
+    {
+      "d": 512,
+      "N_over_d": 4,
+      "s_bad": 0.03360766164531603,
+      "s_good": 1.9506931695317946,
+      "critical_N_over_d": 3.9388975962729753,
+      "limiting_s_good": 1.9847243990682437,
+      "limiting_s_bad": 0.015275600931756173
+    },
+    {
+      "d": 4096,
+      "N_over_d": 4,
+      "s_bad": 0.017665521473647323,
+      "s_good": 1.9803864261616522,
+      "critical_N_over_d": 3.9388975962729753,
+      "limiting_s_good": 1.9847243990682437,
+      "limiting_s_bad": 0.015275600931756173
+    },
+    {
+      "d": 32768,
+      "N_over_d": 4,
+      "s_bad": 0.0155759364211804,
+      "s_good": 1.9841808062339819,
+      "critical_N_over_d": 3.9388975962729753,
+      "limiting_s_good": 1.9847243990682437,
+      "limiting_s_bad": 0.015275600931756173
+    }
+  ],
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  }
+}

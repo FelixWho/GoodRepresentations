@@ -1,0 +1,92 @@
+[
+  {
+    "checkpoint": "expected_double_random_seed0.json",
+    "directions": 262144,
+    "evaluation_seed": 901920,
+    "restricted_benchmark": {
+      "s_good": 1.2854901959759224,
+      "s_bad": 0.0,
+      "effective_rank": 64.0,
+      "objective": 0.2121149268488035,
+      "successful_starts": 6,
+      "kkt_residual": 2.2505941554840092e-11,
+      "gradient": [
+        -2.2505941554840092e-11,
+        0.08986683618839172
+      ],
+      "random_objective": 0.2121149268488035,
+      "spectral_objective": 0.5046202265106114
+    },
+    "paired_objective_difference": 1.0727260702499035e-05,
+    "paired_standard_error": 2.16659522066525e-06,
+    "ci95": [
+      6.4807340699951446e-06,
+      1.4973787335002927e-05
+    ],
+    "estimated_objective": 0.212125654109506,
+    "weak_maximum_absolute_weight": 1.0109107127667777e-213,
+    "weak_nonzero_entries": 8192,
+    "log10_weak_group_variance": -426.1190522446782,
+    "interpretation": "Comparison with a feasible restricted witness, not an unrestricted optimality certificate"
+  },
+  {
+    "checkpoint": "expected_double_random_seed1.json",
+    "directions": 262144,
+    "evaluation_seed": 901921,
+    "restricted_benchmark": {
+      "s_good": 1.2854901959759224,
+      "s_bad": 0.0,
+      "effective_rank": 64.0,
+      "objective": 0.2121149268488035,
+      "successful_starts": 6,
+      "kkt_residual": 2.2505941554840092e-11,
+      "gradient": [
+        -2.2505941554840092e-11,
+        0.08986683618839172
+      ],
+      "random_objective": 0.2121149268488035,
+      "spectral_objective": 0.5046202265106114
+    },
+    "paired_objective_difference": 1.6932125452304232e-05,
+    "paired_standard_error": 2.2497795991591823e-06,
+    "ci95": [
+      1.2522557437952234e-05,
+      2.1341693466656228e-05
+    ],
+    "estimated_objective": 0.21213185897425582,
+    "weak_maximum_absolute_weight": 5.6361361158320255e-214,
+    "weak_nonzero_entries": 8192,
+    "log10_weak_group_variance": -426.7010321687682,
+    "interpretation": "Comparison with a feasible restricted witness, not an unrestricted optimality certificate"
+  },
+  {
+    "checkpoint": "expected_double_random_seed2.json",
+    "directions": 262144,
+    "evaluation_seed": 901922,
+    "restricted_benchmark": {
+      "s_good": 1.2854901959759224,
+      "s_bad": 0.0,
+      "effective_rank": 64.0,
+      "objective": 0.2121149268488035,
+      "successful_starts": 6,
+      "kkt_residual": 2.2505941554840092e-11,
+      "gradient": [
+        -2.2505941554840092e-11,
+        0.08986683618839172
+      ],
+      "random_objective": 0.2121149268488035,
+      "spectral_objective": 0.5046202265106114
+    },
+    "paired_objective_difference": 1.4858244622745907e-05,
+    "paired_standard_error": 2.2208693732315813e-06,
+    "ci95": [
+      1.0505340651212007e-05,
+      1.9211148594279808e-05
+    ],
+    "estimated_objective": 0.21212978509342625,
+    "weak_maximum_absolute_weight": 1.2873383102415568e-212,
+    "weak_nonzero_entries": 8192,
+    "log10_weak_group_variance": -424.64857023628974,
+    "interpretation": "Comparison with a feasible restricted witness, not an unrestricted optimality certificate"
+  }
+]

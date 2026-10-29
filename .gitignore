@@ -218,3 +218,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local research runs; the documented reference results remain versionable.
+SIGReg/results/local/
+
+# LaTeX build products and desktop metadata.
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+SIGReg/theory/main.out
+SIGReg/theory/main.pdf
+.DS_Store

@@ -1,0 +1,38 @@
+[
+  {
+    "d": 128,
+    "N": 32,
+    "method": "random",
+    "seeds": 3,
+    "variance_good_mean": 1.2673904337193518,
+    "variance_good_sd": 0.003705614525454395,
+    "variance_bad_mean": 0.0208848555619677,
+    "variance_bad_sd": 3.474161944564209e-05,
+    "effective_rank_mean": 49.234630047103366,
+    "effective_rank_sd": 0.24187343604099915,
+    "random_objective_mean": 0.21591361330828598,
+    "random_objective_sd": 0.00019243918842808545,
+    "spectral_objective_mean": 0.5308428084941784,
+    "spectral_objective_sd": 0.001472975959197772,
+    "random_objective_se_mean": 0.00011877024301237468,
+    "random_objective_se_sd": 1.322299914425478e-06
+  },
+  {
+    "d": 128,
+    "N": 32,
+    "method": "spectral",
+    "seeds": 3,
+    "variance_good_mean": 0.646992440563422,
+    "variance_good_sd": 0.0010713585266809754,
+    "variance_bad_mean": 0.48998176150080824,
+    "variance_bad_sd": 0.0011730693638849223,
+    "effective_rank_mean": 124.43498911374452,
+    "effective_rank_sd": 0.06560694766513675,
+    "random_objective_mean": 0.26098982645791463,
+    "random_objective_sd": 8.200921848533287e-05,
+    "spectral_objective_mean": 0.26671784386554886,
+    "spectral_objective_sd": 7.458865247056272e-06,
+    "random_objective_se_mean": 1.8727377548314385e-05,
+    "random_objective_se_sd": 3.185154914836747e-07
+  }
+]
