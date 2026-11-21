@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "scope": "Slurm GPU learned-encoder pilot; three seeds, 2000 updates, separate from CPU pilot and constructed experiments",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "architectures": [
+    "linear",
+    "mlp"
+  ],
+  "objectives": [
+    "alignment",
+    "linear_prediction",
+    "logdet"
+  ],
+  "worlds": [
+    {
+      "name": "d2_anisotropic_gaussian",
+      "rho": [
+        0.9,
+        0.1
+      ],
+      "observation": "gaussian"
+    },
+    {
+      "name": "d2_anisotropic_nonlinear",
+      "rho": [
+        0.9,
+        0.1
+      ],
+      "observation": "nonlinear",
+      "anchor": "cubic"
+    },
+    {
+      "name": "d8_anisotropic_gaussian",
+      "rho": [
+        0.9,
+        0.7857142857,
+        0.6714285714,
+        0.5571428571,
+        0.4428571429,
+        0.3285714286,
+        0.2142857143,
+        0.1
+      ],
+      "observation": "gaussian"
+    },
+    {
+      "name": "d8_anisotropic_nonlinear",
+      "rho": [
+        0.9,
+        0.7857142857,
+        0.6714285714,
+        0.5571428571,
+        0.4428571429,
+        0.3285714286,
+        0.2142857143,
+        0.1
+      ],
+      "observation": "nonlinear",
+      "anchor": "cubic"
+    },
+    {
+      "name": "d2_highcorr_gaussian",
+      "rho": [
+        0.99,
+        0.7
+      ],
+      "observation": "gaussian"
+    },
+    {
+      "name": "d2_isotropic_gaussian",
+      "rho": [
+        0.5,
+        0.5
+      ],
+      "observation": "gaussian"
+    }
+  ],
+  "training": {
+    "steps": 2000,
+    "batch": 256,
+    "width": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "lambda": 0.1,
+    "slices": 16,
+    "log_every": 250,
+    "preprocessing_n": 8192,
+    "validation_n": 4096,
+    "test_n": 8192,
+    "selection": "fixed final update",
+    "cross_covariance_ridge": 1e-05
+  },
+  "recovery": {
+    "n": 10000,
+    "preprocess_n": 4096,
+    "selection_n": 4096,
+    "diagnostic_n": 4096,
+    "max_sweeps": 80,
+    "restarts": 3,
+    "dsreg_steps": 150,
+    "dsreg_restarts": 2,
+    "dsreg_anchors": 128,
+    "dsreg_neighbors": 128
+  },
+  "probes": {
+    "budgets": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      256,
+      512
+    ],
+    "repetitions": 5,
+    "validation_budget": "n additional independent labeled examples per budget, shared across methods",
+    "test_n": 2048,
+    "access_fit_n": 4096,
+    "access_val_n": 2048,
+    "access_test_n": 4096,
+    "sparse_terms": 3,
+    "coordinate_limit": 2,
+    "flex_steps": 800,
+    "flex_width": 64,
+    "constructed_unknown_repetitions": 12
+  },
+  "matching": {
+    "max_mean_rms": 0.1,
+    "max_covariance_rmse": 0.2,
+    "max_gaussian_cf_unbiased": 0.005,
+    "min_eigenvalue": 0.5,
+    "max_pair_covariance_rmse_difference": 0.1,
+    "max_pair_gaussian_cf_difference": 0.001
+  },
+  "uncertainty": "Student-t 95% intervals over independent seeds; downstream tasks first averaged within seed; no seed dropping",
+  "causal_scope": "No interventions, no temporal prediction; evaluation targets are view-specific Z, shared S separately"
+}

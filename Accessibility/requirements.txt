@@ -1,0 +1,5 @@
+# Python 3.9.21; executed on CPU and H100 using torch 2.8.0+cu128.
+numpy==2.0.2
+scipy==1.13.1
+torch==2.8.0
+matplotlib==3.9.4

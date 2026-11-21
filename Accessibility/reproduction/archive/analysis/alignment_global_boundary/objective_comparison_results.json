@@ -1,0 +1,287 @@
+{
+  "note": "Analytic Gaussian-preserving construction; numerical evaluation only.",
+  "experiments": [
+    {
+      "correlations": [
+        0.9,
+        0.1
+      ],
+      "quadrature_order_per_axis": 20,
+      "base_scores": {
+        "trace_score": 1.0,
+        "linear_predictor_score": 0.8200000000000001,
+        "logdet_score_nats": 0.8353907713375762,
+        "Bayes_predictor_score": 0.8200000000000001
+      },
+      "analytic_time_squared_coefficients": {
+        "trace_score": 0.6100000000000001,
+        "linear_predictor_score": -1.1740000000000002,
+        "logdet_score_nats": -3.693407761828816,
+        "Bayes_predictor_score": 0.49029999999999996,
+        "primitive_linear_risk": 3.0,
+        "product_quadratic_risk": 8.0
+      },
+      "rows": [
+        {
+          "time": 0.01,
+          "cross_covariance": [
+            [
+              0.8999190172754747,
+              -2.7581213289439498e-17
+            ],
+            [
+              -3.835059758861363e-18,
+              0.1001419712259716
+            ]
+          ],
+          "scores": {
+            "trace_score": 1.0000609885014464,
+            "linear_predictor_score": 0.8198826520550795,
+            "logdet_score_nats": 0.8350216841925409,
+            "Bayes_predictor_score": 0.820049019917551
+          },
+          "score_changes_over_time_squared": {
+            "trace_score": 0.6098850144642398,
+            "linear_predictor_score": -1.173479449205761,
+            "logdet_score_nats": -3.6908714503536277,
+            "Bayes_predictor_score": 0.4901991755090762
+          },
+          "primitive_linear_risk": 0.0002999700027679353,
+          "product_quadratic_risk": 0.000799630121463335,
+          "risk_changes_over_time_squared": {
+            "primitive_linear_risk": 2.999700027679353,
+            "product_quadratic_risk": 7.99630121463335
+          },
+          "joint_nonGaussianity_KL_via_invariance_nats": 0.0003690871450353628,
+          "primitive_risk_lower_bound_from_trace_gain": 8.589929781186475e-05,
+          "Gaussian_moment_quadrature_error": {
+            "mean_norm": 2.230848198574549e-15,
+            "covariance_frobenius": 2.2207608318085753e-16,
+            "fourth_moment_max": 2.220446049250313e-15
+          }
+        },
+        {
+          "time": 0.025,
+          "cross_covariance": [
+            [
+              0.8994944239098278,
+              -1.8065578564245535e-16
+            ],
+            [
+              -1.1272944582161965e-16,
+              0.10088637723722826
+            ]
+          ],
+          "scores": {
+            "trace_score": 1.000380801147056,
+            "linear_predictor_score": 0.8192682797569253,
+            "logdet_score_nats": 0.8330922615963908,
+            "Bayes_predictor_score": 0.8203060439228085
+          },
+          "score_changes_over_time_squared": {
+            "trace_score": 0.609281835289721,
+            "linear_predictor_score": -1.1707523889196378,
+            "logdet_score_nats": -3.677615585896631,
+            "Bayes_predictor_score": 0.48967027649347006
+          },
+          "primitive_linear_risk": 0.0018738288000172965,
+          "product_quadratic_risk": 0.004985576486542853,
+          "risk_changes_over_time_squared": {
+            "primitive_linear_risk": 2.998126080027674,
+            "product_quadratic_risk": 7.976922378468563
+          },
+          "joint_nonGaussianity_KL_via_invariance_nats": 0.002298509741185395,
+          "primitive_risk_lower_bound_from_trace_gain": 0.0005363396437409516,
+          "Gaussian_moment_quadrature_error": {
+            "mean_norm": 5.700235685283499e-15,
+            "covariance_frobenius": 1.616560942391394e-15,
+            "fourth_moment_max": 2.220446049250313e-14
+          }
+        },
+        {
+          "time": 0.05,
+          "cross_covariance": [
+            [
+              0.8979857306227143,
+              -9.175882162946594e-17
+            ],
+            [
+              2.177012779523682e-16,
+              0.10353210522423699
+            ]
+          ],
+          "scores": {
+            "trace_score": 1.0015178358469512,
+            "linear_predictor_score": 0.8170972692141724,
+            "logdet_score_nats": 0.8263130778049368,
+            "Bayes_predictor_score": 0.8212194680525343
+          },
+          "score_changes_over_time_squared": {
+            "trace_score": 0.6071343387804794,
+            "linear_predictor_score": -1.16109231433108,
+            "logdet_score_nats": -3.6310774130557713,
+            "Bayes_predictor_score": 0.4877872210137023
+          },
+          "primitive_linear_risk": 0.007481293117276966,
+          "product_quadratic_risk": 0.01977063531145562,
+          "risk_changes_over_time_squared": {
+            "primitive_linear_risk": 2.992517246910786,
+            "product_quadratic_risk": 7.908254124582246
+          },
+          "joint_nonGaussianity_KL_via_invariance_nats": 0.00907769353263943,
+          "primitive_risk_lower_bound_from_trace_gain": 0.0021377969675368995,
+          "Gaussian_moment_quadrature_error": {
+            "mean_norm": 1.1273820275686385e-14,
+            "covariance_frobenius": 6.2212172552852216e-15,
+            "fourth_moment_max": 9.370282327836321e-14
+          }
+        },
+        {
+          "time": 0.1,
+          "cross_covariance": [
+            [
+              0.8920684568441557,
+              -8.429238053503919e-17
+            ],
+            [
+              1.4736624962201853e-16,
+              0.11391802043590862
+            ]
+          ],
+          "scores": {
+            "trace_score": 1.0059864772800644,
+            "linear_predictor_score": 0.8087634470763494,
+            "logdet_score_nats": 0.800824858334535,
+            "Bayes_predictor_score": 0.8248034537619766
+          },
+          "score_changes_over_time_squared": {
+            "trace_score": 0.5986477280064405,
+            "linear_predictor_score": -1.1236552923650664,
+            "logdet_score_nats": -3.456591300304123,
+            "Bayes_predictor_score": 0.48034537619765494
+          },
+          "primitive_linear_risk": 0.029702738278543084,
+          "product_quadratic_risk": 0.07641820330169324,
+          "risk_changes_over_time_squared": {
+            "primitive_linear_risk": 2.970273827854308,
+            "product_quadratic_risk": 7.641820330169323
+          },
+          "joint_nonGaussianity_KL_via_invariance_nats": 0.03456591300304124,
+          "primitive_risk_lower_bound_from_trace_gain": 0.008431658140935782,
+          "Gaussian_moment_quadrature_error": {
+            "mean_norm": 2.219745461700247e-14,
+            "covariance_frobenius": 2.458715658540572e-14,
+            "fourth_moment_max": 3.5127456499139953e-13
+          }
+        }
+      ]
+    },
+    {
+      "correlations": [
+        0.99,
+        0.7
+      ],
+      "quadrature_order_per_axis": 20,
+      "base_scores": {
+        "trace_score": 1.69,
+        "linear_predictor_score": 1.4701,
+        "logdet_score_nats": 2.295190050257727,
+        "Bayes_predictor_score": 1.4701
+      },
+      "analytic_time_squared_coefficients": {
+        "trace_score": 0.2632000000000001,
+        "linear_predictor_score": 0.19622000000000006,
+        "logdet_score_nats": -14.006474923637777,
+        "Bayes_predictor_score": 0.4413410200000002,
+        "primitive_linear_risk": 3.0,
+        "product_quadratic_risk": 8.0
+      },
+      "rows": [
+        {
+          "time": 0.01,
+          "cross_covariance": [
+            [
+              0.9899703060885572,
+              1.2652102209662795e-16
+            ],
+            [
+              1.8602147276831705e-16,
+              0.7000560085194133
+            ]
+          ],
+          "scores": {
+            "trace_score": 1.6900263146079704,
+            "linear_predictor_score": 1.4701196220012045,
+            "logdet_score_nats": 2.2937918989146118,
+            "Bayes_predictor_score": 1.4701441255854526
+          },
+          "score_changes_over_time_squared": {
+            "trace_score": 0.2631460797042351,
+            "linear_predictor_score": 0.1962200120453339,
+            "logdet_score_nats": -13.981513431153836,
+            "Bayes_predictor_score": 0.44125585452636784
+          },
+          "primitive_linear_risk": 0.0002999700027679353,
+          "product_quadratic_risk": 0.000799630121463335,
+          "risk_changes_over_time_squared": {
+            "primitive_linear_risk": 2.999700027679353,
+            "product_quadratic_risk": 7.99630121463335
+          },
+          "joint_nonGaussianity_KL_via_invariance_nats": 0.0013981513431153836,
+          "primitive_risk_lower_bound_from_trace_gain": 9.394719018358981e-05,
+          "Gaussian_moment_quadrature_error": {
+            "mean_norm": 2.230848198574549e-15,
+            "covariance_frobenius": 2.2207608318085753e-16,
+            "fourth_moment_max": 2.220446049250313e-15
+          }
+        },
+        {
+          "time": 0.05,
+          "cross_covariance": [
+            [
+              0.9892612851286959,
+              4.3211005887851473e-16
+            ],
+            [
+              5.707549216496211e-17,
+              0.7013933552310427
+            ]
+          ],
+          "scores": {
+            "trace_score": 1.6906546403597387,
+            "linear_predictor_score": 1.4705905290167387,
+            "logdet_score_nats": 2.2616585519381798,
+            "Bayes_predictor_score": 1.4711980462830303
+          },
+          "score_changes_over_time_squared": {
+            "trace_score": 0.2618561438954891,
+            "linear_predictor_score": 0.1962116066954955,
+            "logdet_score_nats": -13.41259932781895,
+            "Bayes_predictor_score": 0.4392185132121361
+          },
+          "primitive_linear_risk": 0.007481293117276966,
+          "product_quadratic_risk": 0.01977063531145562,
+          "risk_changes_over_time_squared": {
+            "primitive_linear_risk": 2.992517246910786,
+            "product_quadratic_risk": 7.908254124582246
+          },
+          "joint_nonGaussianity_KL_via_invariance_nats": 0.03353149831954738,
+          "primitive_risk_lower_bound_from_trace_gain": 0.0023371665824302853,
+          "Gaussian_moment_quadrature_error": {
+            "mean_norm": 1.1273820275686385e-14,
+            "covariance_frobenius": 6.2212172552852216e-15,
+            "fourth_moment_max": 9.370282327836321e-14
+          }
+        }
+      ]
+    }
+  ],
+  "linear_predictor_higher_order_direction": {
+    "a": 0.93,
+    "b": 0.47,
+    "m": 3,
+    "coefficient_divided_by_2_m_factorial": 0.009422223500000437,
+    "m1_best_possible_coefficient_divided_by_2": -0.02334148874999986,
+    "note": "Positive m3 curvature but no positive m1 curvature at a=.93."
+  }
+}

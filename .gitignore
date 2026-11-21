@@ -236,6 +236,11 @@ SIGReg/results/**/*.npz
 SIGReg/results/**/*.pt
 SIGReg/results/**/*.pth
 SIGReg/results/**/*.ckpt
+# Accessibility outputs are local; keep only the results directory guide.
+Accessibility/results/*
+!Accessibility/results/README.md
+Accessibility/reproduction/rerun/
+Accessibility/reproduction/comparison.json
 
 # LaTeX build products and desktop metadata.
 *.aux

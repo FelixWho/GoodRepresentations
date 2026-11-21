@@ -1,5 +1,42 @@
 # GoodRepresentations
 
+## Research goal: what makes a learned representation good?
+
+**We are trying to find a feasible, theoretically meaningful wedge into this
+fundamental question.** Our focus is self-supervised representation learning,
+particularly JEPA/LeJEPA: which mathematically well-defined properties make a
+representation useful, and what can training objectives guarantee about them?
+
+Disentanglement, compositionality, interaction structure, and accessibility of
+information are candidate properties. We do not need to solve compositionality
+in full or establish that every useful representation must disentangle its
+variables. A narrow, rigorous result that improves our understanding is a success.
+
+The desired contribution combines a precise, testable hypothesis, a theorem or
+counterexample, and a practical consequence such as a regularizer or an improved
+evaluation criterion. Formalization is the main bottleneck. We favor a small
+but consequential insight over an ambitious objective with unclear guarantees.
+
+The preferred next direction is to characterize what LeJEPA objectives do or do
+not guarantee at the population optimum, then identify a minimal useful
+structural constraint. Connecting approximate factor recovery to generalization
+on unseen combinations is another candidate. Begin with one mathematical question
+and a minimal experiment; existing proposals do not determine the next project.
+
+The repository contains three related research strands:
+
+- **[SIGReg](SIGReg/README.md):** information preservation, selective collapse,
+  and the consequences of Gaussian regularization.
+- **[CompositionalMVP](CompositionalMVP/README.md):** exploratory tests of factor
+  recovery, interaction accessibility, and reusable computation, with their
+  limitations and open questions.
+- **[Accessibility](Accessibility/README.md):** Slurm experiments separating
+  JEPA objective effects, unlabeled axis recovery and sparse interaction
+  label efficiency, with the supplied synthetic reproductions kept separately.
+
+[AGENTS.md](AGENTS.md) records the research priorities and working principles
+for future agents, including the preferred training setting and novelty checks.
+
 ## Saved artifacts
 
 The repository retains source code, research notes, reports, figures, configurations,
@@ -12,8 +49,12 @@ Historical reports still describe their original runs. Replaying removed
 checkpoints, resuming those runs, or auditing their raw arrays requires regenerating
 the artifacts using the saved source and configurations. Generated binary outputs
 are now ignored by Git; reports and compact metrics remain versionable.
+For Accessibility, all generated outputs (including JSON/CSV tables and figures)
+are ignored; its concise report, code, configs and supplied references are retained.
 
-Research for Guarantees of Machine Learning, Fall 2026. The current project asks:
+## SIGReg research strand
+
+Research for Guarantees of Machine Learning, Fall 2026. This strand asks:
 **Can LeJEPA's random-slice Gaussian regularizer favor a representation that
 suppresses some of the information shared between two views?**
 
@@ -126,8 +167,13 @@ commands and explains how to rerun the full campaign.
 
 ```text
 papers/
-  README.md              Plain-language guide to the four local papers
+  README.md              Plain-language guide to the local papers
   *.pdf                  Source papers
+Accessibility/
+  README.md              JEPA accessibility experiment and Slurm instructions
+  REPORT.md              Completed pilot conclusions and limitations
+  slurm/                 GPU pipeline and CPU checks/report jobs
+  results/               Separate learned and constructed experiment evidence
 SIGReg/
   README.md              Code map and experiment workflow
   EMPIRICAL_REPORT.md    Main results, generated from saved runs

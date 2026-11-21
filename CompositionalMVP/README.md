@@ -1,6 +1,77 @@
-# A small empirical test of algebraically constrained prediction
+# CompositionalMVP: what makes a learned representation good?
 
-**New proposal: learn representations by executing shared programs.**
+## Overarching research goal
+
+**We are trying to find a feasible, theoretically meaningful wedge into the
+fundamental question: What makes a learned representation good?** Our focus is
+self-supervised representation learning, particularly JEPA/LeJEPA, and properties
+that are mathematically well-defined, useful, and potentially enforceable through
+training objectives.
+
+**Disentanglement, compositionality, interaction structure, and accessibility of
+information are candidate properties, not fixed ultimate objectives.** This
+folder's name reflects an exploratory research direction. We do not need to solve
+compositionality in full, prove that it is always desirable, or assume every good
+representation must disentangle its variables.
+
+A successful contribution would combine:
+
+1. A precise, testable hypothesis about a desirable representation property.
+2. A theorem or counterexample explaining when it emerges, fails, or matters.
+3. A practical consequence, such as a regularizer, a useful application of an
+   existing method, or a better evaluation criterion.
+
+Our main bottleneck is formalization. A narrow theorem, counterexample, and
+minimal numerical experiment can be more valuable than a large campaign with
+unclear guarantees. Conceptual insight matters more than mathematical machinery
+for its own sake.
+
+## Questions and preferred setting
+
+We distinguish retaining information, separating variables, exposing their
+interactions, and reusing structure on new combinations. Each requires its own
+definition and evidence. In particular, good reconstruction or beating an affine
+prediction bound does not establish compositionality, and disentanglement does
+not automatically guarantee generalization to unseen combinations.
+
+The preferred setting is LeJEPA-style training with multiple augmented views:
+unknown primitives learned without factor labels, interventions, a supplied
+primitive decomposition, or observed composition triples. Prefer mask-free
+methods where feasible and no temporal prediction requirement. Synthetic ground
+truth is appropriate for evaluation. Historical benchmarks that use extra
+structure or task supervision test narrower questions and must be labeled as such.
+
+Prioritize what successfully optimized objectives can guarantee, including at
+the population optimum. Weak gradients or failed training are diagnostics, not
+evidence that the optimum lacks the desired property. For generalization claims,
+state the downstream function class and distribution shift; for a regularizer,
+check coordinate changes, degenerate encodings, and unconstrained readouts for
+shortcuts. Specify whether the desired property depends on a coordinate system.
+
+The preferred immediate direction is **what LeJEPA objectives imply about a
+restricted notion of composition or simple-readout accessibility**: can equally
+optimal representations behave differently, and what minimal extra constraint
+distinguishes them? Other candidates are quantitative generalization guarantees
+from approximate factor recovery, and reconstruction-free interaction recovery
+beyond DSReg. Restricted polynomial features and teacher reconstruction can help
+study accessibility, but are not themselves evidence of reusable composition.
+
+For any next proposal, specify the setting, mathematical property, failure case,
+positive result, and distinguishing experiment. Start with two or three latent
+variables where possible and choose one precise question. Check prior work before
+claiming novelty; neither generic invertible-reparameterization arguments nor an
+existing interaction result renamed for JEPA is enough. The full working guidance
+and prior-work leads are in [AGENTS.md](../AGENTS.md).
+
+## Existing experiments and proposals
+
+The material below records exploratory work, including negative results and
+benchmarks with stronger assumptions than the preferred setting. It does not
+establish a general method for learning compositional representations. Earlier
+proposal reviews establish neither empirical success nor a mandate to continue
+that direction. The research goal above guides future work.
+
+**Unimplemented proposal: learn representations by executing shared programs.**
 [Proposal](SHARED_PROGRAM_ENCODER_PROPOSAL.md) ·
 [final separate-agent review](SHARED_PROGRAM_ENCODER_REVIEW_2.md) ·
 [review history](SHARED_PROGRAM_ENCODER_REVIEW_LOG.md).

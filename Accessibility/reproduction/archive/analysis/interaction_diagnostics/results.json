@@ -1,0 +1,100 @@
+{
+  "description": "Gaussian quadrature population checks and independent-block diagnostic",
+  "quadrature": [
+    {
+      "case": "additive_plus_quadratic",
+      "cubic_amplitude": 0.0,
+      "quartic_amplitude": 0.0,
+      "third_order": {
+        "order": 3,
+        "tensor_norm_squared": 1.6499999999999906,
+        "mixed_chaos_energy": 0.0,
+        "contraction_score": 2.8366315414133093e-31,
+        "lower_energy_bound": 4.727719235688849e-32,
+        "upper_energy_bound": 7.091578853533273e-32
+      },
+      "fourth_order": {
+        "order": 4,
+        "tensor_norm_squared": 8.107415060977073e-30,
+        "mixed_chaos_energy": 3.3714727737465106e-31,
+        "contraction_score": 4.270945061587394e-30,
+        "lower_energy_bound": 1.779560442328081e-31,
+        "upper_energy_bound": 3.559120884656162e-31
+      }
+    },
+    {
+      "case": "mixed_cubic",
+      "cubic_amplitude": 0.6,
+      "quartic_amplitude": 0.0,
+      "third_order": {
+        "order": 3,
+        "tensor_norm_squared": 3.809999999999991,
+        "mixed_chaos_energy": 0.35999999999999993,
+        "contraction_score": 2.1599999999999997,
+        "lower_energy_bound": 0.35999999999999993,
+        "upper_energy_bound": 0.5399999999999999
+      },
+      "fourth_order": {
+        "order": 4,
+        "tensor_norm_squared": 9.559899311044995e-30,
+        "mixed_chaos_energy": 3.97781602863244e-31,
+        "contraction_score": 4.935459190779212e-30,
+        "lower_energy_bound": 2.0564413294913384e-31,
+        "upper_energy_bound": 4.112882658982677e-31
+      }
+    },
+    {
+      "case": "quartic_blindspot",
+      "cubic_amplitude": 0.0,
+      "quartic_amplitude": 2.0,
+      "third_order": {
+        "order": 3,
+        "tensor_norm_squared": 1.6499999999999924,
+        "mixed_chaos_energy": 0.0,
+        "contraction_score": 2.044138291019058e-31,
+        "lower_energy_bound": 3.40689715169843e-32,
+        "upper_energy_bound": 5.110345727547645e-32
+      },
+      "fourth_order": {
+        "order": 4,
+        "tensor_norm_squared": 95.9999999999999,
+        "mixed_chaos_energy": 3.999999999999996,
+        "contraction_score": 63.99999999999993,
+        "lower_energy_bound": 2.666666666666664,
+        "upper_energy_bound": 5.333333333333328
+      }
+    }
+  ],
+  "independent_block_checks": [
+    {
+      "case": "null",
+      "sample_count_per_block": 4000,
+      "repeats": 300,
+      "true_score": 0.0,
+      "cross_mean": -0.00024826573049787016,
+      "cross_standard_error": 0.0008610039018063882,
+      "single_block_squared_mean": 0.04051640573466041,
+      "single_block_squared_standard_error": 0.002124909322635449
+    },
+    {
+      "case": "mixed_cubic",
+      "sample_count_per_block": 4000,
+      "repeats": 300,
+      "true_score": 2.1599999999999997,
+      "cross_mean": 2.192317100921156,
+      "cross_standard_error": 0.01713743844188338,
+      "single_block_squared_mean": 2.2741525097706092,
+      "single_block_squared_standard_error": 0.028658358895641438
+    },
+    {
+      "case": "quartic_blindspot",
+      "sample_count_per_block": 4000,
+      "repeats": 300,
+      "true_score": 0.0,
+      "cross_mean": 0.0064859774351830705,
+      "cross_standard_error": 0.030681534029500933,
+      "single_block_squared_mean": 0.8770362835096197,
+      "single_block_squared_standard_error": 0.05917233907092634
+    }
+  ]
+}

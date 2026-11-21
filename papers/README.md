@@ -9,6 +9,14 @@ This guide summarizes the local PDFs as read on 29 October 2026. References
 below use PDF page numbers. It explains the authors' ideas and evidence;
 the final section connects them to this repository.
 
+## Additional resource: BroJEPA
+
+[BroJEPA.pdf](BroJEPA.pdf) was supplied by the user and added on November 21,
+2026 as a source of research inspiration. It has not been independently reviewed
+for this repository and is not included in the four-paper synthesis below.
+Use it to generate hypotheses and identify related work; verify its assumptions,
+proofs, experimental methods, and novelty claims before relying on its conclusions.
+
 ## The problem they share
 
 Imagine showing a model two different crops of a photograph of a dog. We want

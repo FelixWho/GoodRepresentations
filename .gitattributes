@@ -1,0 +1,4 @@
+*.pdf binary
+
+# Preserve supplied archive files and byte-identical reproduction scripts.
+Accessibility/reproduction/** -whitespace
