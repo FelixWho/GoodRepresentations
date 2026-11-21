@@ -1,0 +1,33 @@
+{
+  "posthoc": true,
+  "world": 0,
+  "condition": "reuse",
+  "seed": 17,
+  "public_source_id": 0,
+  "rows": [
+    17,
+    26
+  ],
+  "observed_outcomes": [
+    3,
+    0
+  ],
+  "complete_exposed_codes": [
+    [
+      1,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      2,
+      2,
+      0
+    ]
+  ],
+  "same_visible_layout": true,
+  "purpose": "Illustration only; unchanged primary criteria and no new training"
+}

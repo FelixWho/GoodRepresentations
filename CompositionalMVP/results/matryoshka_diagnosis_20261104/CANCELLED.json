@@ -1,0 +1,13 @@
+{
+  "status": "cancelled_by_user",
+  "cancelled_utc": "2026-11-05T10:07:19.814678+00:00",
+  "request": "cancel all jobs related to this",
+  "terminated_pids": [
+    65503,
+    65501,
+    65502
+  ],
+  "process_verification": "No related experiment, diagnostic evaluation, monitoring or helper jobs remained after termination.",
+  "saved_results_preserved": true,
+  "resume_policy": "Do not resume training, evaluation, monitoring, or follow-up analysis without a new user instruction."
+}

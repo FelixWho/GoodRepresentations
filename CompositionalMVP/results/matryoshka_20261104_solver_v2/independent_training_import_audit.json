@@ -1,0 +1,38 @@
+{
+  "independent_final_parameter_norms": {
+    "cells": [
+      {
+        "combined_row_l1_max": 1.0000001192092896,
+        "product_row_l1_max": 1.000000238418579
+      }
+    ],
+    "head_row_l1_max": 10.00000286102295,
+    "head_bias_abs_max": 0.9608862400054932
+  },
+  "parameter_count": 2599040,
+  "optimizer_step_verified": 50000,
+  "training_seconds": 813.161610915995,
+  "full_only_parent": null,
+  "import_verification": {
+    "source_manifest_sha256": "7716a086b1ddb4dae2ae7aacad3410cbd66c94c1dd0b32673029c4bf94a07828",
+    "source_checkpoint_sha256": "b1e59409cba02acef57cede227a0b0452baaaa90161d4ddbfe3b191625be4daf",
+    "exactly_equal_tensor_fields": 52,
+    "all_nonprovenance_values_exact": true,
+    "training_log_and_completion_exact_except_provenance": true,
+    "sole_scientific_change": "Source probe solver maximum iterations 20000 to 200000; recompute residual at returned iterate."
+  },
+  "training_log_audit": {
+    "rows": 200,
+    "duplicate_rows_from_resumes": 0,
+    "diagnostics": 20,
+    "positive_reader_gradient_checkpoints": 20,
+    "zero_reader_gradient_checkpoints": 0,
+    "max_prefix_error": 2.384185791015625e-07,
+    "max_port_magnitude": 0.9999921917915344,
+    "full_compute_includes_parent_diagnostics": false,
+    "continuation_has_new_periodic_diagnostics": false
+  },
+  "manifest_sha256": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+  "imported_checkpoint_sha256": "36cf06dd503bf498c761a126ece40af029cbbf6ea7576ead10844d80ffd1347b",
+  "new_scientific_evaluation_performed": false
+}

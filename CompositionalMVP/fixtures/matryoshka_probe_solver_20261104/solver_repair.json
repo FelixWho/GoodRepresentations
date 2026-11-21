@@ -1,0 +1,6754 @@
+{
+  "source_only": true,
+  "old_cap": 20000,
+  "new_cap": 200000,
+  "stopping_tolerance": 1e-08,
+  "acceptance_tolerance": 1e-07,
+  "completed_updates": 33621,
+  "final_residual": 8.729276852951693e-09,
+  "l1_norm": 10.0,
+  "bias": -2.3788156127876032,
+  "direct_replay_max_difference": 0.0,
+  "unchanged": {
+    "ridge": 0.001,
+    "coefficient_l1_bound": 10.0,
+    "bias_bound": 5.0,
+    "objective": "same source-standardized constrained ridge",
+    "data": "exact captured source-only moments"
+  },
+  "hashes": {
+    "matryoshka_evaluate.py": "b0de2e123c12b1b24c6a586056d94b0b5be0661b122d33b5c718fba20790a33b",
+    "test_matryoshka_data_eval.py": "e044784f810b8fc05c5ddc2d935272775e48f9eb2783df0969edf93056bd899d",
+    "fixtures/matryoshka_probe_solver_20261104/moments.npz": "00c306006a1de9e3a7459f6a5b7b07f74029fc2878cf71385055c1050a971054"
+  },
+  "residual_trace": [
+    {
+      "completed_updates": 1,
+      "residual": 0.7481616465228186
+    },
+    {
+      "completed_updates": 21,
+      "residual": 0.024429646205701695
+    },
+    {
+      "completed_updates": 41,
+      "residual": 0.022885482078519676
+    },
+    {
+      "completed_updates": 61,
+      "residual": 0.005702458215313675
+    },
+    {
+      "completed_updates": 81,
+      "residual": 0.004523980055978111
+    },
+    {
+      "completed_updates": 101,
+      "residual": 0.0043297452309899375
+    },
+    {
+      "completed_updates": 121,
+      "residual": 0.0034601231519788243
+    },
+    {
+      "completed_updates": 141,
+      "residual": 0.007613310292923845
+    },
+    {
+      "completed_updates": 161,
+      "residual": 0.002493748307996251
+    },
+    {
+      "completed_updates": 181,
+      "residual": 0.002787090521066665
+    },
+    {
+      "completed_updates": 201,
+      "residual": 0.001058353540254816
+    },
+    {
+      "completed_updates": 221,
+      "residual": 0.0054387465961473844
+    },
+    {
+      "completed_updates": 241,
+      "residual": 0.001997463923571115
+    },
+    {
+      "completed_updates": 261,
+      "residual": 0.0008344978450635828
+    },
+    {
+      "completed_updates": 281,
+      "residual": 0.0005200929859033934
+    },
+    {
+      "completed_updates": 301,
+      "residual": 0.0023338452091585114
+    },
+    {
+      "completed_updates": 321,
+      "residual": 0.004110713274568236
+    },
+    {
+      "completed_updates": 341,
+      "residual": 0.0010827643240811937
+    },
+    {
+      "completed_updates": 361,
+      "residual": 0.0007240793650912714
+    },
+    {
+      "completed_updates": 381,
+      "residual": 0.0006978079591491728
+    },
+    {
+      "completed_updates": 401,
+      "residual": 0.0005953325659033966
+    },
+    {
+      "completed_updates": 421,
+      "residual": 0.000490565970380971
+    },
+    {
+      "completed_updates": 441,
+      "residual": 0.00031561617366294227
+    },
+    {
+      "completed_updates": 461,
+      "residual": 0.00023096129664128037
+    },
+    {
+      "completed_updates": 481,
+      "residual": 0.00018592879515911992
+    },
+    {
+      "completed_updates": 501,
+      "residual": 0.0001563057019870366
+    },
+    {
+      "completed_updates": 521,
+      "residual": 0.00021554413638604663
+    },
+    {
+      "completed_updates": 541,
+      "residual": 0.00015976962493594152
+    },
+    {
+      "completed_updates": 561,
+      "residual": 0.00019148574276004135
+    },
+    {
+      "completed_updates": 581,
+      "residual": 0.0002786245241536159
+    },
+    {
+      "completed_updates": 601,
+      "residual": 0.00029982216403540553
+    },
+    {
+      "completed_updates": 621,
+      "residual": 0.00021455341010019865
+    },
+    {
+      "completed_updates": 641,
+      "residual": 0.00017190574851292227
+    },
+    {
+      "completed_updates": 661,
+      "residual": 0.00015914490544856574
+    },
+    {
+      "completed_updates": 681,
+      "residual": 0.0001378622374848092
+    },
+    {
+      "completed_updates": 701,
+      "residual": 0.00011502401166216467
+    },
+    {
+      "completed_updates": 721,
+      "residual": 0.00010487075055467728
+    },
+    {
+      "completed_updates": 741,
+      "residual": 0.0001252255230572992
+    },
+    {
+      "completed_updates": 761,
+      "residual": 0.00014097969424348535
+    },
+    {
+      "completed_updates": 781,
+      "residual": 0.0001359201676011354
+    },
+    {
+      "completed_updates": 801,
+      "residual": 0.00011791041649469637
+    },
+    {
+      "completed_updates": 821,
+      "residual": 0.00010438477867618818
+    },
+    {
+      "completed_updates": 841,
+      "residual": 9.344800830445104e-05
+    },
+    {
+      "completed_updates": 861,
+      "residual": 8.371435574594513e-05
+    },
+    {
+      "completed_updates": 881,
+      "residual": 5.9929820042445036e-05
+    },
+    {
+      "completed_updates": 901,
+      "residual": 3.274942896306272e-05
+    },
+    {
+      "completed_updates": 921,
+      "residual": 3.795858934390036e-05
+    },
+    {
+      "completed_updates": 941,
+      "residual": 6.123059941640049e-05
+    },
+    {
+      "completed_updates": 961,
+      "residual": 6.977475811927322e-05
+    },
+    {
+      "completed_updates": 981,
+      "residual": 6.014152162141823e-05
+    },
+    {
+      "completed_updates": 1001,
+      "residual": 7.306684450096693e-05
+    },
+    {
+      "completed_updates": 1021,
+      "residual": 7.99175338781058e-05
+    },
+    {
+      "completed_updates": 1041,
+      "residual": 8.00726233176841e-05
+    },
+    {
+      "completed_updates": 1061,
+      "residual": 7.786443973502904e-05
+    },
+    {
+      "completed_updates": 1081,
+      "residual": 7.537505486027023e-05
+    },
+    {
+      "completed_updates": 1101,
+      "residual": 6.970742217775248e-05
+    },
+    {
+      "completed_updates": 1121,
+      "residual": 5.7679452621808206e-05
+    },
+    {
+      "completed_updates": 1141,
+      "residual": 5.4036594780564605e-05
+    },
+    {
+      "completed_updates": 1161,
+      "residual": 6.323083146817945e-05
+    },
+    {
+      "completed_updates": 1181,
+      "residual": 5.7044647982890426e-05
+    },
+    {
+      "completed_updates": 1201,
+      "residual": 6.615771537234194e-05
+    },
+    {
+      "completed_updates": 1221,
+      "residual": 7.558990273932054e-05
+    },
+    {
+      "completed_updates": 1241,
+      "residual": 6.880762403863718e-05
+    },
+    {
+      "completed_updates": 1261,
+      "residual": 5.0065073902848694e-05
+    },
+    {
+      "completed_updates": 1281,
+      "residual": 5.1515600883504036e-05
+    },
+    {
+      "completed_updates": 1301,
+      "residual": 4.7070412342525455e-05
+    },
+    {
+      "completed_updates": 1321,
+      "residual": 3.258714038579279e-05
+    },
+    {
+      "completed_updates": 1341,
+      "residual": 1.3428741002226043e-05
+    },
+    {
+      "completed_updates": 1361,
+      "residual": 1.2460595222691953e-05
+    },
+    {
+      "completed_updates": 1381,
+      "residual": 2.55983129882999e-05
+    },
+    {
+      "completed_updates": 1401,
+      "residual": 3.752131916194734e-05
+    },
+    {
+      "completed_updates": 1421,
+      "residual": 4.585046082766145e-05
+    },
+    {
+      "completed_updates": 1441,
+      "residual": 4.8174221872179974e-05
+    },
+    {
+      "completed_updates": 1461,
+      "residual": 4.887835811070253e-05
+    },
+    {
+      "completed_updates": 1481,
+      "residual": 4.4442680650718614e-05
+    },
+    {
+      "completed_updates": 1501,
+      "residual": 4.2912595145427506e-05
+    },
+    {
+      "completed_updates": 1521,
+      "residual": 4.130461982904877e-05
+    },
+    {
+      "completed_updates": 1541,
+      "residual": 3.4194426117568136e-05
+    },
+    {
+      "completed_updates": 1561,
+      "residual": 2.628158471639429e-05
+    },
+    {
+      "completed_updates": 1581,
+      "residual": 3.0473072006094963e-05
+    },
+    {
+      "completed_updates": 1601,
+      "residual": 3.3341970309280994e-05
+    },
+    {
+      "completed_updates": 1621,
+      "residual": 3.508821988942386e-05
+    },
+    {
+      "completed_updates": 1641,
+      "residual": 3.537090976503827e-05
+    },
+    {
+      "completed_updates": 1661,
+      "residual": 3.380367388929938e-05
+    },
+    {
+      "completed_updates": 1681,
+      "residual": 3.227492215580979e-05
+    },
+    {
+      "completed_updates": 1701,
+      "residual": 2.9355706875278993e-05
+    },
+    {
+      "completed_updates": 1721,
+      "residual": 2.6845848305568187e-05
+    },
+    {
+      "completed_updates": 1741,
+      "residual": 2.086104306328192e-05
+    },
+    {
+      "completed_updates": 1761,
+      "residual": 1.8640082812366652e-05
+    },
+    {
+      "completed_updates": 1781,
+      "residual": 1.766713444908614e-05
+    },
+    {
+      "completed_updates": 1801,
+      "residual": 1.4524994788519069e-05
+    },
+    {
+      "completed_updates": 1821,
+      "residual": 2.126153783090778e-05
+    },
+    {
+      "completed_updates": 1841,
+      "residual": 2.6430820032143514e-05
+    },
+    {
+      "completed_updates": 1861,
+      "residual": 3.048259496526767e-05
+    },
+    {
+      "completed_updates": 1881,
+      "residual": 3.333840544856944e-05
+    },
+    {
+      "completed_updates": 1901,
+      "residual": 3.452994474606722e-05
+    },
+    {
+      "completed_updates": 1921,
+      "residual": 3.379663012209777e-05
+    },
+    {
+      "completed_updates": 1941,
+      "residual": 3.1315613845848264e-05
+    },
+    {
+      "completed_updates": 1961,
+      "residual": 2.7445936826085446e-05
+    },
+    {
+      "completed_updates": 1981,
+      "residual": 2.252922014258228e-05
+    },
+    {
+      "completed_updates": 2001,
+      "residual": 2.1568896673747233e-05
+    },
+    {
+      "completed_updates": 2021,
+      "residual": 2.3130261611036745e-05
+    },
+    {
+      "completed_updates": 2041,
+      "residual": 2.181620185346838e-05
+    },
+    {
+      "completed_updates": 2061,
+      "residual": 2.2972398152324942e-05
+    },
+    {
+      "completed_updates": 2081,
+      "residual": 2.7195038483892088e-05
+    },
+    {
+      "completed_updates": 2101,
+      "residual": 2.707820808392453e-05
+    },
+    {
+      "completed_updates": 2121,
+      "residual": 2.3163963225197864e-05
+    },
+    {
+      "completed_updates": 2141,
+      "residual": 1.7334254102807728e-05
+    },
+    {
+      "completed_updates": 2161,
+      "residual": 1.1336629949299252e-05
+    },
+    {
+      "completed_updates": 2181,
+      "residual": 1.053277001991956e-05
+    },
+    {
+      "completed_updates": 2201,
+      "residual": 8.412954073616226e-06
+    },
+    {
+      "completed_updates": 2221,
+      "residual": 8.898330280810715e-06
+    },
+    {
+      "completed_updates": 2241,
+      "residual": 1.1997396147381253e-05
+    },
+    {
+      "completed_updates": 2261,
+      "residual": 1.763379584642387e-05
+    },
+    {
+      "completed_updates": 2281,
+      "residual": 2.1359358610412084e-05
+    },
+    {
+      "completed_updates": 2301,
+      "residual": 2.2327502376483348e-05
+    },
+    {
+      "completed_updates": 2321,
+      "residual": 2.0658850780036656e-05
+    },
+    {
+      "completed_updates": 2341,
+      "residual": 1.948305573685261e-05
+    },
+    {
+      "completed_updates": 2361,
+      "residual": 1.981822981540622e-05
+    },
+    {
+      "completed_updates": 2381,
+      "residual": 1.8385296451129152e-05
+    },
+    {
+      "completed_updates": 2401,
+      "residual": 1.542785049047807e-05
+    },
+    {
+      "completed_updates": 2421,
+      "residual": 1.2370593800953112e-05
+    },
+    {
+      "completed_updates": 2441,
+      "residual": 1.3650796324434051e-05
+    },
+    {
+      "completed_updates": 2461,
+      "residual": 1.4369362897983532e-05
+    },
+    {
+      "completed_updates": 2481,
+      "residual": 1.4576351294336372e-05
+    },
+    {
+      "completed_updates": 2501,
+      "residual": 1.4329798711836635e-05
+    },
+    {
+      "completed_updates": 2521,
+      "residual": 1.3566220341935163e-05
+    },
+    {
+      "completed_updates": 2541,
+      "residual": 1.3109472309474223e-05
+    },
+    {
+      "completed_updates": 2561,
+      "residual": 1.3125389529884396e-05
+    },
+    {
+      "completed_updates": 2581,
+      "residual": 1.2327449247653347e-05
+    },
+    {
+      "completed_updates": 2601,
+      "residual": 1.0866954093452515e-05
+    },
+    {
+      "completed_updates": 2621,
+      "residual": 8.547314707001947e-06
+    },
+    {
+      "completed_updates": 2641,
+      "residual": 5.455070150761951e-06
+    },
+    {
+      "completed_updates": 2661,
+      "residual": 8.971452898151325e-06
+    },
+    {
+      "completed_updates": 2681,
+      "residual": 1.2498287519627206e-05
+    },
+    {
+      "completed_updates": 2701,
+      "residual": 1.5380546946448803e-05
+    },
+    {
+      "completed_updates": 2721,
+      "residual": 1.7558149665772357e-05
+    },
+    {
+      "completed_updates": 2741,
+      "residual": 1.8949497332672634e-05
+    },
+    {
+      "completed_updates": 2761,
+      "residual": 1.9416600526560762e-05
+    },
+    {
+      "completed_updates": 2781,
+      "residual": 1.885045151816252e-05
+    },
+    {
+      "completed_updates": 2801,
+      "residual": 1.7283232050756872e-05
+    },
+    {
+      "completed_updates": 2821,
+      "residual": 1.4911945444302317e-05
+    },
+    {
+      "completed_updates": 2841,
+      "residual": 1.2022842243723703e-05
+    },
+    {
+      "completed_updates": 2861,
+      "residual": 8.89801750294917e-06
+    },
+    {
+      "completed_updates": 2881,
+      "residual": 9.278974349490245e-06
+    },
+    {
+      "completed_updates": 2901,
+      "residual": 9.477020471091838e-06
+    },
+    {
+      "completed_updates": 2921,
+      "residual": 1.085975859491658e-05
+    },
+    {
+      "completed_updates": 2941,
+      "residual": 1.1431245701184294e-05
+    },
+    {
+      "completed_updates": 2961,
+      "residual": 1.092970130254582e-05
+    },
+    {
+      "completed_updates": 2981,
+      "residual": 9.670386622134204e-06
+    },
+    {
+      "completed_updates": 3001,
+      "residual": 8.686862599011566e-06
+    },
+    {
+      "completed_updates": 3021,
+      "residual": 7.323965174896619e-06
+    },
+    {
+      "completed_updates": 3041,
+      "residual": 5.937289888721128e-06
+    },
+    {
+      "completed_updates": 3061,
+      "residual": 5.432126585567199e-06
+    },
+    {
+      "completed_updates": 3081,
+      "residual": 7.201087108143274e-06
+    },
+    {
+      "completed_updates": 3101,
+      "residual": 8.687596281555156e-06
+    },
+    {
+      "completed_updates": 3121,
+      "residual": 9.615205162174372e-06
+    },
+    {
+      "completed_updates": 3141,
+      "residual": 1.2235203746166295e-05
+    },
+    {
+      "completed_updates": 3161,
+      "residual": 1.359093952645889e-05
+    },
+    {
+      "completed_updates": 3181,
+      "residual": 1.3573335480593704e-05
+    },
+    {
+      "completed_updates": 3201,
+      "residual": 1.2456309269434138e-05
+    },
+    {
+      "completed_updates": 3221,
+      "residual": 1.0614248224780315e-05
+    },
+    {
+      "completed_updates": 3241,
+      "residual": 9.328123453042146e-06
+    },
+    {
+      "completed_updates": 3261,
+      "residual": 7.998926718322323e-06
+    },
+    {
+      "completed_updates": 3281,
+      "residual": 7.257970419643955e-06
+    },
+    {
+      "completed_updates": 3301,
+      "residual": 7.736241658427346e-06
+    },
+    {
+      "completed_updates": 3321,
+      "residual": 7.90689186197203e-06
+    },
+    {
+      "completed_updates": 3341,
+      "residual": 7.749998481697752e-06
+    },
+    {
+      "completed_updates": 3361,
+      "residual": 7.268677131571428e-06
+    },
+    {
+      "completed_updates": 3381,
+      "residual": 8.28404845945596e-06
+    },
+    {
+      "completed_updates": 3401,
+      "residual": 8.690743727514278e-06
+    },
+    {
+      "completed_updates": 3421,
+      "residual": 7.963680276578893e-06
+    },
+    {
+      "completed_updates": 3441,
+      "residual": 6.226070999690179e-06
+    },
+    {
+      "completed_updates": 3461,
+      "residual": 5.437888986552046e-06
+    },
+    {
+      "completed_updates": 3481,
+      "residual": 4.7576878878418305e-06
+    },
+    {
+      "completed_updates": 3501,
+      "residual": 4.805667619893861e-06
+    },
+    {
+      "completed_updates": 3521,
+      "residual": 6.946566989104749e-06
+    },
+    {
+      "completed_updates": 3541,
+      "residual": 8.860299650775582e-06
+    },
+    {
+      "completed_updates": 3561,
+      "residual": 1.04546769138965e-05
+    },
+    {
+      "completed_updates": 3581,
+      "residual": 1.1643699148676367e-05
+    },
+    {
+      "completed_updates": 3601,
+      "residual": 1.2342849531498062e-05
+    },
+    {
+      "completed_updates": 3621,
+      "residual": 1.2477124264035122e-05
+    },
+    {
+      "completed_updates": 3641,
+      "residual": 1.200484553502885e-05
+    },
+    {
+      "completed_updates": 3661,
+      "residual": 1.0944165326721625e-05
+    },
+    {
+      "completed_updates": 3681,
+      "residual": 9.381287906874731e-06
+    },
+    {
+      "completed_updates": 3701,
+      "residual": 7.451617629836771e-06
+    },
+    {
+      "completed_updates": 3721,
+      "residual": 5.306682978315859e-06
+    },
+    {
+      "completed_updates": 3741,
+      "residual": 4.570823647769673e-06
+    },
+    {
+      "completed_updates": 3761,
+      "residual": 6.2326988716311855e-06
+    },
+    {
+      "completed_updates": 3781,
+      "residual": 7.4599132796675136e-06
+    },
+    {
+      "completed_updates": 3801,
+      "residual": 7.803195374230032e-06
+    },
+    {
+      "completed_updates": 3821,
+      "residual": 7.314974594465439e-06
+    },
+    {
+      "completed_updates": 3841,
+      "residual": 6.19714424862514e-06
+    },
+    {
+      "completed_updates": 3861,
+      "residual": 5.666480186635714e-06
+    },
+    {
+      "completed_updates": 3881,
+      "residual": 5.814701601585302e-06
+    },
+    {
+      "completed_updates": 3901,
+      "residual": 5.652188075259863e-06
+    },
+    {
+      "completed_updates": 3921,
+      "residual": 5.278801595146779e-06
+    },
+    {
+      "completed_updates": 3941,
+      "residual": 5.267558966621543e-06
+    },
+    {
+      "completed_updates": 3961,
+      "residual": 6.60493493849188e-06
+    },
+    {
+      "completed_updates": 3981,
+      "residual": 7.634500114013118e-06
+    },
+    {
+      "completed_updates": 4001,
+      "residual": 8.332099063003093e-06
+    },
+    {
+      "completed_updates": 4021,
+      "residual": 8.658404504973846e-06
+    },
+    {
+      "completed_updates": 4041,
+      "residual": 8.565307561960541e-06
+    },
+    {
+      "completed_updates": 4061,
+      "residual": 8.035843105545978e-06
+    },
+    {
+      "completed_updates": 4081,
+      "residual": 7.1445312814422285e-06
+    },
+    {
+      "completed_updates": 4101,
+      "residual": 6.054767023622579e-06
+    },
+    {
+      "completed_updates": 4121,
+      "residual": 4.662871229727855e-06
+    },
+    {
+      "completed_updates": 4141,
+      "residual": 4.060231978039387e-06
+    },
+    {
+      "completed_updates": 4161,
+      "residual": 4.198919140560888e-06
+    },
+    {
+      "completed_updates": 4181,
+      "residual": 4.171858670747875e-06
+    },
+    {
+      "completed_updates": 4201,
+      "residual": 3.944878240924047e-06
+    },
+    {
+      "completed_updates": 4221,
+      "residual": 4.938580090429967e-06
+    },
+    {
+      "completed_updates": 4241,
+      "residual": 5.709548449464151e-06
+    },
+    {
+      "completed_updates": 4261,
+      "residual": 5.90970952831984e-06
+    },
+    {
+      "completed_updates": 4281,
+      "residual": 5.627182864644662e-06
+    },
+    {
+      "completed_updates": 4301,
+      "residual": 4.9636666499538e-06
+    },
+    {
+      "completed_updates": 4321,
+      "residual": 4.238018232589256e-06
+    },
+    {
+      "completed_updates": 4341,
+      "residual": 4.4186993249345325e-06
+    },
+    {
+      "completed_updates": 4361,
+      "residual": 4.712024564982797e-06
+    },
+    {
+      "completed_updates": 4381,
+      "residual": 5.9299183731234485e-06
+    },
+    {
+      "completed_updates": 4401,
+      "residual": 6.953887998754763e-06
+    },
+    {
+      "completed_updates": 4421,
+      "residual": 7.732647850034954e-06
+    },
+    {
+      "completed_updates": 4441,
+      "residual": 8.220637771609156e-06
+    },
+    {
+      "completed_updates": 4461,
+      "residual": 8.380129942566004e-06
+    },
+    {
+      "completed_updates": 4481,
+      "residual": 8.187430590285085e-06
+    },
+    {
+      "completed_updates": 4501,
+      "residual": 7.640168209562256e-06
+    },
+    {
+      "completed_updates": 4521,
+      "residual": 6.7617961120748935e-06
+    },
+    {
+      "completed_updates": 4541,
+      "residual": 5.600593679109351e-06
+    },
+    {
+      "completed_updates": 4561,
+      "residual": 4.22333545496332e-06
+    },
+    {
+      "completed_updates": 4581,
+      "residual": 2.706913180960056e-06
+    },
+    {
+      "completed_updates": 4601,
+      "residual": 2.6127603991727094e-06
+    },
+    {
+      "completed_updates": 4621,
+      "residual": 2.9461721547677556e-06
+    },
+    {
+      "completed_updates": 4641,
+      "residual": 3.63645139357277e-06
+    },
+    {
+      "completed_updates": 4661,
+      "residual": 4.201844568613246e-06
+    },
+    {
+      "completed_updates": 4681,
+      "residual": 4.365427102641886e-06
+    },
+    {
+      "completed_updates": 4701,
+      "residual": 4.8370392899476945e-06
+    },
+    {
+      "completed_updates": 4721,
+      "residual": 5.2280348482214745e-06
+    },
+    {
+      "completed_updates": 4741,
+      "residual": 5.317595452310659e-06
+    },
+    {
+      "completed_updates": 4761,
+      "residual": 5.146808962875449e-06
+    },
+    {
+      "completed_updates": 4781,
+      "residual": 4.774412359252531e-06
+    },
+    {
+      "completed_updates": 4801,
+      "residual": 4.267361278666513e-06
+    },
+    {
+      "completed_updates": 4821,
+      "residual": 4.890841691803376e-06
+    },
+    {
+      "completed_updates": 4841,
+      "residual": 5.478309735838503e-06
+    },
+    {
+      "completed_updates": 4861,
+      "residual": 5.886792562401356e-06
+    },
+    {
+      "completed_updates": 4881,
+      "residual": 6.06279157323747e-06
+    },
+    {
+      "completed_updates": 4901,
+      "residual": 5.956611288211516e-06
+    },
+    {
+      "completed_updates": 4921,
+      "residual": 5.5443765422347624e-06
+    },
+    {
+      "completed_updates": 4941,
+      "residual": 4.843741874049165e-06
+    },
+    {
+      "completed_updates": 4961,
+      "residual": 3.913214657428689e-06
+    },
+    {
+      "completed_updates": 4981,
+      "residual": 2.8357843761796664e-06
+    },
+    {
+      "completed_updates": 5001,
+      "residual": 1.8972901872474743e-06
+    },
+    {
+      "completed_updates": 5021,
+      "residual": 1.9583138819659244e-06
+    },
+    {
+      "completed_updates": 5041,
+      "residual": 2.446914173058887e-06
+    },
+    {
+      "completed_updates": 5061,
+      "residual": 2.750837926324188e-06
+    },
+    {
+      "completed_updates": 5081,
+      "residual": 3.446437945148821e-06
+    },
+    {
+      "completed_updates": 5101,
+      "residual": 4.060378868784695e-06
+    },
+    {
+      "completed_updates": 5121,
+      "residual": 4.396700200701241e-06
+    },
+    {
+      "completed_updates": 5141,
+      "residual": 4.433799063099214e-06
+    },
+    {
+      "completed_updates": 5161,
+      "residual": 4.156583423107965e-06
+    },
+    {
+      "completed_updates": 5181,
+      "residual": 3.5694230255179014e-06
+    },
+    {
+      "completed_updates": 5201,
+      "residual": 3.4828348796592656e-06
+    },
+    {
+      "completed_updates": 5221,
+      "residual": 3.963470738551579e-06
+    },
+    {
+      "completed_updates": 5241,
+      "residual": 4.696756772111387e-06
+    },
+    {
+      "completed_updates": 5261,
+      "residual": 5.276008265940806e-06
+    },
+    {
+      "completed_updates": 5281,
+      "residual": 5.663009741373257e-06
+    },
+    {
+      "completed_updates": 5301,
+      "residual": 5.828106120600336e-06
+    },
+    {
+      "completed_updates": 5321,
+      "residual": 5.7529601893352295e-06
+    },
+    {
+      "completed_updates": 5341,
+      "residual": 5.433599579854206e-06
+    },
+    {
+      "completed_updates": 5361,
+      "residual": 4.8821253638528106e-06
+    },
+    {
+      "completed_updates": 5381,
+      "residual": 4.12593751463388e-06
+    },
+    {
+      "completed_updates": 5401,
+      "residual": 3.204599102961062e-06
+    },
+    {
+      "completed_updates": 5421,
+      "residual": 2.165577031850448e-06
+    },
+    {
+      "completed_updates": 5441,
+      "residual": 1.106616744510528e-06
+    },
+    {
+      "completed_updates": 5461,
+      "residual": 1.2823445995794767e-06
+    },
+    {
+      "completed_updates": 5481,
+      "residual": 2.0271032506402343e-06
+    },
+    {
+      "completed_updates": 5501,
+      "residual": 2.525835801878801e-06
+    },
+    {
+      "completed_updates": 5521,
+      "residual": 2.974089583114979e-06
+    },
+    {
+      "completed_updates": 5541,
+      "residual": 3.646664043005287e-06
+    },
+    {
+      "completed_updates": 5561,
+      "residual": 4.115476884135339e-06
+    },
+    {
+      "completed_updates": 5581,
+      "residual": 4.3690706370850645e-06
+    },
+    {
+      "completed_updates": 5601,
+      "residual": 4.411942352828861e-06
+    },
+    {
+      "completed_updates": 5621,
+      "residual": 4.263080882173968e-06
+    },
+    {
+      "completed_updates": 5641,
+      "residual": 3.953267883578202e-06
+    },
+    {
+      "completed_updates": 5661,
+      "residual": 3.522120462895185e-06
+    },
+    {
+      "completed_updates": 5681,
+      "residual": 3.5849929870391097e-06
+    },
+    {
+      "completed_updates": 5701,
+      "residual": 3.878327474747304e-06
+    },
+    {
+      "completed_updates": 5721,
+      "residual": 4.036129484991812e-06
+    },
+    {
+      "completed_updates": 5741,
+      "residual": 4.216862402356154e-06
+    },
+    {
+      "completed_updates": 5761,
+      "residual": 4.285356109509101e-06
+    },
+    {
+      "completed_updates": 5781,
+      "residual": 4.02140175763886e-06
+    },
+    {
+      "completed_updates": 5801,
+      "residual": 3.4411558037912445e-06
+    },
+    {
+      "completed_updates": 5821,
+      "residual": 2.5929033978753375e-06
+    },
+    {
+      "completed_updates": 5841,
+      "residual": 1.623373441346892e-06
+    },
+    {
+      "completed_updates": 5861,
+      "residual": 8.24584717360551e-07
+    },
+    {
+      "completed_updates": 5881,
+      "residual": 8.649809717852266e-07
+    },
+    {
+      "completed_updates": 5901,
+      "residual": 1.6537912626608405e-06
+    },
+    {
+      "completed_updates": 5921,
+      "residual": 2.440016552650671e-06
+    },
+    {
+      "completed_updates": 5941,
+      "residual": 2.9914734714978018e-06
+    },
+    {
+      "completed_updates": 5961,
+      "residual": 3.2991710934815117e-06
+    },
+    {
+      "completed_updates": 5981,
+      "residual": 3.3751475713540894e-06
+    },
+    {
+      "completed_updates": 6001,
+      "residual": 3.2418472262937426e-06
+    },
+    {
+      "completed_updates": 6021,
+      "residual": 3.214188429615465e-06
+    },
+    {
+      "completed_updates": 6041,
+      "residual": 3.101303964749313e-06
+    },
+    {
+      "completed_updates": 6061,
+      "residual": 2.895621156075415e-06
+    },
+    {
+      "completed_updates": 6081,
+      "residual": 3.294372963098767e-06
+    },
+    {
+      "completed_updates": 6101,
+      "residual": 3.7566763230305175e-06
+    },
+    {
+      "completed_updates": 6121,
+      "residual": 4.094607828302589e-06
+    },
+    {
+      "completed_updates": 6141,
+      "residual": 4.280149827283237e-06
+    },
+    {
+      "completed_updates": 6161,
+      "residual": 4.2934977231706085e-06
+    },
+    {
+      "completed_updates": 6181,
+      "residual": 4.1249263935784265e-06
+    },
+    {
+      "completed_updates": 6201,
+      "residual": 3.7761329289731525e-06
+    },
+    {
+      "completed_updates": 6221,
+      "residual": 3.2604796903686467e-06
+    },
+    {
+      "completed_updates": 6241,
+      "residual": 2.6018897052122998e-06
+    },
+    {
+      "completed_updates": 6261,
+      "residual": 1.8326645856264332e-06
+    },
+    {
+      "completed_updates": 6281,
+      "residual": 9.90833637128575e-07
+    },
+    {
+      "completed_updates": 6301,
+      "residual": 5.606019591624715e-07
+    },
+    {
+      "completed_updates": 6321,
+      "residual": 1.0825550326629318e-06
+    },
+    {
+      "completed_updates": 6341,
+      "residual": 1.5558796709181646e-06
+    },
+    {
+      "completed_updates": 6361,
+      "residual": 2.2776671575842486e-06
+    },
+    {
+      "completed_updates": 6381,
+      "residual": 2.8785204094727006e-06
+    },
+    {
+      "completed_updates": 6401,
+      "residual": 3.3346246523086362e-06
+    },
+    {
+      "completed_updates": 6421,
+      "residual": 3.6317866342704255e-06
+    },
+    {
+      "completed_updates": 6441,
+      "residual": 3.7660793000787572e-06
+    },
+    {
+      "completed_updates": 6461,
+      "residual": 3.743409954687377e-06
+    },
+    {
+      "completed_updates": 6481,
+      "residual": 3.578302752757227e-06
+    },
+    {
+      "completed_updates": 6501,
+      "residual": 3.292344473098889e-06
+    },
+    {
+      "completed_updates": 6521,
+      "residual": 2.912598417553152e-06
+    },
+    {
+      "completed_updates": 6541,
+      "residual": 2.7506222151254335e-06
+    },
+    {
+      "completed_updates": 6561,
+      "residual": 2.914419384182273e-06
+    },
+    {
+      "completed_updates": 6581,
+      "residual": 2.9816158919047033e-06
+    },
+    {
+      "completed_updates": 6601,
+      "residual": 2.9297162075168723e-06
+    },
+    {
+      "completed_updates": 6621,
+      "residual": 2.8633310899124897e-06
+    },
+    {
+      "completed_updates": 6641,
+      "residual": 2.7200951069488394e-06
+    },
+    {
+      "completed_updates": 6661,
+      "residual": 2.388146125288252e-06
+    },
+    {
+      "completed_updates": 6681,
+      "residual": 1.8737702401350003e-06
+    },
+    {
+      "completed_updates": 6701,
+      "residual": 1.2026133147139073e-06
+    },
+    {
+      "completed_updates": 6721,
+      "residual": 6.389410104592825e-07
+    },
+    {
+      "completed_updates": 6741,
+      "residual": 6.158498672078662e-07
+    },
+    {
+      "completed_updates": 6761,
+      "residual": 1.2140098040405055e-06
+    },
+    {
+      "completed_updates": 6781,
+      "residual": 1.9246124540650943e-06
+    },
+    {
+      "completed_updates": 6801,
+      "residual": 2.4792962637859206e-06
+    },
+    {
+      "completed_updates": 6821,
+      "residual": 2.8334076230102055e-06
+    },
+    {
+      "completed_updates": 6841,
+      "residual": 2.962941567191541e-06
+    },
+    {
+      "completed_updates": 6861,
+      "residual": 2.911798942647352e-06
+    },
+    {
+      "completed_updates": 6881,
+      "residual": 2.9244703531490414e-06
+    },
+    {
+      "completed_updates": 6901,
+      "residual": 2.8257108108989674e-06
+    },
+    {
+      "completed_updates": 6921,
+      "residual": 2.63129683681041e-06
+    },
+    {
+      "completed_updates": 6941,
+      "residual": 2.71299428527995e-06
+    },
+    {
+      "completed_updates": 6961,
+      "residual": 2.9781563052902857e-06
+    },
+    {
+      "completed_updates": 6981,
+      "residual": 3.1438649602086674e-06
+    },
+    {
+      "completed_updates": 7001,
+      "residual": 3.1881788229215382e-06
+    },
+    {
+      "completed_updates": 7021,
+      "residual": 3.0970711474126507e-06
+    },
+    {
+      "completed_updates": 7041,
+      "residual": 2.865808796158244e-06
+    },
+    {
+      "completed_updates": 7061,
+      "residual": 2.4994405514271274e-06
+    },
+    {
+      "completed_updates": 7081,
+      "residual": 2.01230085687496e-06
+    },
+    {
+      "completed_updates": 7101,
+      "residual": 1.4266477167510297e-06
+    },
+    {
+      "completed_updates": 7121,
+      "residual": 9.714909745557947e-07
+    },
+    {
+      "completed_updates": 7141,
+      "residual": 5.940262742346324e-07
+    },
+    {
+      "completed_updates": 7161,
+      "residual": 6.215888538584516e-07
+    },
+    {
+      "completed_updates": 7181,
+      "residual": 1.2904016750333786e-06
+    },
+    {
+      "completed_updates": 7201,
+      "residual": 1.8981027787988438e-06
+    },
+    {
+      "completed_updates": 7221,
+      "residual": 2.4169303022718587e-06
+    },
+    {
+      "completed_updates": 7241,
+      "residual": 2.82468045057174e-06
+    },
+    {
+      "completed_updates": 7261,
+      "residual": 3.1060586790570057e-06
+    },
+    {
+      "completed_updates": 7281,
+      "residual": 3.25349428036709e-06
+    },
+    {
+      "completed_updates": 7301,
+      "residual": 3.267300790475589e-06
+    },
+    {
+      "completed_updates": 7321,
+      "residual": 3.1552154835459735e-06
+    },
+    {
+      "completed_updates": 7341,
+      "residual": 2.931468419047034e-06
+    },
+    {
+      "completed_updates": 7361,
+      "residual": 2.6155537076830955e-06
+    },
+    {
+      "completed_updates": 7381,
+      "residual": 2.2308112231697175e-06
+    },
+    {
+      "completed_updates": 7401,
+      "residual": 2.1130584404693513e-06
+    },
+    {
+      "completed_updates": 7421,
+      "residual": 2.092052387471405e-06
+    },
+    {
+      "completed_updates": 7441,
+      "residual": 2.0545234674954635e-06
+    },
+    {
+      "completed_updates": 7461,
+      "residual": 2.125708768702729e-06
+    },
+    {
+      "completed_updates": 7481,
+      "residual": 2.0505820472998773e-06
+    },
+    {
+      "completed_updates": 7501,
+      "residual": 1.8351491889490641e-06
+    },
+    {
+      "completed_updates": 7521,
+      "residual": 1.4948748080951853e-06
+    },
+    {
+      "completed_updates": 7541,
+      "residual": 1.1379062291182936e-06
+    },
+    {
+      "completed_updates": 7561,
+      "residual": 9.387309965593972e-07
+    },
+    {
+      "completed_updates": 7581,
+      "residual": 7.689715354618113e-07
+    },
+    {
+      "completed_updates": 7601,
+      "residual": 8.932419741175798e-07
+    },
+    {
+      "completed_updates": 7621,
+      "residual": 1.3722882081943686e-06
+    },
+    {
+      "completed_updates": 7641,
+      "residual": 1.799677392952302e-06
+    },
+    {
+      "completed_updates": 7661,
+      "residual": 2.150479203126033e-06
+    },
+    {
+      "completed_updates": 7681,
+      "residual": 2.405497056492449e-06
+    },
+    {
+      "completed_updates": 7701,
+      "residual": 2.553308958047101e-06
+    },
+    {
+      "completed_updates": 7721,
+      "residual": 2.5909585746899025e-06
+    },
+    {
+      "completed_updates": 7741,
+      "residual": 2.5233331422006136e-06
+    },
+    {
+      "completed_updates": 7761,
+      "residual": 2.3616892782324437e-06
+    },
+    {
+      "completed_updates": 7781,
+      "residual": 2.1219186321632277e-06
+    },
+    {
+      "completed_updates": 7801,
+      "residual": 2.0004797725162764e-06
+    },
+    {
+      "completed_updates": 7821,
+      "residual": 2.1246745862272446e-06
+    },
+    {
+      "completed_updates": 7841,
+      "residual": 2.183121931904768e-06
+    },
+    {
+      "completed_updates": 7861,
+      "residual": 2.1579948743837336e-06
+    },
+    {
+      "completed_updates": 7881,
+      "residual": 2.0369331199307832e-06
+    },
+    {
+      "completed_updates": 7901,
+      "residual": 1.814656906091672e-06
+    },
+    {
+      "completed_updates": 7921,
+      "residual": 1.5984710834450778e-06
+    },
+    {
+      "completed_updates": 7941,
+      "residual": 1.3626323746353637e-06
+    },
+    {
+      "completed_updates": 7961,
+      "residual": 1.069765558190973e-06
+    },
+    {
+      "completed_updates": 7981,
+      "residual": 8.218946885462006e-07
+    },
+    {
+      "completed_updates": 8001,
+      "residual": 7.172972608786271e-07
+    },
+    {
+      "completed_updates": 8021,
+      "residual": 1.0042626248635963e-06
+    },
+    {
+      "completed_updates": 8041,
+      "residual": 1.5054573159983207e-06
+    },
+    {
+      "completed_updates": 8061,
+      "residual": 1.9445782803867366e-06
+    },
+    {
+      "completed_updates": 8081,
+      "residual": 2.30032961896965e-06
+    },
+    {
+      "completed_updates": 8101,
+      "residual": 2.5569686993138497e-06
+    },
+    {
+      "completed_updates": 8121,
+      "residual": 2.705118198185782e-06
+    },
+    {
+      "completed_updates": 8141,
+      "residual": 2.742026160126803e-06
+    },
+    {
+      "completed_updates": 8161,
+      "residual": 2.671310670542796e-06
+    },
+    {
+      "completed_updates": 8181,
+      "residual": 2.5022929523755486e-06
+    },
+    {
+      "completed_updates": 8201,
+      "residual": 2.2490478438299144e-06
+    },
+    {
+      "completed_updates": 8221,
+      "residual": 1.929279178359019e-06
+    },
+    {
+      "completed_updates": 8241,
+      "residual": 1.5630830947749064e-06
+    },
+    {
+      "completed_updates": 8261,
+      "residual": 1.4803782199569195e-06
+    },
+    {
+      "completed_updates": 8281,
+      "residual": 1.3900006466549683e-06
+    },
+    {
+      "completed_updates": 8301,
+      "residual": 1.4110661047032463e-06
+    },
+    {
+      "completed_updates": 8321,
+      "residual": 1.480817850878014e-06
+    },
+    {
+      "completed_updates": 8341,
+      "residual": 1.4392993041475264e-06
+    },
+    {
+      "completed_updates": 8361,
+      "residual": 1.281960393620447e-06
+    },
+    {
+      "completed_updates": 8381,
+      "residual": 1.0155409837761966e-06
+    },
+    {
+      "completed_updates": 8401,
+      "residual": 8.542001827250583e-07
+    },
+    {
+      "completed_updates": 8421,
+      "residual": 9.473926228042218e-07
+    },
+    {
+      "completed_updates": 8441,
+      "residual": 9.994667470321753e-07
+    },
+    {
+      "completed_updates": 8461,
+      "residual": 1.0377046902144659e-06
+    },
+    {
+      "completed_updates": 8481,
+      "residual": 1.34225550780227e-06
+    },
+    {
+      "completed_updates": 8501,
+      "residual": 1.6106347015633043e-06
+    },
+    {
+      "completed_updates": 8521,
+      "residual": 1.8281067604251975e-06
+    },
+    {
+      "completed_updates": 8541,
+      "residual": 1.9813212331401304e-06
+    },
+    {
+      "completed_updates": 8561,
+      "residual": 2.059907958336876e-06
+    },
+    {
+      "completed_updates": 8581,
+      "residual": 2.0578370521855986e-06
+    },
+    {
+      "completed_updates": 8601,
+      "residual": 1.974340351115291e-06
+    },
+    {
+      "completed_updates": 8621,
+      "residual": 1.8142951875224276e-06
+    },
+    {
+      "completed_updates": 8641,
+      "residual": 1.5880279407180555e-06
+    },
+    {
+      "completed_updates": 8661,
+      "residual": 1.439967667059698e-06
+    },
+    {
+      "completed_updates": 8681,
+      "residual": 1.4780917627253813e-06
+    },
+    {
+      "completed_updates": 8701,
+      "residual": 1.4733436633810293e-06
+    },
+    {
+      "completed_updates": 8721,
+      "residual": 1.4131779913856877e-06
+    },
+    {
+      "completed_updates": 8741,
+      "residual": 1.288263694482703e-06
+    },
+    {
+      "completed_updates": 8761,
+      "residual": 1.09376564729264e-06
+    },
+    {
+      "completed_updates": 8781,
+      "residual": 1.1396660468215177e-06
+    },
+    {
+      "completed_updates": 8801,
+      "residual": 1.1432047395964173e-06
+    },
+    {
+      "completed_updates": 8821,
+      "residual": 1.0461621141857224e-06
+    },
+    {
+      "completed_updates": 8841,
+      "residual": 8.629864443338348e-07
+    },
+    {
+      "completed_updates": 8861,
+      "residual": 8.618176261686241e-07
+    },
+    {
+      "completed_updates": 8881,
+      "residual": 1.1233013965214518e-06
+    },
+    {
+      "completed_updates": 8901,
+      "residual": 1.505911268266032e-06
+    },
+    {
+      "completed_updates": 8921,
+      "residual": 1.8345715772777426e-06
+    },
+    {
+      "completed_updates": 8941,
+      "residual": 2.0909856813353933e-06
+    },
+    {
+      "completed_updates": 8961,
+      "residual": 2.261545364558415e-06
+    },
+    {
+      "completed_updates": 8981,
+      "residual": 2.3382968812940485e-06
+    },
+    {
+      "completed_updates": 9001,
+      "residual": 2.3193591464096882e-06
+    },
+    {
+      "completed_updates": 9021,
+      "residual": 2.20879047313663e-06
+    },
+    {
+      "completed_updates": 9041,
+      "residual": 2.015970284765945e-06
+    },
+    {
+      "completed_updates": 9061,
+      "residual": 1.7546066588345607e-06
+    },
+    {
+      "completed_updates": 9081,
+      "residual": 1.4414963869394105e-06
+    },
+    {
+      "completed_updates": 9101,
+      "residual": 1.095161688849516e-06
+    },
+    {
+      "completed_updates": 9121,
+      "residual": 1.0424565343709315e-06
+    },
+    {
+      "completed_updates": 9141,
+      "residual": 9.572891743672462e-07
+    },
+    {
+      "completed_updates": 9161,
+      "residual": 1.0216814561122128e-06
+    },
+    {
+      "completed_updates": 9181,
+      "residual": 1.044277809255384e-06
+    },
+    {
+      "completed_updates": 9201,
+      "residual": 9.914891382776764e-07
+    },
+    {
+      "completed_updates": 9221,
+      "residual": 9.432739220268053e-07
+    },
+    {
+      "completed_updates": 9241,
+      "residual": 9.078466139186844e-07
+    },
+    {
+      "completed_updates": 9261,
+      "residual": 1.0237991375591813e-06
+    },
+    {
+      "completed_updates": 9281,
+      "residual": 1.0952989245585895e-06
+    },
+    {
+      "completed_updates": 9301,
+      "residual": 1.1291521916286454e-06
+    },
+    {
+      "completed_updates": 9321,
+      "residual": 1.1338538544313979e-06
+    },
+    {
+      "completed_updates": 9341,
+      "residual": 1.3206484799930895e-06
+    },
+    {
+      "completed_updates": 9361,
+      "residual": 1.4916561344590071e-06
+    },
+    {
+      "completed_updates": 9381,
+      "residual": 1.6158702408145807e-06
+    },
+    {
+      "completed_updates": 9401,
+      "residual": 1.688202478415519e-06
+    },
+    {
+      "completed_updates": 9421,
+      "residual": 1.7052754003453314e-06
+    },
+    {
+      "completed_updates": 9441,
+      "residual": 1.665520846380555e-06
+    },
+    {
+      "completed_updates": 9461,
+      "residual": 1.569384502535518e-06
+    },
+    {
+      "completed_updates": 9481,
+      "residual": 1.4196315716234099e-06
+    },
+    {
+      "completed_updates": 9501,
+      "residual": 1.22166372400183e-06
+    },
+    {
+      "completed_updates": 9521,
+      "residual": 1.022880061763423e-06
+    },
+    {
+      "completed_updates": 9541,
+      "residual": 9.9406520738355e-07
+    },
+    {
+      "completed_updates": 9561,
+      "residual": 9.357015590192309e-07
+    },
+    {
+      "completed_updates": 9581,
+      "residual": 8.399845796688248e-07
+    },
+    {
+      "completed_updates": 9601,
+      "residual": 7.504309031552778e-07
+    },
+    {
+      "completed_updates": 9621,
+      "residual": 8.78275072215746e-07
+    },
+    {
+      "completed_updates": 9641,
+      "residual": 9.596433388474668e-07
+    },
+    {
+      "completed_updates": 9661,
+      "residual": 9.671810552629227e-07
+    },
+    {
+      "completed_updates": 9681,
+      "residual": 9.052375451537682e-07
+    },
+    {
+      "completed_updates": 9701,
+      "residual": 9.647430943485258e-07
+    },
+    {
+      "completed_updates": 9721,
+      "residual": 1.0085862065120061e-06
+    },
+    {
+      "completed_updates": 9741,
+      "residual": 1.2217085321274583e-06
+    },
+    {
+      "completed_updates": 9761,
+      "residual": 1.497412074063558e-06
+    },
+    {
+      "completed_updates": 9781,
+      "residual": 1.7258196977498012e-06
+    },
+    {
+      "completed_updates": 9801,
+      "residual": 1.8926718209170715e-06
+    },
+    {
+      "completed_updates": 9821,
+      "residual": 1.987087479147304e-06
+    },
+    {
+      "completed_updates": 9841,
+      "residual": 2.0024964289970154e-06
+    },
+    {
+      "completed_updates": 9861,
+      "residual": 1.9372111740384565e-06
+    },
+    {
+      "completed_updates": 9881,
+      "residual": 1.7945828222405566e-06
+    },
+    {
+      "completed_updates": 9901,
+      "residual": 1.5827285490435966e-06
+    },
+    {
+      "completed_updates": 9921,
+      "residual": 1.3138602412115256e-06
+    },
+    {
+      "completed_updates": 9941,
+      "residual": 1.0032816801533407e-06
+    },
+    {
+      "completed_updates": 9961,
+      "residual": 7.323743842122728e-07
+    },
+    {
+      "completed_updates": 9981,
+      "residual": 6.547125818594022e-07
+    },
+    {
+      "completed_updates": 10001,
+      "residual": 7.006975675225092e-07
+    },
+    {
+      "completed_updates": 10021,
+      "residual": 7.696090989826741e-07
+    },
+    {
+      "completed_updates": 10041,
+      "residual": 7.715662654522478e-07
+    },
+    {
+      "completed_updates": 10061,
+      "residual": 8.085572014501485e-07
+    },
+    {
+      "completed_updates": 10081,
+      "residual": 9.836763535397576e-07
+    },
+    {
+      "completed_updates": 10101,
+      "residual": 1.1077635589091583e-06
+    },
+    {
+      "completed_updates": 10121,
+      "residual": 1.183077642912724e-06
+    },
+    {
+      "completed_updates": 10141,
+      "residual": 1.2146019723345972e-06
+    },
+    {
+      "completed_updates": 10161,
+      "residual": 1.209319064151038e-06
+    },
+    {
+      "completed_updates": 10181,
+      "residual": 1.1892099622764687e-06
+    },
+    {
+      "completed_updates": 10201,
+      "residual": 1.332685004329406e-06
+    },
+    {
+      "completed_updates": 10221,
+      "residual": 1.4330846849673608e-06
+    },
+    {
+      "completed_updates": 10241,
+      "residual": 1.4850734562351025e-06
+    },
+    {
+      "completed_updates": 10261,
+      "residual": 1.4859224829130556e-06
+    },
+    {
+      "completed_updates": 10281,
+      "residual": 1.435563907437217e-06
+    },
+    {
+      "completed_updates": 10301,
+      "residual": 1.3364142272191633e-06
+    },
+    {
+      "completed_updates": 10321,
+      "residual": 1.1930389150243682e-06
+    },
+    {
+      "completed_updates": 10341,
+      "residual": 1.0117412945891579e-06
+    },
+    {
+      "completed_updates": 10361,
+      "residual": 8.001428515321281e-07
+    },
+    {
+      "completed_updates": 10381,
+      "residual": 5.886043657708468e-07
+    },
+    {
+      "completed_updates": 10401,
+      "residual": 5.227303888781516e-07
+    },
+    {
+      "completed_updates": 10421,
+      "residual": 4.84449451157251e-07
+    },
+    {
+      "completed_updates": 10441,
+      "residual": 5.627342909069749e-07
+    },
+    {
+      "completed_updates": 10461,
+      "residual": 7.228771289593599e-07
+    },
+    {
+      "completed_updates": 10481,
+      "residual": 8.589771992514892e-07
+    },
+    {
+      "completed_updates": 10501,
+      "residual": 9.278292929840784e-07
+    },
+    {
+      "completed_updates": 10521,
+      "residual": 9.286908786159778e-07
+    },
+    {
+      "completed_updates": 10541,
+      "residual": 1.0162440880444931e-06
+    },
+    {
+      "completed_updates": 10561,
+      "residual": 1.0749448642630266e-06
+    },
+    {
+      "completed_updates": 10581,
+      "residual": 1.09471265995317e-06
+    },
+    {
+      "completed_updates": 10601,
+      "residual": 1.2002763733195325e-06
+    },
+    {
+      "completed_updates": 10621,
+      "residual": 1.374316592537826e-06
+    },
+    {
+      "completed_updates": 10641,
+      "residual": 1.5080610649079833e-06
+    },
+    {
+      "completed_updates": 10661,
+      "residual": 1.5916096748689475e-06
+    },
+    {
+      "completed_updates": 10681,
+      "residual": 1.6175326106205053e-06
+    },
+    {
+      "completed_updates": 10701,
+      "residual": 1.5815585817286536e-06
+    },
+    {
+      "completed_updates": 10721,
+      "residual": 1.483030252761685e-06
+    },
+    {
+      "completed_updates": 10741,
+      "residual": 1.3250825129032576e-06
+    },
+    {
+      "completed_updates": 10761,
+      "residual": 1.1145213610168174e-06
+    },
+    {
+      "completed_updates": 10781,
+      "residual": 8.614061510498331e-07
+    },
+    {
+      "completed_updates": 10801,
+      "residual": 5.783630126475756e-07
+    },
+    {
+      "completed_updates": 10821,
+      "residual": 3.1479370872000615e-07
+    },
+    {
+      "completed_updates": 10841,
+      "residual": 3.7590783008535334e-07
+    },
+    {
+      "completed_updates": 10861,
+      "residual": 4.913765649562743e-07
+    },
+    {
+      "completed_updates": 10881,
+      "residual": 5.709864211847277e-07
+    },
+    {
+      "completed_updates": 10901,
+      "residual": 7.86072896396705e-07
+    },
+    {
+      "completed_updates": 10921,
+      "residual": 9.62944890687277e-07
+    },
+    {
+      "completed_updates": 10941,
+      "residual": 1.0908229525847787e-06
+    },
+    {
+      "completed_updates": 10961,
+      "residual": 1.1690033362576983e-06
+    },
+    {
+      "completed_updates": 10981,
+      "residual": 1.2000029388592482e-06
+    },
+    {
+      "completed_updates": 11001,
+      "residual": 1.1890599748177119e-06
+    },
+    {
+      "completed_updates": 11021,
+      "residual": 1.1434339072840752e-06
+    },
+    {
+      "completed_updates": 11041,
+      "residual": 1.081402641348065e-06
+    },
+    {
+      "completed_updates": 11061,
+      "residual": 1.1563528272102397e-06
+    },
+    {
+      "completed_updates": 11081,
+      "residual": 1.195094253736807e-06
+    },
+    {
+      "completed_updates": 11101,
+      "residual": 1.1941206319968361e-06
+    },
+    {
+      "completed_updates": 11121,
+      "residual": 1.1519144133709498e-06
+    },
+    {
+      "completed_updates": 11141,
+      "residual": 1.0690815069341622e-06
+    },
+    {
+      "completed_updates": 11161,
+      "residual": 9.483494930998962e-07
+    },
+    {
+      "completed_updates": 11181,
+      "residual": 7.944260244096507e-07
+    },
+    {
+      "completed_updates": 11201,
+      "residual": 6.137207214946111e-07
+    },
+    {
+      "completed_updates": 11221,
+      "residual": 4.139441002127281e-07
+    },
+    {
+      "completed_updates": 11241,
+      "residual": 2.534565259545834e-07
+    },
+    {
+      "completed_updates": 11261,
+      "residual": 2.4158017784156977e-07
+    },
+    {
+      "completed_updates": 11281,
+      "residual": 3.4045508601083554e-07
+    },
+    {
+      "completed_updates": 11301,
+      "residual": 5.271003384459494e-07
+    },
+    {
+      "completed_updates": 11321,
+      "residual": 6.76399797445827e-07
+    },
+    {
+      "completed_updates": 11341,
+      "residual": 7.794308675845411e-07
+    },
+    {
+      "completed_updates": 11361,
+      "residual": 8.326960228786445e-07
+    },
+    {
+      "completed_updates": 11381,
+      "residual": 9.147509026630722e-07
+    },
+    {
+      "completed_updates": 11401,
+      "residual": 9.642771909235989e-07
+    },
+    {
+      "completed_updates": 11421,
+      "residual": 9.820952825373589e-07
+    },
+    {
+      "completed_updates": 11441,
+      "residual": 9.703221509443767e-07
+    },
+    {
+      "completed_updates": 11461,
+      "residual": 1.0808085886662606e-06
+    },
+    {
+      "completed_updates": 11481,
+      "residual": 1.1850090597143624e-06
+    },
+    {
+      "completed_updates": 11501,
+      "residual": 1.2559595378923488e-06
+    },
+    {
+      "completed_updates": 11521,
+      "residual": 1.2867667194558797e-06
+    },
+    {
+      "completed_updates": 11541,
+      "residual": 1.2723839134797337e-06
+    },
+    {
+      "completed_updates": 11561,
+      "residual": 1.2101263053483932e-06
+    },
+    {
+      "completed_updates": 11581,
+      "residual": 1.100023914556287e-06
+    },
+    {
+      "completed_updates": 11601,
+      "residual": 9.449738880907017e-07
+    },
+    {
+      "completed_updates": 11621,
+      "residual": 7.506705711305369e-07
+    },
+    {
+      "completed_updates": 11641,
+      "residual": 5.253108715903905e-07
+    },
+    {
+      "completed_updates": 11661,
+      "residual": 2.7909293020663314e-07
+    },
+    {
+      "completed_updates": 11681,
+      "residual": 1.260345207392788e-07
+    },
+    {
+      "completed_updates": 11701,
+      "residual": 3.0658810321241066e-07
+    },
+    {
+      "completed_updates": 11721,
+      "residual": 4.6796614651804866e-07
+    },
+    {
+      "completed_updates": 11741,
+      "residual": 6.805826327599622e-07
+    },
+    {
+      "completed_updates": 11761,
+      "residual": 8.595542663020846e-07
+    },
+    {
+      "completed_updates": 11781,
+      "residual": 9.979623128798859e-07
+    },
+    {
+      "completed_updates": 11801,
+      "residual": 1.0920784035689078e-06
+    },
+    {
+      "completed_updates": 11821,
+      "residual": 1.141063160191983e-06
+    },
+    {
+      "completed_updates": 11841,
+      "residual": 1.1468647041576638e-06
+    },
+    {
+      "completed_updates": 11861,
+      "residual": 1.1138913437607369e-06
+    },
+    {
+      "completed_updates": 11881,
+      "residual": 1.0484921977159128e-06
+    },
+    {
+      "completed_updates": 11901,
+      "residual": 9.58297472108855e-07
+    },
+    {
+      "completed_updates": 11921,
+      "residual": 9.608141895372278e-07
+    },
+    {
+      "completed_updates": 11941,
+      "residual": 9.727030007509401e-07
+    },
+    {
+      "completed_updates": 11961,
+      "residual": 9.511444627034971e-07
+    },
+    {
+      "completed_updates": 11981,
+      "residual": 8.951974184964172e-07
+    },
+    {
+      "completed_updates": 12001,
+      "residual": 8.059171023747356e-07
+    },
+    {
+      "completed_updates": 12021,
+      "residual": 6.862407726422246e-07
+    },
+    {
+      "completed_updates": 12041,
+      "residual": 5.512603586915926e-07
+    },
+    {
+      "completed_updates": 12061,
+      "residual": 3.892534124238799e-07
+    },
+    {
+      "completed_updates": 12081,
+      "residual": 2.033334684440701e-07
+    },
+    {
+      "completed_updates": 12101,
+      "residual": 1.6955453992465897e-07
+    },
+    {
+      "completed_updates": 12121,
+      "residual": 2.44320517629366e-07
+    },
+    {
+      "completed_updates": 12141,
+      "residual": 3.629441140152166e-07
+    },
+    {
+      "completed_updates": 12161,
+      "residual": 5.124667760165586e-07
+    },
+    {
+      "completed_updates": 12181,
+      "residual": 6.370578525001935e-07
+    },
+    {
+      "completed_updates": 12201,
+      "residual": 7.48179349576841e-07
+    },
+    {
+      "completed_updates": 12221,
+      "residual": 8.309922738791839e-07
+    },
+    {
+      "completed_updates": 12241,
+      "residual": 8.84132188191088e-07
+    },
+    {
+      "completed_updates": 12261,
+      "residual": 9.077229120346573e-07
+    },
+    {
+      "completed_updates": 12281,
+      "residual": 9.032558435204787e-07
+    },
+    {
+      "completed_updates": 12301,
+      "residual": 9.055828913347412e-07
+    },
+    {
+      "completed_updates": 12321,
+      "residual": 9.805054583906483e-07
+    },
+    {
+      "completed_updates": 12341,
+      "residual": 1.0316960422359875e-06
+    },
+    {
+      "completed_updates": 12361,
+      "residual": 1.0536169218987856e-06
+    },
+    {
+      "completed_updates": 12381,
+      "residual": 1.0418444351367432e-06
+    },
+    {
+      "completed_updates": 12401,
+      "residual": 9.934773916983022e-07
+    },
+    {
+      "completed_updates": 12421,
+      "residual": 9.07463340350338e-07
+    },
+    {
+      "completed_updates": 12441,
+      "residual": 7.848142125439452e-07
+    },
+    {
+      "completed_updates": 12461,
+      "residual": 6.286878673865302e-07
+    },
+    {
+      "completed_updates": 12481,
+      "residual": 4.443191905844981e-07
+    },
+    {
+      "completed_updates": 12501,
+      "residual": 2.6960909658689695e-07
+    },
+    {
+      "completed_updates": 12521,
+      "residual": 1.9047057256276948e-07
+    },
+    {
+      "completed_updates": 12541,
+      "residual": 2.0048563359581733e-07
+    },
+    {
+      "completed_updates": 12561,
+      "residual": 4.1478162885790937e-07
+    },
+    {
+      "completed_updates": 12581,
+      "residual": 6.125514000998493e-07
+    },
+    {
+      "completed_updates": 12601,
+      "residual": 7.850412627462195e-07
+    },
+    {
+      "completed_updates": 12621,
+      "residual": 9.249813492116803e-07
+    },
+    {
+      "completed_updates": 12641,
+      "residual": 1.027058182840552e-06
+    },
+    {
+      "completed_updates": 12661,
+      "residual": 1.0882375813569014e-06
+    },
+    {
+      "completed_updates": 12681,
+      "residual": 1.1079096392588255e-06
+    },
+    {
+      "completed_updates": 12701,
+      "residual": 1.0878436506501845e-06
+    },
+    {
+      "completed_updates": 12721,
+      "residual": 1.0319577738861068e-06
+    },
+    {
+      "completed_updates": 12741,
+      "residual": 9.459257631250752e-07
+    },
+    {
+      "completed_updates": 12761,
+      "residual": 8.366576005765493e-07
+    },
+    {
+      "completed_updates": 12781,
+      "residual": 8.150037669729169e-07
+    },
+    {
+      "completed_updates": 12801,
+      "residual": 8.001303448617714e-07
+    },
+    {
+      "completed_updates": 12821,
+      "residual": 7.575186419450823e-07
+    },
+    {
+      "completed_updates": 12841,
+      "residual": 6.860626250241982e-07
+    },
+    {
+      "completed_updates": 12861,
+      "residual": 5.904093172828933e-07
+    },
+    {
+      "completed_updates": 12881,
+      "residual": 5.167245424286887e-07
+    },
+    {
+      "completed_updates": 12901,
+      "residual": 4.071274638172581e-07
+    },
+    {
+      "completed_updates": 12921,
+      "residual": 2.680404712573335e-07
+    },
+    {
+      "completed_updates": 12941,
+      "residual": 1.732557998078496e-07
+    },
+    {
+      "completed_updates": 12961,
+      "residual": 2.2333929606881095e-07
+    },
+    {
+      "completed_updates": 12981,
+      "residual": 3.468087283452979e-07
+    },
+    {
+      "completed_updates": 13001,
+      "residual": 4.965389856073326e-07
+    },
+    {
+      "completed_updates": 13021,
+      "residual": 6.270203334868797e-07
+    },
+    {
+      "completed_updates": 13041,
+      "residual": 7.33597600184859e-07
+    },
+    {
+      "completed_updates": 13061,
+      "residual": 8.130025515790073e-07
+    },
+    {
+      "completed_updates": 13081,
+      "residual": 8.634214187477204e-07
+    },
+    {
+      "completed_updates": 13101,
+      "residual": 8.844706024394578e-07
+    },
+    {
+      "completed_updates": 13121,
+      "residual": 8.770979246211486e-07
+    },
+    {
+      "completed_updates": 13141,
+      "residual": 8.43424885620293e-07
+    },
+    {
+      "completed_updates": 13161,
+      "residual": 8.0001525669915e-07
+    },
+    {
+      "completed_updates": 13181,
+      "residual": 8.267692226813839e-07
+    },
+    {
+      "completed_updates": 13201,
+      "residual": 8.328835357946789e-07
+    },
+    {
+      "completed_updates": 13221,
+      "residual": 8.146466450026018e-07
+    },
+    {
+      "completed_updates": 13241,
+      "residual": 7.694200328083287e-07
+    },
+    {
+      "completed_updates": 13261,
+      "residual": 6.959249471745802e-07
+    },
+    {
+      "completed_updates": 13281,
+      "residual": 5.944347005665981e-07
+    },
+    {
+      "completed_updates": 13301,
+      "residual": 4.668612254349198e-07
+    },
+    {
+      "completed_updates": 13321,
+      "residual": 3.613599876905438e-07
+    },
+    {
+      "completed_updates": 13341,
+      "residual": 2.9277675469338004e-07
+    },
+    {
+      "completed_updates": 13361,
+      "residual": 2.1361171199685196e-07
+    },
+    {
+      "completed_updates": 13381,
+      "residual": 2.516894419216302e-07
+    },
+    {
+      "completed_updates": 13401,
+      "residual": 3.924847081900089e-07
+    },
+    {
+      "completed_updates": 13421,
+      "residual": 5.605884569254274e-07
+    },
+    {
+      "completed_updates": 13441,
+      "residual": 7.09904054126664e-07
+    },
+    {
+      "completed_updates": 13461,
+      "residual": 8.338689768936501e-07
+    },
+    {
+      "completed_updates": 13481,
+      "residual": 9.271790201939487e-07
+    },
+    {
+      "completed_updates": 13501,
+      "residual": 9.861303883902678e-07
+    },
+    {
+      "completed_updates": 13521,
+      "residual": 1.0088588316658912e-06
+    },
+    {
+      "completed_updates": 13541,
+      "residual": 9.954529358496612e-07
+    },
+    {
+      "completed_updates": 13561,
+      "residual": 9.479279283375313e-07
+    },
+    {
+      "completed_updates": 13581,
+      "residual": 8.700580830457312e-07
+    },
+    {
+      "completed_updates": 13601,
+      "residual": 7.670783728199818e-07
+    },
+    {
+      "completed_updates": 13621,
+      "residual": 6.45278565786734e-07
+    },
+    {
+      "completed_updates": 13641,
+      "residual": 5.9375044126467e-07
+    },
+    {
+      "completed_updates": 13661,
+      "residual": 5.513227711375748e-07
+    },
+    {
+      "completed_updates": 13681,
+      "residual": 4.906762295397499e-07
+    },
+    {
+      "completed_updates": 13701,
+      "residual": 4.5438285357115294e-07
+    },
+    {
+      "completed_updates": 13721,
+      "residual": 4.16095881452606e-07
+    },
+    {
+      "completed_updates": 13741,
+      "residual": 3.470344355128614e-07
+    },
+    {
+      "completed_updates": 13761,
+      "residual": 3.053753984198404e-07
+    },
+    {
+      "completed_updates": 13781,
+      "residual": 2.7907246989519083e-07
+    },
+    {
+      "completed_updates": 13801,
+      "residual": 3.3731070735564395e-07
+    },
+    {
+      "completed_updates": 13821,
+      "residual": 3.8337749069486187e-07
+    },
+    {
+      "completed_updates": 13841,
+      "residual": 4.6648405488643133e-07
+    },
+    {
+      "completed_updates": 13861,
+      "residual": 5.793116635272498e-07
+    },
+    {
+      "completed_updates": 13881,
+      "residual": 6.722081708639294e-07
+    },
+    {
+      "completed_updates": 13901,
+      "residual": 7.411583998051746e-07
+    },
+    {
+      "completed_updates": 13921,
+      "residual": 7.835530452206737e-07
+    },
+    {
+      "completed_updates": 13941,
+      "residual": 7.983224622009764e-07
+    },
+    {
+      "completed_updates": 13961,
+      "residual": 7.859289487818018e-07
+    },
+    {
+      "completed_updates": 13981,
+      "residual": 7.482299470207889e-07
+    },
+    {
+      "completed_updates": 14001,
+      "residual": 6.882396962721184e-07
+    },
+    {
+      "completed_updates": 14021,
+      "residual": 6.318317406336879e-07
+    },
+    {
+      "completed_updates": 14041,
+      "residual": 6.29002701735938e-07
+    },
+    {
+      "completed_updates": 14061,
+      "residual": 6.106661322800669e-07
+    },
+    {
+      "completed_updates": 14081,
+      "residual": 5.740122250154087e-07
+    },
+    {
+      "completed_updates": 14101,
+      "residual": 5.171256577720257e-07
+    },
+    {
+      "completed_updates": 14121,
+      "residual": 4.392507932556128e-07
+    },
+    {
+      "completed_updates": 14141,
+      "residual": 3.4096164428373273e-07
+    },
+    {
+      "completed_updates": 14161,
+      "residual": 2.932654602988721e-07
+    },
+    {
+      "completed_updates": 14181,
+      "residual": 2.9745285735620996e-07
+    },
+    {
+      "completed_updates": 14201,
+      "residual": 2.789575462080288e-07
+    },
+    {
+      "completed_updates": 14221,
+      "residual": 3.06214394273258e-07
+    },
+    {
+      "completed_updates": 14241,
+      "residual": 3.56032220187008e-07
+    },
+    {
+      "completed_updates": 14261,
+      "residual": 4.846368616845888e-07
+    },
+    {
+      "completed_updates": 14281,
+      "residual": 6.110820743780544e-07
+    },
+    {
+      "completed_updates": 14301,
+      "residual": 7.18508852466433e-07
+    },
+    {
+      "completed_updates": 14321,
+      "residual": 8.020746898702086e-07
+    },
+    {
+      "completed_updates": 14341,
+      "residual": 8.580749805564487e-07
+    },
+    {
+      "completed_updates": 14361,
+      "residual": 8.841654764991154e-07
+    },
+    {
+      "completed_updates": 14381,
+      "residual": 8.795007259107026e-07
+    },
+    {
+      "completed_updates": 14401,
+      "residual": 8.447790197015286e-07
+    },
+    {
+      "completed_updates": 14421,
+      "residual": 7.821900294646351e-07
+    },
+    {
+      "completed_updates": 14441,
+      "residual": 6.952666793521898e-07
+    },
+    {
+      "completed_updates": 14461,
+      "residual": 5.88649277374413e-07
+    },
+    {
+      "completed_updates": 14481,
+      "residual": 4.6777652809828677e-07
+    },
+    {
+      "completed_updates": 14501,
+      "residual": 3.9615508154257465e-07
+    },
+    {
+      "completed_updates": 14521,
+      "residual": 3.466521030491299e-07
+    },
+    {
+      "completed_updates": 14541,
+      "residual": 3.2575390782904424e-07
+    },
+    {
+      "completed_updates": 14561,
+      "residual": 3.202430519082539e-07
+    },
+    {
+      "completed_updates": 14581,
+      "residual": 2.897961304196626e-07
+    },
+    {
+      "completed_updates": 14601,
+      "residual": 2.957945406177298e-07
+    },
+    {
+      "completed_updates": 14621,
+      "residual": 3.2264985724938715e-07
+    },
+    {
+      "completed_updates": 14641,
+      "residual": 3.8410499070396824e-07
+    },
+    {
+      "completed_updates": 14661,
+      "residual": 4.3016124761378994e-07
+    },
+    {
+      "completed_updates": 14681,
+      "residual": 4.626668964449787e-07
+    },
+    {
+      "completed_updates": 14701,
+      "residual": 4.840839104397501e-07
+    },
+    {
+      "completed_updates": 14721,
+      "residual": 5.597288765870418e-07
+    },
+    {
+      "completed_updates": 14741,
+      "residual": 6.246790373051779e-07
+    },
+    {
+      "completed_updates": 14761,
+      "residual": 6.69579234334921e-07
+    },
+    {
+      "completed_updates": 14781,
+      "residual": 6.920922768456036e-07
+    },
+    {
+      "completed_updates": 14801,
+      "residual": 6.910698102511817e-07
+    },
+    {
+      "completed_updates": 14821,
+      "residual": 6.666588462027639e-07
+    },
+    {
+      "completed_updates": 14841,
+      "residual": 6.202951323758917e-07
+    },
+    {
+      "completed_updates": 14861,
+      "residual": 5.54582060409031e-07
+    },
+    {
+      "completed_updates": 14881,
+      "residual": 4.892245026921018e-07
+    },
+    {
+      "completed_updates": 14901,
+      "residual": 4.67158675490747e-07
+    },
+    {
+      "completed_updates": 14921,
+      "residual": 4.33553276205604e-07
+    },
+    {
+      "completed_updates": 14941,
+      "residual": 3.8630076204914355e-07
+    },
+    {
+      "completed_updates": 14961,
+      "residual": 3.2399807674953607e-07
+    },
+    {
+      "completed_updates": 14981,
+      "residual": 2.7756722970422666e-07
+    },
+    {
+      "completed_updates": 15001,
+      "residual": 2.793102687321176e-07
+    },
+    {
+      "completed_updates": 15021,
+      "residual": 2.9097611004203634e-07
+    },
+    {
+      "completed_updates": 15041,
+      "residual": 2.954906019505705e-07
+    },
+    {
+      "completed_updates": 15061,
+      "residual": 3.144866613577417e-07
+    },
+    {
+      "completed_updates": 15081,
+      "residual": 3.6084276138686155e-07
+    },
+    {
+      "completed_updates": 15101,
+      "residual": 4.320909390569678e-07
+    },
+    {
+      "completed_updates": 15121,
+      "residual": 5.420167420248075e-07
+    },
+    {
+      "completed_updates": 15141,
+      "residual": 6.374465450447657e-07
+    },
+    {
+      "completed_updates": 15161,
+      "residual": 7.137347943197869e-07
+    },
+    {
+      "completed_updates": 15181,
+      "residual": 7.670847688457904e-07
+    },
+    {
+      "completed_updates": 15201,
+      "residual": 7.947937904474389e-07
+    },
+    {
+      "completed_updates": 15221,
+      "residual": 7.954227271759985e-07
+    },
+    {
+      "completed_updates": 15241,
+      "residual": 7.688800217519446e-07
+    },
+    {
+      "completed_updates": 15261,
+      "residual": 7.164168901886392e-07
+    },
+    {
+      "completed_updates": 15281,
+      "residual": 6.40536853754259e-07
+    },
+    {
+      "completed_updates": 15301,
+      "residual": 5.44828344345387e-07
+    },
+    {
+      "completed_updates": 15321,
+      "residual": 4.337335238811506e-07
+    },
+    {
+      "completed_updates": 15341,
+      "residual": 3.147507610187786e-07
+    },
+    {
+      "completed_updates": 15361,
+      "residual": 2.6697389909802005e-07
+    },
+    {
+      "completed_updates": 15381,
+      "residual": 2.2658000288108885e-07
+    },
+    {
+      "completed_updates": 15401,
+      "residual": 2.3415977708750553e-07
+    },
+    {
+      "completed_updates": 15421,
+      "residual": 2.245065359231572e-07
+    },
+    {
+      "completed_updates": 15441,
+      "residual": 2.731547953628186e-07
+    },
+    {
+      "completed_updates": 15461,
+      "residual": 3.570931794851171e-07
+    },
+    {
+      "completed_updates": 15481,
+      "residual": 4.243828304226268e-07
+    },
+    {
+      "completed_updates": 15501,
+      "residual": 4.746910154103936e-07
+    },
+    {
+      "completed_updates": 15521,
+      "residual": 5.086647787268823e-07
+    },
+    {
+      "completed_updates": 15541,
+      "residual": 5.277738469347421e-07
+    },
+    {
+      "completed_updates": 15561,
+      "residual": 5.340934951327159e-07
+    },
+    {
+      "completed_updates": 15581,
+      "residual": 5.645056371417314e-07
+    },
+    {
+      "completed_updates": 15601,
+      "residual": 6.060284101290545e-07
+    },
+    {
+      "completed_updates": 15621,
+      "residual": 6.291941152256135e-07
+    },
+    {
+      "completed_updates": 15641,
+      "residual": 6.323913754640786e-07
+    },
+    {
+      "completed_updates": 15661,
+      "residual": 6.14923693914804e-07
+    },
+    {
+      "completed_updates": 15681,
+      "residual": 5.77096225927651e-07
+    },
+    {
+      "completed_updates": 15701,
+      "residual": 5.202353124989556e-07
+    },
+    {
+      "completed_updates": 15721,
+      "residual": 4.4663467936846754e-07
+    },
+    {
+      "completed_updates": 15741,
+      "residual": 3.594278062414057e-07
+    },
+    {
+      "completed_updates": 15761,
+      "residual": 2.9868324271603595e-07
+    },
+    {
+      "completed_updates": 15781,
+      "residual": 2.516121177601643e-07
+    },
+    {
+      "completed_updates": 15801,
+      "residual": 1.959734552361281e-07
+    },
+    {
+      "completed_updates": 15821,
+      "residual": 1.6417371764845868e-07
+    },
+    {
+      "completed_updates": 15841,
+      "residual": 2.283932674839003e-07
+    },
+    {
+      "completed_updates": 15861,
+      "residual": 2.7404313276478945e-07
+    },
+    {
+      "completed_updates": 15881,
+      "residual": 2.9956309274860953e-07
+    },
+    {
+      "completed_updates": 15901,
+      "residual": 3.5972147009394425e-07
+    },
+    {
+      "completed_updates": 15921,
+      "residual": 4.065725127251127e-07
+    },
+    {
+      "completed_updates": 15941,
+      "residual": 4.4008370678476015e-07
+    },
+    {
+      "completed_updates": 15961,
+      "residual": 4.950332705070951e-07
+    },
+    {
+      "completed_updates": 15981,
+      "residual": 5.725621135128344e-07
+    },
+    {
+      "completed_updates": 16001,
+      "residual": 6.350712754221629e-07
+    },
+    {
+      "completed_updates": 16021,
+      "residual": 6.789910592914791e-07
+    },
+    {
+      "completed_updates": 16041,
+      "residual": 7.01545589919843e-07
+    },
+    {
+      "completed_updates": 16061,
+      "residual": 7.009628370288661e-07
+    },
+    {
+      "completed_updates": 16081,
+      "residual": 6.766139684571679e-07
+    },
+    {
+      "completed_updates": 16101,
+      "residual": 6.290720820594915e-07
+    },
+    {
+      "completed_updates": 16121,
+      "residual": 5.600869963025274e-07
+    },
+    {
+      "completed_updates": 16141,
+      "residual": 4.724797942644572e-07
+    },
+    {
+      "completed_updates": 16161,
+      "residual": 3.699667586465831e-07
+    },
+    {
+      "completed_updates": 16181,
+      "residual": 2.569275289086638e-07
+    },
+    {
+      "completed_updates": 16201,
+      "residual": 1.643379905088641e-07
+    },
+    {
+      "completed_updates": 16221,
+      "residual": 1.267342886610065e-07
+    },
+    {
+      "completed_updates": 16241,
+      "residual": 1.671072845129486e-07
+    },
+    {
+      "completed_updates": 16261,
+      "residual": 2.0506295730829293e-07
+    },
+    {
+      "completed_updates": 16281,
+      "residual": 3.010436899409541e-07
+    },
+    {
+      "completed_updates": 16301,
+      "residual": 3.82491946107975e-07
+    },
+    {
+      "completed_updates": 16321,
+      "residual": 4.4753254872238857e-07
+    },
+    {
+      "completed_updates": 16341,
+      "residual": 4.952541251039881e-07
+    },
+    {
+      "completed_updates": 16361,
+      "residual": 5.25681710378316e-07
+    },
+    {
+      "completed_updates": 16381,
+      "residual": 5.396875429586764e-07
+    },
+    {
+      "completed_updates": 16401,
+      "residual": 5.388488096124488e-07
+    },
+    {
+      "completed_updates": 16421,
+      "residual": 5.252639993522099e-07
+    },
+    {
+      "completed_updates": 16441,
+      "residual": 5.36312291952954e-07
+    },
+    {
+      "completed_updates": 16461,
+      "residual": 5.486613534284552e-07
+    },
+    {
+      "completed_updates": 16481,
+      "residual": 5.448573127218141e-07
+    },
+    {
+      "completed_updates": 16501,
+      "residual": 5.242364449109636e-07
+    },
+    {
+      "completed_updates": 16521,
+      "residual": 4.868731713288989e-07
+    },
+    {
+      "completed_updates": 16541,
+      "residual": 4.3362553757279905e-07
+    },
+    {
+      "completed_updates": 16561,
+      "residual": 3.6612841881584667e-07
+    },
+    {
+      "completed_updates": 16581,
+      "residual": 2.8673269111831753e-07
+    },
+    {
+      "completed_updates": 16601,
+      "residual": 1.9839279230017144e-07
+    },
+    {
+      "completed_updates": 16621,
+      "residual": 1.2821944759655382e-07
+    },
+    {
+      "completed_updates": 16641,
+      "residual": 1.2560675056835957e-07
+    },
+    {
+      "completed_updates": 16661,
+      "residual": 1.339651461529691e-07
+    },
+    {
+      "completed_updates": 16681,
+      "residual": 1.9756569532038006e-07
+    },
+    {
+      "completed_updates": 16701,
+      "residual": 2.539277372531081e-07
+    },
+    {
+      "completed_updates": 16721,
+      "residual": 3.2293743768841393e-07
+    },
+    {
+      "completed_updates": 16741,
+      "residual": 3.789386934425808e-07
+    },
+    {
+      "completed_updates": 16761,
+      "residual": 4.2079336047893965e-07
+    },
+    {
+      "completed_updates": 16781,
+      "residual": 4.481564117642628e-07
+    },
+    {
+      "completed_updates": 16801,
+      "residual": 4.6143474324627543e-07
+    },
+    {
+      "completed_updates": 16821,
+      "residual": 4.894211587008877e-07
+    },
+    {
+      "completed_updates": 16841,
+      "residual": 5.368507312339221e-07
+    },
+    {
+      "completed_updates": 16861,
+      "residual": 5.707767944887264e-07
+    },
+    {
+      "completed_updates": 16881,
+      "residual": 5.885666693026614e-07
+    },
+    {
+      "completed_updates": 16901,
+      "residual": 5.882503187291517e-07
+    },
+    {
+      "completed_updates": 16921,
+      "residual": 5.68702425638872e-07
+    },
+    {
+      "completed_updates": 16941,
+      "residual": 5.297636906478885e-07
+    },
+    {
+      "completed_updates": 16961,
+      "residual": 4.7229125963994045e-07
+    },
+    {
+      "completed_updates": 16981,
+      "residual": 3.9813413305141044e-07
+    },
+    {
+      "completed_updates": 17001,
+      "residual": 3.1003617109846887e-07
+    },
+    {
+      "completed_updates": 17021,
+      "residual": 2.1147515617399604e-07
+    },
+    {
+      "completed_updates": 17041,
+      "residual": 1.0645160200085502e-07
+    },
+    {
+      "completed_updates": 17061,
+      "residual": 9.251662239849169e-08
+    },
+    {
+      "completed_updates": 17081,
+      "residual": 1.0584770039783782e-07
+    },
+    {
+      "completed_updates": 17101,
+      "residual": 2.0475777799511937e-07
+    },
+    {
+      "completed_updates": 17121,
+      "residual": 2.938795833436788e-07
+    },
+    {
+      "completed_updates": 17141,
+      "residual": 3.702553727757482e-07
+    },
+    {
+      "completed_updates": 17161,
+      "residual": 4.317121444494738e-07
+    },
+    {
+      "completed_updates": 17181,
+      "residual": 4.769383906586189e-07
+    },
+    {
+      "completed_updates": 17201,
+      "residual": 5.054988330909328e-07
+    },
+    {
+      "completed_updates": 17221,
+      "residual": 5.177892149509091e-07
+    },
+    {
+      "completed_updates": 17241,
+      "residual": 5.149377376792395e-07
+    },
+    {
+      "completed_updates": 17261,
+      "residual": 4.986633114271606e-07
+    },
+    {
+      "completed_updates": 17281,
+      "residual": 4.7110326320047693e-07
+    },
+    {
+      "completed_updates": 17301,
+      "residual": 4.503270172749214e-07
+    },
+    {
+      "completed_updates": 17321,
+      "residual": 4.444460316623911e-07
+    },
+    {
+      "completed_updates": 17341,
+      "residual": 4.2581431153939883e-07
+    },
+    {
+      "completed_updates": 17361,
+      "residual": 3.9431060690442696e-07
+    },
+    {
+      "completed_updates": 17381,
+      "residual": 3.503565761946052e-07
+    },
+    {
+      "completed_updates": 17401,
+      "residual": 2.949409805168518e-07
+    },
+    {
+      "completed_updates": 17421,
+      "residual": 2.2961053401967333e-07
+    },
+    {
+      "completed_updates": 17441,
+      "residual": 1.5642403593560315e-07
+    },
+    {
+      "completed_updates": 17461,
+      "residual": 8.104413016030938e-08
+    },
+    {
+      "completed_updates": 17481,
+      "residual": 3.758018076793405e-08
+    },
+    {
+      "completed_updates": 17501,
+      "residual": 8.398276199755308e-08
+    },
+    {
+      "completed_updates": 17521,
+      "residual": 1.6134497938134974e-07
+    },
+    {
+      "completed_updates": 17541,
+      "residual": 2.3253653937000057e-07
+    },
+    {
+      "completed_updates": 17561,
+      "residual": 2.9507643095918475e-07
+    },
+    {
+      "completed_updates": 17581,
+      "residual": 3.46946338753431e-07
+    },
+    {
+      "completed_updates": 17601,
+      "residual": 3.866964409883915e-07
+    },
+    {
+      "completed_updates": 17621,
+      "residual": 4.135099764964169e-07
+    },
+    {
+      "completed_updates": 17641,
+      "residual": 4.2722137839825626e-07
+    },
+    {
+      "completed_updates": 17661,
+      "residual": 4.2828725671076454e-07
+    },
+    {
+      "completed_updates": 17681,
+      "residual": 4.5941855187163645e-07
+    },
+    {
+      "completed_updates": 17701,
+      "residual": 4.852095325566822e-07
+    },
+    {
+      "completed_updates": 17721,
+      "residual": 4.991431527857129e-07
+    },
+    {
+      "completed_updates": 17741,
+      "residual": 4.992729206553885e-07
+    },
+    {
+      "completed_updates": 17761,
+      "residual": 4.841876846514051e-07
+    },
+    {
+      "completed_updates": 17781,
+      "residual": 4.531706716144798e-07
+    },
+    {
+      "completed_updates": 17801,
+      "residual": 4.0631043251772853e-07
+    },
+    {
+      "completed_updates": 17821,
+      "residual": 3.4455248993937434e-07
+    },
+    {
+      "completed_updates": 17841,
+      "residual": 2.696857443294209e-07
+    },
+    {
+      "completed_updates": 17861,
+      "residual": 1.842638917743092e-07
+    },
+    {
+      "completed_updates": 17881,
+      "residual": 1.0830175703317708e-07
+    },
+    {
+      "completed_updates": 17901,
+      "residual": 7.581242068197974e-08
+    },
+    {
+      "completed_updates": 17921,
+      "residual": 1.0677815549904946e-07
+    },
+    {
+      "completed_updates": 17941,
+      "residual": 1.940589957454209e-07
+    },
+    {
+      "completed_updates": 17961,
+      "residual": 2.7905501589015723e-07
+    },
+    {
+      "completed_updates": 17981,
+      "residual": 3.533710671635613e-07
+    },
+    {
+      "completed_updates": 18001,
+      "residual": 4.1447222328790035e-07
+    },
+    {
+      "completed_updates": 18021,
+      "residual": 4.605628566579605e-07
+    },
+    {
+      "completed_updates": 18041,
+      "residual": 4.906533434875931e-07
+    },
+    {
+      "completed_updates": 18061,
+      "residual": 5.045687690274026e-07
+    },
+    {
+      "completed_updates": 18081,
+      "residual": 5.029017590528905e-07
+    },
+    {
+      "completed_updates": 18101,
+      "residual": 4.869161386364726e-07
+    },
+    {
+      "completed_updates": 18121,
+      "residual": 4.5841153507797557e-07
+    },
+    {
+      "completed_updates": 18141,
+      "residual": 4.195613249183132e-07
+    },
+    {
+      "completed_updates": 18161,
+      "residual": 3.899307724704484e-07
+    },
+    {
+      "completed_updates": 18181,
+      "residual": 3.732634873252419e-07
+    },
+    {
+      "completed_updates": 18201,
+      "residual": 3.454416540756076e-07
+    },
+    {
+      "completed_updates": 18221,
+      "residual": 3.0671651061951225e-07
+    },
+    {
+      "completed_updates": 18241,
+      "residual": 2.578278937147523e-07
+    },
+    {
+      "completed_updates": 18261,
+      "residual": 1.9998979563729483e-07
+    },
+    {
+      "completed_updates": 18281,
+      "residual": 1.4037904205685508e-07
+    },
+    {
+      "completed_updates": 18301,
+      "residual": 9.147393948271274e-08
+    },
+    {
+      "completed_updates": 18321,
+      "residual": 7.278872562275064e-08
+    },
+    {
+      "completed_updates": 18341,
+      "residual": 9.921294771857599e-08
+    },
+    {
+      "completed_updates": 18361,
+      "residual": 1.5458124090777508e-07
+    },
+    {
+      "completed_updates": 18381,
+      "residual": 2.2170976798191828e-07
+    },
+    {
+      "completed_updates": 18401,
+      "residual": 2.8184985151705955e-07
+    },
+    {
+      "completed_updates": 18421,
+      "residual": 3.32935186317817e-07
+    },
+    {
+      "completed_updates": 18441,
+      "residual": 3.732977308980231e-07
+    },
+    {
+      "completed_updates": 18461,
+      "residual": 4.017536791300819e-07
+    },
+    {
+      "completed_updates": 18481,
+      "residual": 4.1766087851889143e-07
+    },
+    {
+      "completed_updates": 18501,
+      "residual": 4.20941757645176e-07
+    },
+    {
+      "completed_updates": 18521,
+      "residual": 4.120688599497568e-07
+    },
+    {
+      "completed_updates": 18541,
+      "residual": 4.2325201480244956e-07
+    },
+    {
+      "completed_updates": 18561,
+      "residual": 4.2804008495113965e-07
+    },
+    {
+      "completed_updates": 18581,
+      "residual": 4.223867649623042e-07
+    },
+    {
+      "completed_updates": 18601,
+      "residual": 4.050959544400737e-07
+    },
+    {
+      "completed_updates": 18621,
+      "residual": 3.7540464410399283e-07
+    },
+    {
+      "completed_updates": 18641,
+      "residual": 3.331045535604954e-07
+    },
+    {
+      "completed_updates": 18661,
+      "residual": 2.786283817980729e-07
+    },
+    {
+      "completed_updates": 18681,
+      "residual": 2.130908410912699e-07
+    },
+    {
+      "completed_updates": 18701,
+      "residual": 1.3827849655641622e-07
+    },
+    {
+      "completed_updates": 18721,
+      "residual": 8.531799120414044e-08
+    },
+    {
+      "completed_updates": 18741,
+      "residual": 7.784410433779651e-08
+    },
+    {
+      "completed_updates": 18761,
+      "residual": 1.1553378437045957e-07
+    },
+    {
+      "completed_updates": 18781,
+      "residual": 1.9934684472820834e-07
+    },
+    {
+      "completed_updates": 18801,
+      "residual": 2.771969703927538e-07
+    },
+    {
+      "completed_updates": 18821,
+      "residual": 3.459972249461394e-07
+    },
+    {
+      "completed_updates": 18841,
+      "residual": 4.0309568015077896e-07
+    },
+    {
+      "completed_updates": 18861,
+      "residual": 4.464295044022822e-07
+    },
+    {
+      "completed_updates": 18881,
+      "residual": 4.7463601307401216e-07
+    },
+    {
+      "completed_updates": 18901,
+      "residual": 4.87112873070643e-07
+    },
+    {
+      "completed_updates": 18921,
+      "residual": 4.840239585902088e-07
+    },
+    {
+      "completed_updates": 18941,
+      "residual": 4.6625236560481116e-07
+    },
+    {
+      "completed_updates": 18961,
+      "residual": 4.353063449687888e-07
+    },
+    {
+      "completed_updates": 18981,
+      "residual": 3.931875826283589e-07
+    },
+    {
+      "completed_updates": 19001,
+      "residual": 3.4223407000665636e-07
+    },
+    {
+      "completed_updates": 19021,
+      "residual": 3.1556843823848944e-07
+    },
+    {
+      "completed_updates": 19041,
+      "residual": 2.8594454541286477e-07
+    },
+    {
+      "completed_updates": 19061,
+      "residual": 2.473056230424187e-07
+    },
+    {
+      "completed_updates": 19081,
+      "residual": 2.0023746953722927e-07
+    },
+    {
+      "completed_updates": 19101,
+      "residual": 1.582406020292569e-07
+    },
+    {
+      "completed_updates": 19121,
+      "residual": 1.2408917471794673e-07
+    },
+    {
+      "completed_updates": 19141,
+      "residual": 1.0499743852007779e-07
+    },
+    {
+      "completed_updates": 19161,
+      "residual": 1.148126629592986e-07
+    },
+    {
+      "completed_updates": 19181,
+      "residual": 1.5662716966330663e-07
+    },
+    {
+      "completed_updates": 19201,
+      "residual": 1.9369214793817704e-07
+    },
+    {
+      "completed_updates": 19221,
+      "residual": 2.355872323678694e-07
+    },
+    {
+      "completed_updates": 19241,
+      "residual": 2.880376655543224e-07
+    },
+    {
+      "completed_updates": 19261,
+      "residual": 3.318504706636305e-07
+    },
+    {
+      "completed_updates": 19281,
+      "residual": 3.6554856766409895e-07
+    },
+    {
+      "completed_updates": 19301,
+      "residual": 3.8806686467554807e-07
+    },
+    {
+      "completed_updates": 19321,
+      "residual": 3.9879683626499517e-07
+    },
+    {
+      "completed_updates": 19341,
+      "residual": 3.9760867317158937e-07
+    },
+    {
+      "completed_updates": 19361,
+      "residual": 3.848494534702131e-07
+    },
+    {
+      "completed_updates": 19381,
+      "residual": 3.613171641628418e-07
+    },
+    {
+      "completed_updates": 19401,
+      "residual": 3.5014773157396665e-07
+    },
+    {
+      "completed_updates": 19421,
+      "residual": 3.378338133846864e-07
+    },
+    {
+      "completed_updates": 19441,
+      "residual": 3.17397395542906e-07
+    },
+    {
+      "completed_updates": 19461,
+      "residual": 2.8823388804501033e-07
+    },
+    {
+      "completed_updates": 19481,
+      "residual": 2.5007120709011626e-07
+    },
+    {
+      "completed_updates": 19501,
+      "residual": 2.0305712353062502e-07
+    },
+    {
+      "completed_updates": 19521,
+      "residual": 1.5137544973025456e-07
+    },
+    {
+      "completed_updates": 19541,
+      "residual": 1.307346498900662e-07
+    },
+    {
+      "completed_updates": 19561,
+      "residual": 1.0528594808206351e-07
+    },
+    {
+      "completed_updates": 19581,
+      "residual": 1.1675468788344224e-07
+    },
+    {
+      "completed_updates": 19601,
+      "residual": 1.5496319867244692e-07
+    },
+    {
+      "completed_updates": 19621,
+      "residual": 1.960441687912193e-07
+    },
+    {
+      "completed_updates": 19641,
+      "residual": 2.620583179879437e-07
+    },
+    {
+      "completed_updates": 19661,
+      "residual": 3.2098355310333636e-07
+    },
+    {
+      "completed_updates": 19681,
+      "residual": 3.704011568517403e-07
+    },
+    {
+      "completed_updates": 19701,
+      "residual": 4.082842513106269e-07
+    },
+    {
+      "completed_updates": 19721,
+      "residual": 4.331253175959135e-07
+    },
+    {
+      "completed_updates": 19741,
+      "residual": 4.440295656392651e-07
+    },
+    {
+      "completed_updates": 19761,
+      "residual": 4.407665206632809e-07
+    },
+    {
+      "completed_updates": 19781,
+      "residual": 4.237755042444832e-07
+    },
+    {
+      "completed_updates": 19801,
+      "residual": 3.941248008297486e-07
+    },
+    {
+      "completed_updates": 19821,
+      "residual": 3.534283699778903e-07
+    },
+    {
+      "completed_updates": 19841,
+      "residual": 3.0372737174536123e-07
+    },
+    {
+      "completed_updates": 19861,
+      "residual": 2.473468747947048e-07
+    },
+    {
+      "completed_updates": 19881,
+      "residual": 2.1002223987468184e-07
+    },
+    {
+      "completed_updates": 19901,
+      "residual": 1.758409433842634e-07
+    },
+    {
+      "completed_updates": 19921,
+      "residual": 1.3578137567101405e-07
+    },
+    {
+      "completed_updates": 19941,
+      "residual": 1.2006271962065282e-07
+    },
+    {
+      "completed_updates": 19961,
+      "residual": 9.828175520090107e-08
+    },
+    {
+      "completed_updates": 19981,
+      "residual": 1.0300634000077823e-07
+    },
+    {
+      "completed_updates": 20001,
+      "residual": 1.4744353970178938e-07
+    },
+    {
+      "completed_updates": 20021,
+      "residual": 1.856644558616957e-07
+    },
+    {
+      "completed_updates": 20041,
+      "residual": 2.1771207430517556e-07
+    },
+    {
+      "completed_updates": 20061,
+      "residual": 2.439044361084727e-07
+    },
+    {
+      "completed_updates": 20081,
+      "residual": 2.6498149131049463e-07
+    },
+    {
+      "completed_updates": 20101,
+      "residual": 3.0057131751104114e-07
+    },
+    {
+      "completed_updates": 20121,
+      "residual": 3.2754216235886667e-07
+    },
+    {
+      "completed_updates": 20141,
+      "residual": 3.449098471858433e-07
+    },
+    {
+      "completed_updates": 20161,
+      "residual": 3.5208970966072787e-07
+    },
+    {
+      "completed_updates": 20181,
+      "residual": 3.489203176648229e-07
+    },
+    {
+      "completed_updates": 20201,
+      "residual": 3.3566194871090877e-07
+    },
+    {
+      "completed_updates": 20221,
+      "residual": 3.1297140885934685e-07
+    },
+    {
+      "completed_updates": 20241,
+      "residual": 2.865802190998076e-07
+    },
+    {
+      "completed_updates": 20261,
+      "residual": 2.707913244036285e-07
+    },
+    {
+      "completed_updates": 20281,
+      "residual": 2.494420350854029e-07
+    },
+    {
+      "completed_updates": 20301,
+      "residual": 2.2204790883068356e-07
+    },
+    {
+      "completed_updates": 20321,
+      "residual": 1.883076963094573e-07
+    },
+    {
+      "completed_updates": 20341,
+      "residual": 1.4818640237234065e-07
+    },
+    {
+      "completed_updates": 20361,
+      "residual": 1.0198197376926319e-07
+    },
+    {
+      "completed_updates": 20381,
+      "residual": 9.736428276856084e-08
+    },
+    {
+      "completed_updates": 20401,
+      "residual": 1.1184381774264764e-07
+    },
+    {
+      "completed_updates": 20421,
+      "residual": 1.2925169013301132e-07
+    },
+    {
+      "completed_updates": 20441,
+      "residual": 1.6366995763685272e-07
+    },
+    {
+      "completed_updates": 20461,
+      "residual": 1.927182571555672e-07
+    },
+    {
+      "completed_updates": 20481,
+      "residual": 2.3950944270120076e-07
+    },
+    {
+      "completed_updates": 20501,
+      "residual": 2.9022662478345434e-07
+    },
+    {
+      "completed_updates": 20521,
+      "residual": 3.3354237634077903e-07
+    },
+    {
+      "completed_updates": 20541,
+      "residual": 3.6756992204322243e-07
+    },
+    {
+      "completed_updates": 20561,
+      "residual": 3.9077006786526547e-07
+    },
+    {
+      "completed_updates": 20581,
+      "residual": 4.0205316279970076e-07
+    },
+    {
+      "completed_updates": 20601,
+      "residual": 4.008539863859695e-07
+    },
+    {
+      "completed_updates": 20621,
+      "residual": 3.871735058704815e-07
+    },
+    {
+      "completed_updates": 20641,
+      "residual": 3.6158339873712553e-07
+    },
+    {
+      "completed_updates": 20661,
+      "residual": 3.2519281777207304e-07
+    },
+    {
+      "completed_updates": 20681,
+      "residual": 2.7957929829996826e-07
+    },
+    {
+      "completed_updates": 20701,
+      "residual": 2.2668933222415127e-07
+    },
+    {
+      "completed_updates": 20721,
+      "residual": 1.6871612027996967e-07
+    },
+    {
+      "completed_updates": 20741,
+      "residual": 1.3498059149698878e-07
+    },
+    {
+      "completed_updates": 20761,
+      "residual": 1.0120979743274434e-07
+    },
+    {
+      "completed_updates": 20781,
+      "residual": 9.171078850109302e-08
+    },
+    {
+      "completed_updates": 20801,
+      "residual": 1.1083877683298145e-07
+    },
+    {
+      "completed_updates": 20821,
+      "residual": 1.2365023001896712e-07
+    },
+    {
+      "completed_updates": 20841,
+      "residual": 1.6528639521997021e-07
+    },
+    {
+      "completed_updates": 20861,
+      "residual": 2.0356733294087075e-07
+    },
+    {
+      "completed_updates": 20881,
+      "residual": 2.3477943347889056e-07
+    },
+    {
+      "completed_updates": 20901,
+      "residual": 2.5899090949074604e-07
+    },
+    {
+      "completed_updates": 20921,
+      "residual": 2.76552653574886e-07
+    },
+    {
+      "completed_updates": 20941,
+      "residual": 2.880108026816228e-07
+    },
+    {
+      "completed_updates": 20961,
+      "residual": 2.9686278476267266e-07
+    },
+    {
+      "completed_updates": 20981,
+      "residual": 3.1394769815163493e-07
+    },
+    {
+      "completed_updates": 21001,
+      "residual": 3.220344870231174e-07
+    },
+    {
+      "completed_updates": 21021,
+      "residual": 3.207102613336824e-07
+    },
+    {
+      "completed_updates": 21041,
+      "residual": 3.0995854303863774e-07
+    },
+    {
+      "completed_updates": 21061,
+      "residual": 2.9015905695767775e-07
+    },
+    {
+      "completed_updates": 21081,
+      "residual": 2.620626902031337e-07
+    },
+    {
+      "completed_updates": 21101,
+      "residual": 2.267443465421887e-07
+    },
+    {
+      "completed_updates": 21121,
+      "residual": 1.9933764281641827e-07
+    },
+    {
+      "completed_updates": 21141,
+      "residual": 1.7064392951391774e-07
+    },
+    {
+      "completed_updates": 21161,
+      "residual": 1.3761738799231787e-07
+    },
+    {
+      "completed_updates": 21181,
+      "residual": 1.0022324966445736e-07
+    },
+    {
+      "completed_updates": 21201,
+      "residual": 8.468579110818934e-08
+    },
+    {
+      "completed_updates": 21221,
+      "residual": 8.561396860552395e-08
+    },
+    {
+      "completed_updates": 21241,
+      "residual": 1.06229719160031e-07
+    },
+    {
+      "completed_updates": 21261,
+      "residual": 1.377010166833104e-07
+    },
+    {
+      "completed_updates": 21281,
+      "residual": 1.724956073057903e-07
+    },
+    {
+      "completed_updates": 21301,
+      "residual": 2.0176343036834284e-07
+    },
+    {
+      "completed_updates": 21321,
+      "residual": 2.3320883444381531e-07
+    },
+    {
+      "completed_updates": 21341,
+      "residual": 2.7595519156733554e-07
+    },
+    {
+      "completed_updates": 21361,
+      "residual": 3.1244343827797794e-07
+    },
+    {
+      "completed_updates": 21381,
+      "residual": 3.410291946816461e-07
+    },
+    {
+      "completed_updates": 21401,
+      "residual": 3.6030587536420457e-07
+    },
+    {
+      "completed_updates": 21421,
+      "residual": 3.691999936615999e-07
+    },
+    {
+      "completed_updates": 21441,
+      "residual": 3.670492384871702e-07
+    },
+    {
+      "completed_updates": 21461,
+      "residual": 3.5365728496153115e-07
+    },
+    {
+      "completed_updates": 21481,
+      "residual": 3.2932046775726264e-07
+    },
+    {
+      "completed_updates": 21501,
+      "residual": 2.948239731107913e-07
+    },
+    {
+      "completed_updates": 21521,
+      "residual": 2.5140678267548545e-07
+    },
+    {
+      "completed_updates": 21541,
+      "residual": 2.0069772197750118e-07
+    },
+    {
+      "completed_updates": 21561,
+      "residual": 1.4462654345753755e-07
+    },
+    {
+      "completed_updates": 21581,
+      "residual": 9.705811006718265e-08
+    },
+    {
+      "completed_updates": 21601,
+      "residual": 6.353074730741546e-08
+    },
+    {
+      "completed_updates": 21621,
+      "residual": 6.660704510410634e-08
+    },
+    {
+      "completed_updates": 21641,
+      "residual": 9.041171993224315e-08
+    },
+    {
+      "completed_updates": 21661,
+      "residual": 1.4171356325649836e-07
+    },
+    {
+      "completed_updates": 21681,
+      "residual": 1.867853463137585e-07
+    },
+    {
+      "completed_updates": 21701,
+      "residual": 2.24619817034209e-07
+    },
+    {
+      "completed_updates": 21721,
+      "residual": 2.546177619100439e-07
+    },
+    {
+      "completed_updates": 21741,
+      "residual": 2.7657804597162483e-07
+    },
+    {
+      "completed_updates": 21761,
+      "residual": 2.906596200456208e-07
+    },
+    {
+      "completed_updates": 21781,
+      "residual": 2.973201049649547e-07
+    },
+    {
+      "completed_updates": 21801,
+      "residual": 2.972377060275619e-07
+    },
+    {
+      "completed_updates": 21821,
+      "residual": 2.966295803461922e-07
+    },
+    {
+      "completed_updates": 21841,
+      "residual": 3.0157216701959843e-07
+    },
+    {
+      "completed_updates": 21861,
+      "residual": 2.97886137999637e-07
+    },
+    {
+      "completed_updates": 21881,
+      "residual": 2.854499263155275e-07
+    },
+    {
+      "completed_updates": 21901,
+      "residual": 2.645095785404746e-07
+    },
+    {
+      "completed_updates": 21921,
+      "residual": 2.3567512326066525e-07
+    },
+    {
+      "completed_updates": 21941,
+      "residual": 1.9989357422587086e-07
+    },
+    {
+      "completed_updates": 21961,
+      "residual": 1.5840081855449354e-07
+    },
+    {
+      "completed_updates": 21981,
+      "residual": 1.136085893159973e-07
+    },
+    {
+      "completed_updates": 22001,
+      "residual": 8.060928754463958e-08
+    },
+    {
+      "completed_updates": 22021,
+      "residual": 5.595152534641515e-08
+    },
+    {
+      "completed_updates": 22041,
+      "residual": 5.972942207971524e-08
+    },
+    {
+      "completed_updates": 22061,
+      "residual": 8.127959366356219e-08
+    },
+    {
+      "completed_updates": 22081,
+      "residual": 1.232303459561634e-07
+    },
+    {
+      "completed_updates": 22101,
+      "residual": 1.6141521367020185e-07
+    },
+    {
+      "completed_updates": 22121,
+      "residual": 1.9397374408466426e-07
+    },
+    {
+      "completed_updates": 22141,
+      "residual": 2.2028843423851702e-07
+    },
+    {
+      "completed_updates": 22161,
+      "residual": 2.4001726340494133e-07
+    },
+    {
+      "completed_updates": 22181,
+      "residual": 2.600331915656705e-07
+    },
+    {
+      "completed_updates": 22201,
+      "residual": 2.8734880529649927e-07
+    },
+    {
+      "completed_updates": 22221,
+      "residual": 3.080888252298302e-07
+    },
+    {
+      "completed_updates": 22241,
+      "residual": 3.2111022752728714e-07
+    },
+    {
+      "completed_updates": 22261,
+      "residual": 3.2550244119037247e-07
+    },
+    {
+      "completed_updates": 22281,
+      "residual": 3.2065988282726644e-07
+    },
+    {
+      "completed_updates": 22301,
+      "residual": 3.063384142157892e-07
+    },
+    {
+      "completed_updates": 22321,
+      "residual": 2.82691278557399e-07
+    },
+    {
+      "completed_updates": 22341,
+      "residual": 2.5028101242171585e-07
+    },
+    {
+      "completed_updates": 22361,
+      "residual": 2.1006613957293877e-07
+    },
+    {
+      "completed_updates": 22381,
+      "residual": 1.6336269024781486e-07
+    },
+    {
+      "completed_updates": 22401,
+      "residual": 1.1178273308199585e-07
+    },
+    {
+      "completed_updates": 22421,
+      "residual": 5.71539106654652e-08
+    },
+    {
+      "completed_updates": 22441,
+      "residual": 4.912050224984154e-08
+    },
+    {
+      "completed_updates": 22461,
+      "residual": 6.321767426143619e-08
+    },
+    {
+      "completed_updates": 22481,
+      "residual": 1.0554496098551767e-07
+    },
+    {
+      "completed_updates": 22501,
+      "residual": 1.5319523997860748e-07
+    },
+    {
+      "completed_updates": 22521,
+      "residual": 1.949427626902574e-07
+    },
+    {
+      "completed_updates": 22541,
+      "residual": 2.2966834659900203e-07
+    },
+    {
+      "completed_updates": 22561,
+      "residual": 2.566185590352358e-07
+    },
+    {
+      "completed_updates": 22581,
+      "residual": 2.754208794222306e-07
+    },
+    {
+      "completed_updates": 22601,
+      "residual": 2.8607305085169705e-07
+    },
+    {
+      "completed_updates": 22621,
+      "residual": 2.8890827664089663e-07
+    },
+    {
+      "completed_updates": 22641,
+      "residual": 2.845400437176278e-07
+    },
+    {
+      "completed_updates": 22661,
+      "residual": 2.7379164434128863e-07
+    },
+    {
+      "completed_updates": 22681,
+      "residual": 2.594408348328075e-07
+    },
+    {
+      "completed_updates": 22701,
+      "residual": 2.5277819975084663e-07
+    },
+    {
+      "completed_updates": 22721,
+      "residual": 2.390583725663728e-07
+    },
+    {
+      "completed_updates": 22741,
+      "residual": 2.1841171587489476e-07
+    },
+    {
+      "completed_updates": 22761,
+      "residual": 1.9126359589144624e-07
+    },
+    {
+      "completed_updates": 22781,
+      "residual": 1.583304197901821e-07
+    },
+    {
+      "completed_updates": 22801,
+      "residual": 1.205954349377885e-07
+    },
+    {
+      "completed_updates": 22821,
+      "residual": 7.92656755358344e-08
+    },
+    {
+      "completed_updates": 22841,
+      "residual": 4.9278816959502255e-08
+    },
+    {
+      "completed_updates": 22861,
+      "residual": 3.5468167733484105e-08
+    },
+    {
+      "completed_updates": 22881,
+      "residual": 5.21716886740883e-08
+    },
+    {
+      "completed_updates": 22901,
+      "residual": 9.358781294156342e-08
+    },
+    {
+      "completed_updates": 22921,
+      "residual": 1.3154030297338375e-07
+    },
+    {
+      "completed_updates": 22941,
+      "residual": 1.6491343567893683e-07
+    },
+    {
+      "completed_updates": 22961,
+      "residual": 1.9282442987690052e-07
+    },
+    {
+      "completed_updates": 22981,
+      "residual": 2.1465236565580505e-07
+    },
+    {
+      "completed_updates": 23001,
+      "residual": 2.3004941009644145e-07
+    },
+    {
+      "completed_updates": 23021,
+      "residual": 2.389343754979121e-07
+    },
+    {
+      "completed_updates": 23041,
+      "residual": 2.556061308900393e-07
+    },
+    {
+      "completed_updates": 23061,
+      "residual": 2.703743627756416e-07
+    },
+    {
+      "completed_updates": 23081,
+      "residual": 2.790685834816886e-07
+    },
+    {
+      "completed_updates": 23101,
+      "residual": 2.808985701192776e-07
+    },
+    {
+      "completed_updates": 23121,
+      "residual": 2.752805066977742e-07
+    },
+    {
+      "completed_updates": 23141,
+      "residual": 2.6189615172050724e-07
+    },
+    {
+      "completed_updates": 23161,
+      "residual": 2.407370613877376e-07
+    },
+    {
+      "completed_updates": 23181,
+      "residual": 2.12130138844166e-07
+    },
+    {
+      "completed_updates": 23201,
+      "residual": 1.7674212185371686e-07
+    },
+    {
+      "completed_updates": 23221,
+      "residual": 1.3556212879450488e-07
+    },
+    {
+      "completed_updates": 23241,
+      "residual": 8.986310822535086e-08
+    },
+    {
+      "completed_updates": 23261,
+      "residual": 4.114450992965791e-08
+    },
+    {
+      "completed_updates": 23281,
+      "residual": 1.7567485475835677e-08
+    },
+    {
+      "completed_updates": 23301,
+      "residual": 5.866571680390456e-08
+    },
+    {
+      "completed_updates": 23321,
+      "residual": 1.0632332421348627e-07
+    },
+    {
+      "completed_updates": 23341,
+      "residual": 1.5030635379849585e-07
+    },
+    {
+      "completed_updates": 23361,
+      "residual": 1.8919027815959355e-07
+    },
+    {
+      "completed_updates": 23381,
+      "residual": 2.218000584736338e-07
+    },
+    {
+      "completed_updates": 23401,
+      "residual": 2.4726124298868127e-07
+    },
+    {
+      "completed_updates": 23421,
+      "residual": 2.650312587524558e-07
+    },
+    {
+      "completed_updates": 23441,
+      "residual": 2.7490940649190007e-07
+    },
+    {
+      "completed_updates": 23461,
+      "residual": 2.770252797980574e-07
+    },
+    {
+      "completed_updates": 23481,
+      "residual": 2.7180711612643006e-07
+    },
+    {
+      "completed_updates": 23501,
+      "residual": 2.5993310334709044e-07
+    },
+    {
+      "completed_updates": 23521,
+      "residual": 2.422698855292429e-07
+    },
+    {
+      "completed_updates": 23541,
+      "residual": 2.1980347017741405e-07
+    },
+    {
+      "completed_updates": 23561,
+      "residual": 2.0341274016925297e-07
+    },
+    {
+      "completed_updates": 23581,
+      "residual": 1.856501769954959e-07
+    },
+    {
+      "completed_updates": 23601,
+      "residual": 1.6246836419633858e-07
+    },
+    {
+      "completed_updates": 23621,
+      "residual": 1.3430530209842136e-07
+    },
+    {
+      "completed_updates": 23641,
+      "residual": 1.0183014767093454e-07
+    },
+    {
+      "completed_updates": 23661,
+      "residual": 6.592695759694099e-08
+    },
+    {
+      "completed_updates": 23681,
+      "residual": 4.113111770600039e-08
+    },
+    {
+      "completed_updates": 23701,
+      "residual": 4.225500139357444e-08
+    },
+    {
+      "completed_updates": 23721,
+      "residual": 5.378396317637463e-08
+    },
+    {
+      "completed_updates": 23741,
+      "residual": 8.89362846551416e-08
+    },
+    {
+      "completed_updates": 23761,
+      "residual": 1.2414867235380234e-07
+    },
+    {
+      "completed_updates": 23781,
+      "residual": 1.5556623650699235e-07
+    },
+    {
+      "completed_updates": 23801,
+      "residual": 1.8223038690678398e-07
+    },
+    {
+      "completed_updates": 23821,
+      "residual": 2.0339675881866303e-07
+    },
+    {
+      "completed_updates": 23841,
+      "residual": 2.1856377507089422e-07
+    },
+    {
+      "completed_updates": 23861,
+      "residual": 2.2748462117504905e-07
+    },
+    {
+      "completed_updates": 23881,
+      "residual": 2.3580472338715725e-07
+    },
+    {
+      "completed_updates": 23901,
+      "residual": 2.4547899126850314e-07
+    },
+    {
+      "completed_updates": 23921,
+      "residual": 2.5014480495657347e-07
+    },
+    {
+      "completed_updates": 23941,
+      "residual": 2.4916286685811315e-07
+    },
+    {
+      "completed_updates": 23961,
+      "residual": 2.4202175632638134e-07
+    },
+    {
+      "completed_updates": 23981,
+      "residual": 2.2839620843582184e-07
+    },
+    {
+      "completed_updates": 24001,
+      "residual": 2.0819648711861837e-07
+    },
+    {
+      "completed_updates": 24021,
+      "residual": 1.8160422556544511e-07
+    },
+    {
+      "completed_updates": 24041,
+      "residual": 1.4909111760879013e-07
+    },
+    {
+      "completed_updates": 24061,
+      "residual": 1.1141848202637457e-07
+    },
+    {
+      "completed_updates": 24081,
+      "residual": 6.96168632272316e-08
+    },
+    {
+      "completed_updates": 24101,
+      "residual": 4.724537744646417e-08
+    },
+    {
+      "completed_updates": 24121,
+      "residual": 4.3448238173665606e-08
+    },
+    {
+      "completed_updates": 24141,
+      "residual": 6.71514131263e-08
+    },
+    {
+      "completed_updates": 24161,
+      "residual": 1.1146687920258855e-07
+    },
+    {
+      "completed_updates": 24181,
+      "residual": 1.5258030653816016e-07
+    },
+    {
+      "completed_updates": 24201,
+      "residual": 1.8909485189442984e-07
+    },
+    {
+      "completed_updates": 24221,
+      "residual": 2.198082541258731e-07
+    },
+    {
+      "completed_updates": 24241,
+      "residual": 2.437698058649534e-07
+    },
+    {
+      "completed_updates": 24261,
+      "residual": 2.603216488440665e-07
+    },
+    {
+      "completed_updates": 24281,
+      "residual": 2.6912218822980143e-07
+    },
+    {
+      "completed_updates": 24301,
+      "residual": 2.701503537355025e-07
+    },
+    {
+      "completed_updates": 24321,
+      "residual": 2.6369104735546504e-07
+    },
+    {
+      "completed_updates": 24341,
+      "residual": 2.50303398512046e-07
+    },
+    {
+      "completed_updates": 24361,
+      "residual": 2.3077447565090162e-07
+    },
+    {
+      "completed_updates": 24381,
+      "residual": 2.060623668396501e-07
+    },
+    {
+      "completed_updates": 24401,
+      "residual": 1.8141760038119452e-07
+    },
+    {
+      "completed_updates": 24421,
+      "residual": 1.631168865754542e-07
+    },
+    {
+      "completed_updates": 24441,
+      "residual": 1.4015125661660038e-07
+    },
+    {
+      "completed_updates": 24461,
+      "residual": 1.1289845944033272e-07
+    },
+    {
+      "completed_updates": 24481,
+      "residual": 8.192397474667571e-08
+    },
+    {
+      "completed_updates": 24501,
+      "residual": 5.33517608819855e-08
+    },
+    {
+      "completed_updates": 24521,
+      "residual": 4.252579008637072e-08
+    },
+    {
+      "completed_updates": 24541,
+      "residual": 5.4850042998551595e-08
+    },
+    {
+      "completed_updates": 24561,
+      "residual": 8.34722149224571e-08
+    },
+    {
+      "completed_updates": 24581,
+      "residual": 1.0978909880859506e-07
+    },
+    {
+      "completed_updates": 24601,
+      "residual": 1.3368341385130033e-07
+    },
+    {
+      "completed_updates": 24621,
+      "residual": 1.6038567898799507e-07
+    },
+    {
+      "completed_updates": 24641,
+      "residual": 1.854453952454749e-07
+    },
+    {
+      "completed_updates": 24661,
+      "residual": 2.0515864934837106e-07
+    },
+    {
+      "completed_updates": 24681,
+      "residual": 2.1893110432286005e-07
+    },
+    {
+      "completed_updates": 24701,
+      "residual": 2.2640679279456628e-07
+    },
+    {
+      "completed_updates": 24721,
+      "residual": 2.2748039709669655e-07
+    },
+    {
+      "completed_updates": 24741,
+      "residual": 2.230455930035801e-07
+    },
+    {
+      "completed_updates": 24761,
+      "residual": 2.2182069306370848e-07
+    },
+    {
+      "completed_updates": 24781,
+      "residual": 2.1605674099903354e-07
+    },
+    {
+      "completed_updates": 24801,
+      "residual": 2.054397041418564e-07
+    },
+    {
+      "completed_updates": 24821,
+      "residual": 1.897620340688669e-07
+    },
+    {
+      "completed_updates": 24841,
+      "residual": 1.689679267619746e-07
+    },
+    {
+      "completed_updates": 24861,
+      "residual": 1.4319155934025456e-07
+    },
+    {
+      "completed_updates": 24881,
+      "residual": 1.1278431238232623e-07
+    },
+    {
+      "completed_updates": 24901,
+      "residual": 7.832757069190241e-08
+    },
+    {
+      "completed_updates": 24921,
+      "residual": 5.158437621839147e-08
+    },
+    {
+      "completed_updates": 24941,
+      "residual": 4.058858505565405e-08
+    },
+    {
+      "completed_updates": 24961,
+      "residual": 5.6519745577933936e-08
+    },
+    {
+      "completed_updates": 24981,
+      "residual": 8.217655023314606e-08
+    },
+    {
+      "completed_updates": 25001,
+      "residual": 1.2008975895046772e-07
+    },
+    {
+      "completed_updates": 25021,
+      "residual": 1.5623529544445193e-07
+    },
+    {
+      "completed_updates": 25041,
+      "residual": 1.881573548472283e-07
+    },
+    {
+      "completed_updates": 25061,
+      "residual": 2.147379833016897e-07
+    },
+    {
+      "completed_updates": 25081,
+      "residual": 2.3506446618216014e-07
+    },
+    {
+      "completed_updates": 25101,
+      "residual": 2.484755729294986e-07
+    },
+    {
+      "completed_updates": 25121,
+      "residual": 2.5459277906809115e-07
+    },
+    {
+      "completed_updates": 25141,
+      "residual": 2.5333454833977545e-07
+    },
+    {
+      "completed_updates": 25161,
+      "residual": 2.449131521187993e-07
+    },
+    {
+      "completed_updates": 25181,
+      "residual": 2.298145750855067e-07
+    },
+    {
+      "completed_updates": 25201,
+      "residual": 2.0876344165156944e-07
+    },
+    {
+      "completed_updates": 25221,
+      "residual": 1.826757167391577e-07
+    },
+    {
+      "completed_updates": 25241,
+      "residual": 1.5260287562105433e-07
+    },
+    {
+      "completed_updates": 25261,
+      "residual": 1.2699114922335066e-07
+    },
+    {
+      "completed_updates": 25281,
+      "residual": 1.0373362107235264e-07
+    },
+    {
+      "completed_updates": 25301,
+      "residual": 7.741378098491282e-08
+    },
+    {
+      "completed_updates": 25321,
+      "residual": 5.3242688599905846e-08
+    },
+    {
+      "completed_updates": 25341,
+      "residual": 5.3541315036501655e-08
+    },
+    {
+      "completed_updates": 25361,
+      "residual": 5.311509049920341e-08
+    },
+    {
+      "completed_updates": 25381,
+      "residual": 7.937766044955782e-08
+    },
+    {
+      "completed_updates": 25401,
+      "residual": 1.0548333606110548e-07
+    },
+    {
+      "completed_updates": 25421,
+      "residual": 1.2840151648380892e-07
+    },
+    {
+      "completed_updates": 25441,
+      "residual": 1.4801891189268476e-07
+    },
+    {
+      "completed_updates": 25461,
+      "residual": 1.6431846912355382e-07
+    },
+    {
+      "completed_updates": 25481,
+      "residual": 1.8040816982847508e-07
+    },
+    {
+      "completed_updates": 25501,
+      "residual": 1.9555855663145215e-07
+    },
+    {
+      "completed_updates": 25521,
+      "residual": 2.053058418135611e-07
+    },
+    {
+      "completed_updates": 25541,
+      "residual": 2.0933473136550117e-07
+    },
+    {
+      "completed_updates": 25561,
+      "residual": 2.0754228870229419e-07
+    },
+    {
+      "completed_updates": 25581,
+      "residual": 2.0004368476891193e-07
+    },
+    {
+      "completed_updates": 25601,
+      "residual": 1.891800392899408e-07
+    },
+    {
+      "completed_updates": 25621,
+      "residual": 1.7977849132648633e-07
+    },
+    {
+      "completed_updates": 25641,
+      "residual": 1.668453175866755e-07
+    },
+    {
+      "completed_updates": 25661,
+      "residual": 1.5029244636363133e-07
+    },
+    {
+      "completed_updates": 25681,
+      "residual": 1.3010454985163537e-07
+    },
+    {
+      "completed_updates": 25701,
+      "residual": 1.0637438785277578e-07
+    },
+    {
+      "completed_updates": 25721,
+      "residual": 7.933330653761522e-08
+    },
+    {
+      "completed_updates": 25741,
+      "residual": 4.937320626680327e-08
+    },
+    {
+      "completed_updates": 25761,
+      "residual": 4.559311144425219e-08
+    },
+    {
+      "completed_updates": 25781,
+      "residual": 5.009977061750198e-08
+    },
+    {
+      "completed_updates": 25801,
+      "residual": 7.490035960117514e-08
+    },
+    {
+      "completed_updates": 25821,
+      "residual": 9.709443082341364e-08
+    },
+    {
+      "completed_updates": 25841,
+      "residual": 1.1905484886169326e-07
+    },
+    {
+      "completed_updates": 25861,
+      "residual": 1.4966919983241914e-07
+    },
+    {
+      "completed_updates": 25881,
+      "residual": 1.7674562485422786e-07
+    },
+    {
+      "completed_updates": 25901,
+      "residual": 1.9929192953114306e-07
+    },
+    {
+      "completed_updates": 25921,
+      "residual": 2.1646010017976256e-07
+    },
+    {
+      "completed_updates": 25941,
+      "residual": 2.2759474457513028e-07
+    },
+    {
+      "completed_updates": 25961,
+      "residual": 2.3227101498114386e-07
+    },
+    {
+      "completed_updates": 25981,
+      "residual": 2.3031890259190935e-07
+    },
+    {
+      "completed_updates": 26001,
+      "residual": 2.2183243944353141e-07
+    },
+    {
+      "completed_updates": 26021,
+      "residual": 2.071631019678773e-07
+    },
+    {
+      "completed_updates": 26041,
+      "residual": 1.868982265839558e-07
+    },
+    {
+      "completed_updates": 26061,
+      "residual": 1.6182610168785e-07
+    },
+    {
+      "completed_updates": 26081,
+      "residual": 1.3289055935504872e-07
+    },
+    {
+      "completed_updates": 26101,
+      "residual": 1.0113850004423466e-07
+    },
+    {
+      "completed_updates": 26121,
+      "residual": 7.482945760731269e-08
+    },
+    {
+      "completed_updates": 26141,
+      "residual": 5.187381381409466e-08
+    },
+    {
+      "completed_updates": 26161,
+      "residual": 3.767569417241396e-08
+    },
+    {
+      "completed_updates": 26181,
+      "residual": 3.8132258441127946e-08
+    },
+    {
+      "completed_updates": 26201,
+      "residual": 6.285860799512844e-08
+    },
+    {
+      "completed_updates": 26221,
+      "residual": 9.040704055096356e-08
+    },
+    {
+      "completed_updates": 26241,
+      "residual": 1.147418099813015e-07
+    },
+    {
+      "completed_updates": 26261,
+      "residual": 1.355553406417734e-07
+    },
+    {
+      "completed_updates": 26281,
+      "residual": 1.526885684245992e-07
+    },
+    {
+      "completed_updates": 26301,
+      "residual": 1.6610842395928347e-07
+    },
+    {
+      "completed_updates": 26321,
+      "residual": 1.7587937291194628e-07
+    },
+    {
+      "completed_updates": 26341,
+      "residual": 1.8213177569961338e-07
+    },
+    {
+      "completed_updates": 26361,
+      "residual": 1.8503040405527548e-07
+    },
+    {
+      "completed_updates": 26381,
+      "residual": 1.8695582567195984e-07
+    },
+    {
+      "completed_updates": 26401,
+      "residual": 1.8502235565018354e-07
+    },
+    {
+      "completed_updates": 26421,
+      "residual": 1.780970652413516e-07
+    },
+    {
+      "completed_updates": 26441,
+      "residual": 1.6638711618805854e-07
+    },
+    {
+      "completed_updates": 26461,
+      "residual": 1.543659828334647e-07
+    },
+    {
+      "completed_updates": 26481,
+      "residual": 1.3981990392056659e-07
+    },
+    {
+      "completed_updates": 26501,
+      "residual": 1.2256610146592353e-07
+    },
+    {
+      "completed_updates": 26521,
+      "residual": 1.0265918567899415e-07
+    },
+    {
+      "completed_updates": 26541,
+      "residual": 8.0206398916218e-08
+    },
+    {
+      "completed_updates": 26561,
+      "residual": 5.539506456561671e-08
+    },
+    {
+      "completed_updates": 26581,
+      "residual": 4.2088899696770366e-08
+    },
+    {
+      "completed_updates": 26601,
+      "residual": 4.323600601211004e-08
+    },
+    {
+      "completed_updates": 26621,
+      "residual": 5.456198220404427e-08
+    },
+    {
+      "completed_updates": 26641,
+      "residual": 7.806361481073717e-08
+    },
+    {
+      "completed_updates": 26661,
+      "residual": 9.898134230854766e-08
+    },
+    {
+      "completed_updates": 26681,
+      "residual": 1.181051958798827e-07
+    },
+    {
+      "completed_updates": 26701,
+      "residual": 1.4457410301705216e-07
+    },
+    {
+      "completed_updates": 26721,
+      "residual": 1.680193455937532e-07
+    },
+    {
+      "completed_updates": 26741,
+      "residual": 1.8756553075343553e-07
+    },
+    {
+      "completed_updates": 26761,
+      "residual": 2.0242992958838924e-07
+    },
+    {
+      "completed_updates": 26781,
+      "residual": 2.119696717933953e-07
+    },
+    {
+      "completed_updates": 26801,
+      "residual": 2.1572286670903738e-07
+    },
+    {
+      "completed_updates": 26821,
+      "residual": 2.1344023489348017e-07
+    },
+    {
+      "completed_updates": 26841,
+      "residual": 2.051048713193821e-07
+    },
+    {
+      "completed_updates": 26861,
+      "residual": 1.9093837998175537e-07
+    },
+    {
+      "completed_updates": 26881,
+      "residual": 1.7139291807839745e-07
+    },
+    {
+      "completed_updates": 26901,
+      "residual": 1.4712956803161184e-07
+    },
+    {
+      "completed_updates": 26921,
+      "residual": 1.1898471914002057e-07
+    },
+    {
+      "completed_updates": 26941,
+      "residual": 8.792682904986875e-08
+    },
+    {
+      "completed_updates": 26961,
+      "residual": 5.905606826320876e-08
+    },
+    {
+      "completed_updates": 26981,
+      "residual": 3.744180571230136e-08
+    },
+    {
+      "completed_updates": 27001,
+      "residual": 3.4820875107968253e-08
+    },
+    {
+      "completed_updates": 27021,
+      "residual": 4.4280854339896406e-08
+    },
+    {
+      "completed_updates": 27041,
+      "residual": 7.429767359161884e-08
+    },
+    {
+      "completed_updates": 27061,
+      "residual": 1.0143389361219967e-07
+    },
+    {
+      "completed_updates": 27081,
+      "residual": 1.2511329695937644e-07
+    },
+    {
+      "completed_updates": 27101,
+      "residual": 1.4492881231755024e-07
+    },
+    {
+      "completed_updates": 27121,
+      "residual": 1.606395256192404e-07
+    },
+    {
+      "completed_updates": 27141,
+      "residual": 1.721576701451766e-07
+    },
+    {
+      "completed_updates": 27161,
+      "residual": 1.7952747781225875e-07
+    },
+    {
+      "completed_updates": 27181,
+      "residual": 1.8289847968707527e-07
+    },
+    {
+      "completed_updates": 27201,
+      "residual": 1.82495904760192e-07
+    },
+    {
+      "completed_updates": 27221,
+      "residual": 1.7859103515078315e-07
+    },
+    {
+      "completed_updates": 27241,
+      "residual": 1.7481417101837996e-07
+    },
+    {
+      "completed_updates": 27261,
+      "residual": 1.6755605416982908e-07
+    },
+    {
+      "completed_updates": 27281,
+      "residual": 1.5572063212590728e-07
+    },
+    {
+      "completed_updates": 27301,
+      "residual": 1.3962344070751771e-07
+    },
+    {
+      "completed_updates": 27321,
+      "residual": 1.197337687020216e-07
+    },
+    {
+      "completed_updates": 27341,
+      "residual": 9.699458114871163e-08
+    },
+    {
+      "completed_updates": 27361,
+      "residual": 7.586334925532915e-08
+    },
+    {
+      "completed_updates": 27381,
+      "residual": 5.3117547827920076e-08
+    },
+    {
+      "completed_updates": 27401,
+      "residual": 2.898917658191852e-08
+    },
+    {
+      "completed_updates": 27421,
+      "residual": 3.0483851130794195e-08
+    },
+    {
+      "completed_updates": 27441,
+      "residual": 3.9554589929699615e-08
+    },
+    {
+      "completed_updates": 27461,
+      "residual": 6.524834710118513e-08
+    },
+    {
+      "completed_updates": 27481,
+      "residual": 8.870278723271041e-08
+    },
+    {
+      "completed_updates": 27501,
+      "residual": 1.0936017948794352e-07
+    },
+    {
+      "completed_updates": 27521,
+      "residual": 1.2678735759380991e-07
+    },
+    {
+      "completed_updates": 27541,
+      "residual": 1.4552860965877473e-07
+    },
+    {
+      "completed_updates": 27561,
+      "residual": 1.6438753574556895e-07
+    },
+    {
+      "completed_updates": 27581,
+      "residual": 1.7968411944704855e-07
+    },
+    {
+      "completed_updates": 27601,
+      "residual": 1.9078149435688022e-07
+    },
+    {
+      "completed_updates": 27621,
+      "residual": 1.9714250758825117e-07
+    },
+    {
+      "completed_updates": 27641,
+      "residual": 1.983669718315418e-07
+    },
+    {
+      "completed_updates": 27661,
+      "residual": 1.9422343634901002e-07
+    },
+    {
+      "completed_updates": 27681,
+      "residual": 1.846727668737533e-07
+    },
+    {
+      "completed_updates": 27701,
+      "residual": 1.6988127750465885e-07
+    },
+    {
+      "completed_updates": 27721,
+      "residual": 1.502222120747792e-07
+    },
+    {
+      "completed_updates": 27741,
+      "residual": 1.2626491273432912e-07
+    },
+    {
+      "completed_updates": 27761,
+      "residual": 9.875214630061208e-08
+    },
+    {
+      "completed_updates": 27781,
+      "residual": 6.856707845718286e-08
+    },
+    {
+      "completed_updates": 27801,
+      "residual": 3.669179543933928e-08
+    },
+    {
+      "completed_updates": 27821,
+      "residual": 1.7402353203924257e-08
+    },
+    {
+      "completed_updates": 27841,
+      "residual": 2.7989610199792208e-08
+    },
+    {
+      "completed_updates": 27861,
+      "residual": 5.8766641559920106e-08
+    },
+    {
+      "completed_updates": 27881,
+      "residual": 8.726768112038475e-08
+    },
+    {
+      "completed_updates": 27901,
+      "residual": 1.1271575116834503e-07
+    },
+    {
+      "completed_updates": 27921,
+      "residual": 1.3448748317754608e-07
+    },
+    {
+      "completed_updates": 27941,
+      "residual": 1.5213010997497703e-07
+    },
+    {
+      "completed_updates": 27961,
+      "residual": 1.653674086422355e-07
+    },
+    {
+      "completed_updates": 27981,
+      "residual": 1.7409479457202577e-07
+    },
+    {
+      "completed_updates": 28001,
+      "residual": 1.78364760488423e-07
+    },
+    {
+      "completed_updates": 28021,
+      "residual": 1.783645949237222e-07
+    },
+    {
+      "completed_updates": 28041,
+      "residual": 1.7438849763725665e-07
+    },
+    {
+      "completed_updates": 28061,
+      "residual": 1.6680701985720836e-07
+    },
+    {
+      "completed_updates": 28081,
+      "residual": 1.577147990383783e-07
+    },
+    {
+      "completed_updates": 28101,
+      "residual": 1.4835064691246835e-07
+    },
+    {
+      "completed_updates": 28121,
+      "residual": 1.3496832663823452e-07
+    },
+    {
+      "completed_updates": 28141,
+      "residual": 1.1788713518731522e-07
+    },
+    {
+      "completed_updates": 28161,
+      "residual": 9.756248767869213e-08
+    },
+    {
+      "completed_updates": 28181,
+      "residual": 7.457062007173237e-08
+    },
+    {
+      "completed_updates": 28201,
+      "residual": 4.958686751314441e-08
+    },
+    {
+      "completed_updates": 28221,
+      "residual": 2.5283699155824105e-08
+    },
+    {
+      "completed_updates": 28241,
+      "residual": 2.2284559955898392e-08
+    },
+    {
+      "completed_updates": 28261,
+      "residual": 2.9668015818379394e-08
+    },
+    {
+      "completed_updates": 28281,
+      "residual": 5.489574430217083e-08
+    },
+    {
+      "completed_updates": 28301,
+      "residual": 7.829060837245594e-08
+    },
+    {
+      "completed_updates": 28321,
+      "residual": 9.921724477610579e-08
+    },
+    {
+      "completed_updates": 28341,
+      "residual": 1.1714559921285298e-07
+    },
+    {
+      "completed_updates": 28361,
+      "residual": 1.316673629888087e-07
+    },
+    {
+      "completed_updates": 28381,
+      "residual": 1.4250558666152177e-07
+    },
+    {
+      "completed_updates": 28401,
+      "residual": 1.54931421142314e-07
+    },
+    {
+      "completed_updates": 28421,
+      "residual": 1.6557593302588702e-07
+    },
+    {
+      "completed_updates": 28441,
+      "residual": 1.7264685283842478e-07
+    },
+    {
+      "completed_updates": 28461,
+      "residual": 1.7574696472098994e-07
+    },
+    {
+      "completed_updates": 28481,
+      "residual": 1.7457117649972512e-07
+    },
+    {
+      "completed_updates": 28501,
+      "residual": 1.6893434326951354e-07
+    },
+    {
+      "completed_updates": 28521,
+      "residual": 1.5879449873567632e-07
+    },
+    {
+      "completed_updates": 28541,
+      "residual": 1.4426925483328012e-07
+    },
+    {
+      "completed_updates": 28561,
+      "residual": 1.256437226909791e-07
+    },
+    {
+      "completed_updates": 28581,
+      "residual": 1.0336876113075944e-07
+    },
+    {
+      "completed_updates": 28601,
+      "residual": 7.80492390020481e-08
+    },
+    {
+      "completed_updates": 28621,
+      "residual": 5.042252048454456e-08
+    },
+    {
+      "completed_updates": 28641,
+      "residual": 2.132846302165531e-08
+    },
+    {
+      "completed_updates": 28661,
+      "residual": 1.894449689529645e-08
+    },
+    {
+      "completed_updates": 28681,
+      "residual": 3.761505392227477e-08
+    },
+    {
+      "completed_updates": 28701,
+      "residual": 6.56228500973566e-08
+    },
+    {
+      "completed_updates": 28721,
+      "residual": 9.149921859834053e-08
+    },
+    {
+      "completed_updates": 28741,
+      "residual": 1.1449040434015107e-07
+    },
+    {
+      "completed_updates": 28761,
+      "residual": 1.3397178399038013e-07
+    },
+    {
+      "completed_updates": 28781,
+      "residual": 1.4947082717910417e-07
+    },
+    {
+      "completed_updates": 28801,
+      "residual": 1.606804636699882e-07
+    },
+    {
+      "completed_updates": 28821,
+      "residual": 1.6746229880105337e-07
+    },
+    {
+      "completed_updates": 28841,
+      "residual": 1.698399908966463e-07
+    },
+    {
+      "completed_updates": 28861,
+      "residual": 1.6798381018060942e-07
+    },
+    {
+      "completed_updates": 28881,
+      "residual": 1.621880609794554e-07
+    },
+    {
+      "completed_updates": 28901,
+      "residual": 1.5284346727306515e-07
+    },
+    {
+      "completed_updates": 28921,
+      "residual": 1.4040709220273782e-07
+    },
+    {
+      "completed_updates": 28941,
+      "residual": 1.2537203101701877e-07
+    },
+    {
+      "completed_updates": 28961,
+      "residual": 1.1144262397392604e-07
+    },
+    {
+      "completed_updates": 28981,
+      "residual": 9.566086816622606e-08
+    },
+    {
+      "completed_updates": 29001,
+      "residual": 7.723355182647084e-08
+    },
+    {
+      "completed_updates": 29021,
+      "residual": 5.662587690809205e-08
+    },
+    {
+      "completed_updates": 29041,
+      "residual": 3.4392858768480776e-08
+    },
+    {
+      "completed_updates": 29061,
+      "residual": 2.0065404775222488e-08
+    },
+    {
+      "completed_updates": 29081,
+      "residual": 1.4169419218650849e-08
+    },
+    {
+      "completed_updates": 29101,
+      "residual": 3.561687860125882e-08
+    },
+    {
+      "completed_updates": 29121,
+      "residual": 5.779618842333411e-08
+    },
+    {
+      "completed_updates": 29141,
+      "residual": 7.830736090599418e-08
+    },
+    {
+      "completed_updates": 29161,
+      "residual": 9.657759882513719e-08
+    },
+    {
+      "completed_updates": 29181,
+      "residual": 1.1212023127830422e-07
+    },
+    {
+      "completed_updates": 29201,
+      "residual": 1.2455166446016189e-07
+    },
+    {
+      "completed_updates": 29221,
+      "residual": 1.346092690858584e-07
+    },
+    {
+      "completed_updates": 29241,
+      "residual": 1.4477146485429928e-07
+    },
+    {
+      "completed_updates": 29261,
+      "residual": 1.5220097166690575e-07
+    },
+    {
+      "completed_updates": 29281,
+      "residual": 1.565668779704322e-07
+    },
+    {
+      "completed_updates": 29301,
+      "residual": 1.575739906173409e-07
+    },
+    {
+      "completed_updates": 29321,
+      "residual": 1.5498658904339623e-07
+    },
+    {
+      "completed_updates": 29341,
+      "residual": 1.4865229272637027e-07
+    },
+    {
+      "completed_updates": 29361,
+      "residual": 1.385236194528691e-07
+    },
+    {
+      "completed_updates": 29381,
+      "residual": 1.246756484577252e-07
+    },
+    {
+      "completed_updates": 29401,
+      "residual": 1.0731765352270933e-07
+    },
+    {
+      "completed_updates": 29421,
+      "residual": 8.679756450951974e-08
+    },
+    {
+      "completed_updates": 29441,
+      "residual": 6.35982203691857e-08
+    },
+    {
+      "completed_updates": 29461,
+      "residual": 3.832534391643285e-08
+    },
+    {
+      "completed_updates": 29481,
+      "residual": 2.3313318008949595e-08
+    },
+    {
+      "completed_updates": 29501,
+      "residual": 1.8984485127497737e-08
+    },
+    {
+      "completed_updates": 29521,
+      "residual": 4.250542562817625e-08
+    },
+    {
+      "completed_updates": 29541,
+      "residual": 6.840027637812486e-08
+    },
+    {
+      "completed_updates": 29561,
+      "residual": 9.241412042085304e-08
+    },
+    {
+      "completed_updates": 29581,
+      "residual": 1.1381198990785664e-07
+    },
+    {
+      "completed_updates": 29601,
+      "residual": 1.319589703534851e-07
+    },
+    {
+      "completed_updates": 29621,
+      "residual": 1.463471789672351e-07
+    },
+    {
+      "completed_updates": 29641,
+      "residual": 1.566155017088683e-07
+    },
+    {
+      "completed_updates": 29661,
+      "residual": 1.6256065998156804e-07
+    },
+    {
+      "completed_updates": 29681,
+      "residual": 1.6413929326159635e-07
+    },
+    {
+      "completed_updates": 29701,
+      "residual": 1.6146117094556241e-07
+    },
+    {
+      "completed_updates": 29721,
+      "residual": 1.5477433509701161e-07
+    },
+    {
+      "completed_updates": 29741,
+      "residual": 1.444436990303683e-07
+    },
+    {
+      "completed_updates": 29761,
+      "residual": 1.3092480094889827e-07
+    },
+    {
+      "completed_updates": 29781,
+      "residual": 1.1473503054250164e-07
+    },
+    {
+      "completed_updates": 29801,
+      "residual": 9.873234062328271e-08
+    },
+    {
+      "completed_updates": 29821,
+      "residual": 8.399144869813615e-08
+    },
+    {
+      "completed_updates": 29841,
+      "residual": 6.685962494754249e-08
+    },
+    {
+      "completed_updates": 29861,
+      "residual": 4.771714970433686e-08
+    },
+    {
+      "completed_updates": 29881,
+      "residual": 2.7033378199609024e-08
+    },
+    {
+      "completed_updates": 29901,
+      "residual": 2.2613701491783783e-08
+    },
+    {
+      "completed_updates": 29921,
+      "residual": 2.9010926555240467e-08
+    },
+    {
+      "completed_updates": 29941,
+      "residual": 4.8588752000632727e-08
+    },
+    {
+      "completed_updates": 29961,
+      "residual": 6.69669217660547e-08
+    },
+    {
+      "completed_updates": 29981,
+      "residual": 8.392573149358722e-08
+    },
+    {
+      "completed_updates": 30001,
+      "residual": 9.926300054179766e-08
+    },
+    {
+      "completed_updates": 30021,
+      "residual": 1.1278307500403629e-07
+    },
+    {
+      "completed_updates": 30041,
+      "residual": 1.2428862789878248e-07
+    },
+    {
+      "completed_updates": 30061,
+      "residual": 1.335762934899034e-07
+    },
+    {
+      "completed_updates": 30081,
+      "residual": 1.404369897021239e-07
+    },
+    {
+      "completed_updates": 30101,
+      "residual": 1.4466132075863044e-07
+    },
+    {
+      "completed_updates": 30121,
+      "residual": 1.460496330581601e-07
+    },
+    {
+      "completed_updates": 30141,
+      "residual": 1.444261578860185e-07
+    },
+    {
+      "completed_updates": 30161,
+      "residual": 1.3965593386928489e-07
+    },
+    {
+      "completed_updates": 30181,
+      "residual": 1.3166309751928103e-07
+    },
+    {
+      "completed_updates": 30201,
+      "residual": 1.2044872064959606e-07
+    },
+    {
+      "completed_updates": 30221,
+      "residual": 1.0610662616197577e-07
+    },
+    {
+      "completed_updates": 30241,
+      "residual": 8.883525642118808e-08
+    },
+    {
+      "completed_updates": 30261,
+      "residual": 6.894434812664347e-08
+    },
+    {
+      "completed_updates": 30281,
+      "residual": 4.6855289583591454e-08
+    },
+    {
+      "completed_updates": 30301,
+      "residual": 2.3094541684747882e-08
+    },
+    {
+      "completed_updates": 30321,
+      "residual": 2.3039495778708323e-08
+    },
+    {
+      "completed_updates": 30341,
+      "residual": 2.969419682592979e-08
+    },
+    {
+      "completed_updates": 30361,
+      "residual": 5.170737227395743e-08
+    },
+    {
+      "completed_updates": 30381,
+      "residual": 7.539498414471963e-08
+    },
+    {
+      "completed_updates": 30401,
+      "residual": 9.722797509320485e-08
+    },
+    {
+      "completed_updates": 30421,
+      "residual": 1.1652214463652337e-07
+    },
+    {
+      "completed_updates": 30441,
+      "residual": 1.3267400072644414e-07
+    },
+    {
+      "completed_updates": 30461,
+      "residual": 1.4518819120613242e-07
+    },
+    {
+      "completed_updates": 30481,
+      "residual": 1.5369961105466825e-07
+    },
+    {
+      "completed_updates": 30501,
+      "residual": 1.5798859948379052e-07
+    },
+    {
+      "completed_updates": 30521,
+      "residual": 1.5798833806584194e-07
+    },
+    {
+      "completed_updates": 30541,
+      "residual": 1.5378420590282907e-07
+    },
+    {
+      "completed_updates": 30561,
+      "residual": 1.4560502212514498e-07
+    },
+    {
+      "completed_updates": 30581,
+      "residual": 1.3380714296636376e-07
+    },
+    {
+      "completed_updates": 30601,
+      "residual": 1.1885255493914959e-07
+    },
+    {
+      "completed_updates": 30621,
+      "residual": 1.0128270689860361e-07
+    },
+    {
+      "completed_updates": 30641,
+      "residual": 8.322291151730983e-08
+    },
+    {
+      "completed_updates": 30661,
+      "residual": 6.78348467832072e-08
+    },
+    {
+      "completed_updates": 30681,
+      "residual": 5.053578634621604e-08
+    },
+    {
+      "completed_updates": 30701,
+      "residual": 3.1686683038839736e-08
+    },
+    {
+      "completed_updates": 30721,
+      "residual": 1.8577514022112493e-08
+    },
+    {
+      "completed_updates": 30741,
+      "residual": 2.578210118872559e-08
+    },
+    {
+      "completed_updates": 30761,
+      "residual": 4.553945105334011e-08
+    },
+    {
+      "completed_updates": 30781,
+      "residual": 6.379281117617785e-08
+    },
+    {
+      "completed_updates": 30801,
+      "residual": 8.028261967609263e-08
+    },
+    {
+      "completed_updates": 30821,
+      "residual": 9.480911838464203e-08
+    },
+    {
+      "completed_updates": 30841,
+      "residual": 1.0722161728233226e-07
+    },
+    {
+      "completed_updates": 30861,
+      "residual": 1.174066435516159e-07
+    },
+    {
+      "completed_updates": 30881,
+      "residual": 1.2527638690356455e-07
+    },
+    {
+      "completed_updates": 30901,
+      "residual": 1.3075904454163462e-07
+    },
+    {
+      "completed_updates": 30921,
+      "residual": 1.3379211143432034e-07
+    },
+    {
+      "completed_updates": 30941,
+      "residual": 1.3431962671276215e-07
+    },
+    {
+      "completed_updates": 30961,
+      "residual": 1.322934371908314e-07
+    },
+    {
+      "completed_updates": 30981,
+      "residual": 1.2767874813957192e-07
+    },
+    {
+      "completed_updates": 31001,
+      "residual": 1.2046301149745183e-07
+    },
+    {
+      "completed_updates": 31021,
+      "residual": 1.106674892576224e-07
+    },
+    {
+      "completed_updates": 31041,
+      "residual": 9.836000194987719e-08
+    },
+    {
+      "completed_updates": 31061,
+      "residual": 8.366749413004719e-08
+    },
+    {
+      "completed_updates": 31081,
+      "residual": 6.678696165025148e-08
+    },
+    {
+      "completed_updates": 31101,
+      "residual": 4.799318091624365e-08
+    },
+    {
+      "completed_updates": 31121,
+      "residual": 2.9971388079983404e-08
+    },
+    {
+      "completed_updates": 31141,
+      "residual": 2.4287677165383972e-08
+    },
+    {
+      "completed_updates": 31161,
+      "residual": 2.784068148372701e-08
+    },
+    {
+      "completed_updates": 31181,
+      "residual": 4.490441021568109e-08
+    },
+    {
+      "completed_updates": 31201,
+      "residual": 6.056497919786759e-08
+    },
+    {
+      "completed_updates": 31221,
+      "residual": 8.002311879246779e-08
+    },
+    {
+      "completed_updates": 31241,
+      "residual": 9.861514586769236e-08
+    },
+    {
+      "completed_updates": 31261,
+      "residual": 1.1482393007288245e-07
+    },
+    {
+      "completed_updates": 31281,
+      "residual": 1.281288837052337e-07
+    },
+    {
+      "completed_updates": 31301,
+      "residual": 1.380961052536912e-07
+    },
+    {
+      "completed_updates": 31321,
+      "residual": 1.443996065363743e-07
+    },
+    {
+      "completed_updates": 31341,
+      "residual": 1.4683759903877323e-07
+    },
+    {
+      "completed_updates": 31361,
+      "residual": 1.4534242779579526e-07
+    },
+    {
+      "completed_updates": 31381,
+      "residual": 1.3998377811860045e-07
+    },
+    {
+      "completed_updates": 31401,
+      "residual": 1.3096468461392014e-07
+    },
+    {
+      "completed_updates": 31421,
+      "residual": 1.1861082176209664e-07
+    },
+    {
+      "completed_updates": 31441,
+      "residual": 1.0335367731512632e-07
+    },
+    {
+      "completed_updates": 31461,
+      "residual": 8.570875003974784e-08
+    },
+    {
+      "completed_updates": 31481,
+      "residual": 6.625039259685714e-08
+    },
+    {
+      "completed_updates": 31501,
+      "residual": 4.718841447546835e-08
+    },
+    {
+      "completed_updates": 31521,
+      "residual": 3.109616058858263e-08
+    },
+    {
+      "completed_updates": 31541,
+      "residual": 2.353855135648126e-08
+    },
+    {
+      "completed_updates": 31561,
+      "residual": 2.052265090908569e-08
+    },
+    {
+      "completed_updates": 31581,
+      "residual": 3.735951787753674e-08
+    },
+    {
+      "completed_updates": 31601,
+      "residual": 5.560333624525127e-08
+    },
+    {
+      "completed_updates": 31621,
+      "residual": 7.206118204398621e-08
+    },
+    {
+      "completed_updates": 31641,
+      "residual": 8.647498347490229e-08
+    },
+    {
+      "completed_updates": 31661,
+      "residual": 9.866239280493257e-08
+    },
+    {
+      "completed_updates": 31681,
+      "residual": 1.085086649825132e-07
+    },
+    {
+      "completed_updates": 31701,
+      "residual": 1.1595572165340109e-07
+    },
+    {
+      "completed_updates": 31721,
+      "residual": 1.2098982094743246e-07
+    },
+    {
+      "completed_updates": 31741,
+      "residual": 1.2362914012596535e-07
+    },
+    {
+      "completed_updates": 31761,
+      "residual": 1.2391277860017583e-07
+    },
+    {
+      "completed_updates": 31781,
+      "residual": 1.2189230541738735e-07
+    },
+    {
+      "completed_updates": 31801,
+      "residual": 1.1762652218816747e-07
+    },
+    {
+      "completed_updates": 31821,
+      "residual": 1.1118003400154213e-07
+    },
+    {
+      "completed_updates": 31841,
+      "residual": 1.0262557604473823e-07
+    },
+    {
+      "completed_updates": 31861,
+      "residual": 9.20495730915567e-08
+    },
+    {
+      "completed_updates": 31881,
+      "residual": 7.95602957423682e-08
+    },
+    {
+      "completed_updates": 31901,
+      "residual": 6.529737603744151e-08
+    },
+    {
+      "completed_updates": 31921,
+      "residual": 4.944151477676751e-08
+    },
+    {
+      "completed_updates": 31941,
+      "residual": 3.2222968889456433e-08
+    },
+    {
+      "completed_updates": 31961,
+      "residual": 1.7579267800626517e-08
+    },
+    {
+      "completed_updates": 31981,
+      "residual": 1.9330362858299582e-08
+    },
+    {
+      "completed_updates": 32001,
+      "residual": 3.485996144824694e-08
+    },
+    {
+      "completed_updates": 32021,
+      "residual": 5.003914888446748e-08
+    },
+    {
+      "completed_updates": 32041,
+      "residual": 6.371806633847125e-08
+    },
+    {
+      "completed_updates": 32061,
+      "residual": 7.987296032280282e-08
+    },
+    {
+      "completed_updates": 32081,
+      "residual": 9.577127585832638e-08
+    },
+    {
+      "completed_updates": 32101,
+      "residual": 1.0954788846743927e-07
+    },
+    {
+      "completed_updates": 32121,
+      "residual": 1.2075025753935273e-07
+    },
+    {
+      "completed_updates": 32141,
+      "residual": 1.2898990728854365e-07
+    },
+    {
+      "completed_updates": 32161,
+      "residual": 1.3396279121294896e-07
+    },
+    {
+      "completed_updates": 32181,
+      "residual": 1.3546631040241828e-07
+    },
+    {
+      "completed_updates": 32201,
+      "residual": 1.3341162632409217e-07
+    },
+    {
+      "completed_updates": 32221,
+      "residual": 1.278304489751335e-07
+    },
+    {
+      "completed_updates": 32241,
+      "residual": 1.1887576013905196e-07
+    },
+    {
+      "completed_updates": 32261,
+      "residual": 1.0681634103664699e-07
+    },
+    {
+      "completed_updates": 32281,
+      "residual": 9.202537450344971e-08
+    },
+    {
+      "completed_updates": 32301,
+      "residual": 7.496390594750939e-08
+    },
+    {
+      "completed_updates": 32321,
+      "residual": 5.616018261752387e-08
+    },
+    {
+      "completed_updates": 32341,
+      "residual": 3.618611727353562e-08
+    },
+    {
+      "completed_updates": 32361,
+      "residual": 2.0950179268402483e-08
+    },
+    {
+      "completed_updates": 32381,
+      "residual": 1.8495417893843504e-08
+    },
+    {
+      "completed_updates": 32401,
+      "residual": 2.5541532410785285e-08
+    },
+    {
+      "completed_updates": 32421,
+      "residual": 4.3816715486122286e-08
+    },
+    {
+      "completed_updates": 32441,
+      "residual": 6.121804480308127e-08
+    },
+    {
+      "completed_updates": 32461,
+      "residual": 7.673658977076945e-08
+    },
+    {
+      "completed_updates": 32481,
+      "residual": 9.008491264079031e-08
+    },
+    {
+      "completed_updates": 32501,
+      "residual": 1.010576347588069e-07
+    },
+    {
+      "completed_updates": 32521,
+      "residual": 1.0952782899685149e-07
+    },
+    {
+      "completed_updates": 32541,
+      "residual": 1.1543947348854313e-07
+    },
+    {
+      "completed_updates": 32561,
+      "residual": 1.1879734346840925e-07
+    },
+    {
+      "completed_updates": 32581,
+      "residual": 1.1965523875026784e-07
+    },
+    {
+      "completed_updates": 32601,
+      "residual": 1.1810401078518246e-07
+    },
+    {
+      "completed_updates": 32621,
+      "residual": 1.1426044368471589e-07
+    },
+    {
+      "completed_updates": 32641,
+      "residual": 1.0825816559025118e-07
+    },
+    {
+      "completed_updates": 32661,
+      "residual": 1.0024110451034545e-07
+    },
+    {
+      "completed_updates": 32681,
+      "residual": 9.036017702671459e-08
+    },
+    {
+      "completed_updates": 32701,
+      "residual": 7.877313144346403e-08
+    },
+    {
+      "completed_updates": 32721,
+      "residual": 6.564725781982245e-08
+    },
+    {
+      "completed_updates": 32741,
+      "residual": 5.1164389766891245e-08
+    },
+    {
+      "completed_updates": 32761,
+      "residual": 3.5527291759521534e-08
+    },
+    {
+      "completed_updates": 32781,
+      "residual": 1.9065010569592337e-08
+    },
+    {
+      "completed_updates": 32801,
+      "residual": 1.8428784637233087e-08
+    },
+    {
+      "completed_updates": 32821,
+      "residual": 2.257920739346851e-08
+    },
+    {
+      "completed_updates": 32841,
+      "residual": 3.854728121932949e-08
+    },
+    {
+      "completed_updates": 32861,
+      "residual": 5.331540091306223e-08
+    },
+    {
+      "completed_updates": 32881,
+      "residual": 6.715844526911683e-08
+    },
+    {
+      "completed_updates": 32901,
+      "residual": 8.24548808337589e-08
+    },
+    {
+      "completed_updates": 32921,
+      "residual": 9.613697342659649e-08
+    },
+    {
+      "completed_updates": 32941,
+      "residual": 1.0778744771810443e-07
+    },
+    {
+      "completed_updates": 32961,
+      "residual": 1.170195707090835e-07
+    },
+    {
+      "completed_updates": 32981,
+      "residual": 1.2349647923099205e-07
+    },
+    {
+      "completed_updates": 33001,
+      "residual": 1.2694981904568e-07
+    },
+    {
+      "completed_updates": 33021,
+      "residual": 1.2719624031794416e-07
+    },
+    {
+      "completed_updates": 33041,
+      "residual": 1.241506079358633e-07
+    },
+    {
+      "completed_updates": 33061,
+      "residual": 1.1783481129566527e-07
+    },
+    {
+      "completed_updates": 33081,
+      "residual": 1.083813980112123e-07
+    },
+    {
+      "completed_updates": 33101,
+      "residual": 9.603170041870287e-08
+    },
+    {
+      "completed_updates": 33121,
+      "residual": 8.112833288154735e-08
+    },
+    {
+      "completed_updates": 33141,
+      "residual": 6.41024781641354e-08
+    },
+    {
+      "completed_updates": 33161,
+      "residual": 4.5456686130819336e-08
+    },
+    {
+      "completed_updates": 33181,
+      "residual": 2.5744178158318094e-08
+    },
+    {
+      "completed_updates": 33201,
+      "residual": 1.359597280664335e-08
+    },
+    {
+      "completed_updates": 33221,
+      "residual": 1.5122174360117904e-08
+    },
+    {
+      "completed_updates": 33241,
+      "residual": 3.398817615938707e-08
+    },
+    {
+      "completed_updates": 33261,
+      "residual": 5.2233711171630614e-08
+    },
+    {
+      "completed_updates": 33281,
+      "residual": 6.88243311464499e-08
+    },
+    {
+      "completed_updates": 33301,
+      "residual": 8.336779587986219e-08
+    },
+    {
+      "completed_updates": 33321,
+      "residual": 9.555502221732848e-08
+    },
+    {
+      "completed_updates": 33341,
+      "residual": 1.0516500742511828e-07
+    },
+    {
+      "completed_updates": 33361,
+      "residual": 1.120649511853524e-07
+    },
+    {
+      "completed_updates": 33381,
+      "residual": 1.162059857695094e-07
+    },
+    {
+      "completed_updates": 33401,
+      "residual": 1.1761532478603658e-07
+    },
+    {
+      "completed_updates": 33421,
+      "residual": 1.1638565832556918e-07
+    },
+    {
+      "completed_updates": 33441,
+      "residual": 1.1266285760341546e-07
+    },
+    {
+      "completed_updates": 33461,
+      "residual": 1.066332526193924e-07
+    },
+    {
+      "completed_updates": 33481,
+      "residual": 9.851139779783214e-08
+    },
+    {
+      "completed_updates": 33501,
+      "residual": 8.852931899596361e-08
+    },
+    {
+      "completed_updates": 33521,
+      "residual": 7.770550816614899e-08
+    },
+    {
+      "completed_updates": 33541,
+      "residual": 6.488934836784741e-08
+    },
+    {
+      "completed_updates": 33561,
+      "residual": 5.0375540411460183e-08
+    },
+    {
+      "completed_updates": 33581,
+      "residual": 3.485028027021782e-08
+    },
+    {
+      "completed_updates": 33601,
+      "residual": 1.9214227934642427e-08
+    },
+    {
+      "completed_updates": 33621,
+      "residual": 8.729276852951693e-09
+    }
+  ]
+}

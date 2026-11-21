@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "condition": "ordinary",
+  "seed": 17,
+  "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/ordinary_seed17",
+  "model_digest": "0eed9671bb4a5f6693ef9b63c5b648733a824e1215284daad48dd6089f138ebc",
+  "native_states_recomputed": 717158,
+  "donor_cases_replayed": 25088,
+  "whole_images_reencoded": 60,
+  "semantic_strata": 46,
+  "maximum_candidate_error_difference": 2.220446049250313e-16,
+  "scientific_pass_all": false,
+  "actual_reuse_visual_update_observed": false,
+  "compound_accuracies": {
+    "small": 0.227220041168443,
+    "6": 0.21957861813543972,
+    "7": 0.21368173924741735,
+    "8": 0.21406406455990573
+  },
+  "donor_parent_accuracies": {
+    "small/S/port0/donorS": 0.1364795918367347,
+    "small/S/port0/donorP": 0.1326530612244898,
+    "6/S/port0/donorS": 0.13520408163265304,
+    "6/S/port0/donorP": 0.11479591836734693,
+    "7/S/port0/donorS": 0.14158163265306123,
+    "7/S/port0/donorP": 0.11862244897959184,
+    "8/S/port0/donorS": 0.15306122448979592,
+    "8/S/port0/donorP": 0.1377551020408163,
+    "small/S/port1/donorS": 0.1479591836734694,
+    "small/S/port1/donorP": 0.15306122448979592,
+    "6/S/port1/donorS": 0.16454081632653064,
+    "6/S/port1/donorP": 0.15178571428571427,
+    "7/S/port1/donorS": 0.1403061224489796,
+    "7/S/port1/donorP": 0.1479591836734694,
+    "8/S/port1/donorS": 0.11352040816326532,
+    "8/S/port1/donorP": 0.14923469387755103,
+    "small/P/port0/donorS": 0.13072344322344323,
+    "small/P/port0/donorP": 0.11263736263736264,
+    "6/P/port0/donorS": 0.15613553113553116,
+    "6/P/port0/donorP": 0.14262820512820512,
+    "7/P/port0/donorS": 0.18566849816849818,
+    "7/P/port0/donorP": 0.15567765567765565,
+    "8/P/port0/donorS": 0.18566849816849818,
+    "8/P/port0/donorP": 0.15418956043956045,
+    "small/P/port1/donorS": 0.20260989010989008,
+    "small/P/port1/donorP": 0.1869276556776557,
+    "6/P/port1/donorS": 0.19276556776556777,
+    "6/P/port1/donorP": 0.1896749084249084,
+    "7/P/port1/donorS": 0.10508241758241758,
+    "7/P/port1/donorP": 0.12751831501831504,
+    "8/P/port1/donorS": 0.18795787545787546,
+    "8/P/port1/donorP": 0.17857142857142858
+  },
+  "donor_root_accuracies": {
+    "small/port0": 0.12102034654441488,
+    "6/port0": 0.12360471894581955,
+    "7/port0": 0.10784614812108417,
+    "8/port0": 0.1395105390641105,
+    "small/port1": 0.16655445874001776,
+    "6/port1": 0.14716128438394369,
+    "7/port1": 0.11704198780947207,
+    "8/port1": 0.149203282139049
+  },
+  "initial_digest": "c78ed1b4e10be2cee0b444491a4869c1aa5ab29f2a06750da9656f54ea3d8a07",
+  "final_data_rng": {
+    "bit_generator": "PCG64",
+    "state": {
+      "state": 142819292929653814814437430286259048613,
+      "inc": 168421651077735423113470296478247551595
+    },
+    "has_uint32": 1,
+    "uinteger": 1856092230
+  },
+  "seconds": 7.226604124996811,
+  "identity": {
+    "audit_code_sha256": "e4d418624b05b6126c0ea3a7e656e929a309a5061a059392e027e1a37eefaae9",
+    "grading_complete_sha256": "06969e63aa89fc957312a799bdb4374aa11b8703d5171607545ce8951a8d6dbd"
+  },
+  "world": 1
+}

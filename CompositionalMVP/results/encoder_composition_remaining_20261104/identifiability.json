@@ -1,0 +1,256 @@
+{
+  "passed": true,
+  "candidates": 35280,
+  "three_leaf_survivors": [
+    {
+      "rho": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        3,
+        5
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        3,
+        6,
+        2,
+        5,
+        1,
+        4
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        4,
+        1,
+        5,
+        2,
+        6,
+        3
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        5,
+        3,
+        1,
+        6,
+        4,
+        2
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "t": 6
+    },
+    {
+      "rho": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        1
+      ],
+      "t": 5
+    },
+    {
+      "rho": [
+        3,
+        4,
+        5,
+        6,
+        0,
+        1,
+        2
+      ],
+      "t": 4
+    },
+    {
+      "rho": [
+        4,
+        5,
+        6,
+        0,
+        1,
+        2,
+        3
+      ],
+      "t": 3
+    },
+    {
+      "rho": [
+        5,
+        6,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "t": 2
+    },
+    {
+      "rho": [
+        6,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "t": 1
+    }
+  ],
+  "after_sum_of_products": [
+    {
+      "rho": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        3,
+        5
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        3,
+        6,
+        2,
+        5,
+        1,
+        4
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        4,
+        1,
+        5,
+        2,
+        6,
+        3
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        5,
+        3,
+        1,
+        6,
+        4,
+        2
+      ],
+      "t": 0
+    },
+    {
+      "rho": [
+        0,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "t": 0
+    }
+  ],
+  "after_product_of_sums": [
+    {
+      "rho": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "t": 0
+    }
+  ],
+  "worlds": [
+    {
+      "world": 0,
+      "complete_three_leaf_families": 2,
+      "observed_four_leaf_constraints_identify_unique_solution": true
+    },
+    {
+      "world": 1,
+      "complete_three_leaf_families": 2,
+      "observed_four_leaf_constraints_identify_unique_solution": true
+    },
+    {
+      "world": 2,
+      "complete_three_leaf_families": 2,
+      "observed_four_leaf_constraints_identify_unique_solution": true
+    }
+  ],
+  "qualification": "Enumeration verifies the algebraic reduction in the accompanying proof. Assumes deterministic local seven-state leaves, two shared seven-state tables, exact parser, fixed root naming, and perfect classification on the finite source corpus; not a guarantee of optimization or general image disentanglement."
+}

@@ -1,0 +1,30 @@
+{
+  "worlds": [
+    "lorenz_cross"
+  ],
+  "methods": [
+    "cross",
+    "quadratic",
+    "mlp"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "steps": 6000,
+  "primitives": 4,
+  "batch_size": 256,
+  "eval_every": 100,
+  "lr": 0.002,
+  "noise": 0.01,
+  "consistency": 0.1,
+  "sparsity": 0.001,
+  "output": "CompositionalMVP/results/overcomplete_20261102",
+  "python": "3.14.7",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "source_sha256": "692f6a2d479d19f2f50fa2bc025960092e5da5ba798e7f91abc4cc18d416d451",
+  "device": "cpu",
+  "data_seed": 20261102
+}

@@ -1,0 +1,14 @@
+{
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "executable": "/Users/felixhu/src/GoodRepresentations/.venv/bin/python",
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "system": "Darwin",
+  "release": "23.6.0",
+  "architecture": "arm64",
+  "cpu_workers": 4,
+  "torch_threads_per_worker": 1,
+  "torch_mkldnn": false,
+  "device": "cpu"
+}

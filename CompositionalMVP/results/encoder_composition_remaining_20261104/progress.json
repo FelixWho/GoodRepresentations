@@ -1,0 +1,50 @@
+{
+  "elapsed_seconds": 2174.575816333003,
+  "states": {
+    "long/0/17": "failed",
+    "long/0/29": "complete",
+    "long/0/43": "complete",
+    "long/1/17": "complete",
+    "long/1/29": "complete",
+    "long/1/43": "failed",
+    "long/2/17": "complete",
+    "long/2/29": "complete",
+    "long/2/43": "complete",
+    "free/0/17": "complete",
+    "free/0/29": "complete",
+    "free/0/43": "complete",
+    "free/1/17": "complete",
+    "free/1/29": "complete",
+    "free/1/43": "complete",
+    "free/2/17": "complete",
+    "free/2/29": "complete",
+    "free/2/43": "complete",
+    "bijective/0/17": "complete",
+    "bijective/0/29": "complete",
+    "bijective/0/43": "complete",
+    "bijective/1/17": "complete",
+    "bijective/1/29": "complete",
+    "bijective/1/43": "complete",
+    "bijective/2/17": "complete",
+    "bijective/2/29": "complete",
+    "bijective/2/43": "complete"
+  },
+  "failures": [
+    {
+      "job": {
+        "mode": "long",
+        "world": 0,
+        "seed": 17
+      },
+      "error": "Command '['/Users/felixhu/src/GoodRepresentations/.venv/bin/python', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_remaining_20261104/sources/composition_remaining_diagnosis.py', '--world', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0', '--run', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_remaining_20261104/long/world_0/reuse_seed17', '--mode', 'long', '--action', 'worker', '--seed', '17', '--parent', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_0/reuse_seed17']' returned non-zero exit status 1."
+    },
+    {
+      "job": {
+        "mode": "long",
+        "world": 1,
+        "seed": 43
+      },
+      "error": "Command '['/Users/felixhu/src/GoodRepresentations/.venv/bin/python', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_remaining_20261104/sources/composition_remaining_diagnosis.py', '--world', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1', '--run', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_remaining_20261104/long/world_1/reuse_seed43', '--mode', 'long', '--action', 'worker', '--seed', '43', '--parent', '/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_1/reuse_seed43']' returned non-zero exit status 1."
+    }
+  ]
+}

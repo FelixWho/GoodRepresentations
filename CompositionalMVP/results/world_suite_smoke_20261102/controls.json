@@ -1,0 +1,38 @@
+{
+  "collisions_fourier_0": {
+    "train": {
+      "persistence_nmse": 0.7525171870756947,
+      "direct_linear_nmse": 0.4679578699846766
+    },
+    "val": {
+      "persistence_nmse": 0.6734363305853363,
+      "direct_linear_nmse": 0.4309550411679718
+    },
+    "id": {
+      "persistence_nmse": 0.7149535021372873,
+      "direct_linear_nmse": 0.5194254176647055
+    },
+    "ood": {
+      "persistence_nmse": 0.26451526542163867,
+      "direct_linear_nmse": 0.3869458217151662
+    }
+  },
+  "lorenz_fourier_0": {
+    "train": {
+      "persistence_nmse": 30.113152720945898,
+      "direct_linear_nmse": 0.5256351970320773
+    },
+    "val": {
+      "persistence_nmse": 28.67330110096475,
+      "direct_linear_nmse": 0.4923416940038166
+    },
+    "id": {
+      "persistence_nmse": 32.67028019887854,
+      "direct_linear_nmse": 0.52797913373589
+    },
+    "ood": {
+      "persistence_nmse": 2.1785667189052167,
+      "direct_linear_nmse": 0.9218053502647746
+    }
+  }
+}

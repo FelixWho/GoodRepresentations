@@ -1,0 +1,1057 @@
+{
+  "teachers": {
+    "linear_0": {
+      "cached_target_max_difference": 0.0,
+      "teacher_hash_verified": true,
+      "product_r2": {
+        "train": 0.4392606056401237,
+        "val": 0.4228976338589775,
+        "id": 0.4310320917272029,
+        "heldout": -11.123458006273868
+      }
+    },
+    "linear_1": {
+      "cached_target_max_difference": 0.0,
+      "teacher_hash_verified": true,
+      "product_r2": {
+        "train": 0.4280326870824567,
+        "val": 0.4164670020768235,
+        "id": 0.47405925660508585,
+        "heldout": -13.590353566571054
+      }
+    },
+    "linear_2": {
+      "cached_target_max_difference": 0.0,
+      "teacher_hash_verified": true,
+      "product_r2": {
+        "train": 0.43754909391526353,
+        "val": 0.4623922657687938,
+        "id": 0.45670650624005027,
+        "heldout": -10.287177993828427
+      }
+    },
+    "nonlinear_0": {
+      "cached_target_max_difference": 0.0,
+      "teacher_hash_verified": true,
+      "product_r2": {
+        "train": 0.3870658130291045,
+        "val": 0.3483079055875742,
+        "id": 0.3766278967971939,
+        "heldout": -6.902214986010816
+      }
+    },
+    "nonlinear_1": {
+      "cached_target_max_difference": 0.0,
+      "teacher_hash_verified": true,
+      "product_r2": {
+        "train": 0.40250786176717224,
+        "val": 0.40580077048106056,
+        "id": 0.43766588389126393,
+        "heldout": -9.30544448250474
+      }
+    },
+    "nonlinear_2": {
+      "cached_target_max_difference": 0.0,
+      "teacher_hash_verified": true,
+      "product_r2": {
+        "train": 0.08857038477467816,
+        "val": 0.11812536817728925,
+        "id": 0.11253180219978554,
+        "heldout": -3.5754259472871492
+      }
+    }
+  },
+  "students": {
+    "linear_0_k3_sums": {
+      "min_covariance_eigenvalue": 0.6787817768157216,
+      "covariance_eigenvalues": [
+        0.6787817768157216,
+        0.9885798645720634,
+        1.3514739290573778
+      ],
+      "max_abs_coordinate_correlation": 0.28684689173110156,
+      "readout_parameter_norm": 1.7963835000991821,
+      "readout_parameter_rms": 0.31755873560905457,
+      "largest_abs_readout_parameter": 0.6853039860725403,
+      "train_affine_feature_rank_floor": 0.625,
+      "whole_train_primitive_variances": [
+        1.0892868723856133,
+        0.931397227963561,
+        0.9974144496930489
+      ]
+    },
+    "linear_0_k3_cross": {
+      "min_covariance_eigenvalue": 0.16656741724911842,
+      "covariance_eigenvalues": [
+        0.16656741724911842,
+        0.4702316346350849,
+        2.174201491522568
+      ],
+      "max_abs_coordinate_correlation": 0.8198246994952746,
+      "readout_parameter_norm": 4.417187690734863,
+      "readout_parameter_rms": 0.590271532535553,
+      "largest_abs_readout_parameter": 1.6498507261276245,
+      "train_affine_feature_rank_floor": 0.25,
+      "whole_train_primitive_variances": [
+        0.9385681249022105,
+        0.9593101960180749,
+        0.9124359430569392
+      ]
+    },
+    "linear_0_k3_squares": {
+      "min_covariance_eigenvalue": 0.5936712124130985,
+      "covariance_eigenvalues": [
+        0.5936712124130985,
+        0.7645627865035638,
+        1.555053388061353
+      ],
+      "max_abs_coordinate_correlation": 0.41141409179707045,
+      "readout_parameter_norm": 3.09780216217041,
+      "readout_parameter_rms": 0.34634479880332947,
+      "largest_abs_readout_parameter": 0.8378095626831055,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.005108269659252,
+        1.0215792654493883,
+        0.8858886000659143
+      ]
+    },
+    "linear_0_k3_neural": {
+      "min_covariance_eigenvalue": 0.7029914074586718,
+      "covariance_eigenvalues": [
+        0.7029914074586718,
+        0.9949474775885484,
+        1.287192873557567
+      ],
+      "max_abs_coordinate_correlation": 0.22054119713411163,
+      "readout_parameter_norm": 7.729955673217773,
+      "readout_parameter_rms": 0.39042171835899353,
+      "largest_abs_readout_parameter": 1.2260899543762207,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.083092752516772,
+        0.9561947591814679,
+        0.9451154549732912
+      ]
+    },
+    "linear_0_k5_sums": {
+      "min_covariance_eigenvalue": 0.38852424142958064,
+      "covariance_eigenvalues": [
+        0.38852424142958064,
+        0.7541883367794218,
+        1.0596135191424898,
+        1.17102286191221,
+        1.6380093625758207
+      ],
+      "max_abs_coordinate_correlation": 0.3475703577401213,
+      "readout_parameter_norm": 2.1291277408599854,
+      "readout_parameter_rms": 0.30731311440467834,
+      "largest_abs_readout_parameter": 0.6855623722076416,
+      "train_affine_feature_rank_floor": 0.375,
+      "whole_train_primitive_variances": [
+        1.0525492460755101,
+        0.9385264722634522,
+        0.9455517709811071,
+        1.0762967717510246,
+        0.9972105846156307
+      ]
+    },
+    "linear_0_k5_cross": {
+      "min_covariance_eigenvalue": 0.09427134318982495,
+      "covariance_eigenvalues": [
+        0.09427134318982495,
+        0.28702289625225696,
+        0.9103792152820338,
+        1.7085715698969075,
+        1.9334482135589983
+      ],
+      "max_abs_coordinate_correlation": 0.7742606863468807,
+      "readout_parameter_norm": 2.807086944580078,
+      "readout_parameter_rms": 0.24811376631259918,
+      "largest_abs_readout_parameter": 0.675906777381897,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9636262480799173,
+        0.9019909767125938,
+        0.9545694968626006,
+        1.0903338357197228,
+        1.0219681658544615
+      ]
+    },
+    "linear_0_k5_squares": {
+      "min_covariance_eigenvalue": 0.04019867110199413,
+      "covariance_eigenvalues": [
+        0.04019867110199413,
+        0.4190699653851514,
+        1.0864026986466047,
+        1.530809901331708,
+        1.8858825973492723
+      ],
+      "max_abs_coordinate_correlation": 0.6464941199121884,
+      "readout_parameter_norm": 2.712181568145752,
+      "readout_parameter_rms": 0.2092493623495102,
+      "largest_abs_readout_parameter": 0.6289437413215637,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9917158058766553,
+        0.9272149190864085,
+        0.9429391032748949,
+        1.1224894147367397,
+        0.976793076232167
+      ]
+    },
+    "linear_0_k5_neural": {
+      "min_covariance_eigenvalue": 0.045868961269682956,
+      "covariance_eigenvalues": [
+        0.045868961269682956,
+        0.26889771784548055,
+        0.9508095733974605,
+        1.3224211455880266,
+        2.3915815982739037
+      ],
+      "max_abs_coordinate_correlation": 0.6238124842448013,
+      "readout_parameter_norm": 6.27683162689209,
+      "readout_parameter_rms": 0.29393959045410156,
+      "largest_abs_readout_parameter": 0.9779072999954224,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9551470304611768,
+        0.9631417016626493,
+        1.033943331831471,
+        0.9128345636775973,
+        1.1132966512132458
+      ]
+    },
+    "linear_1_k3_sums": {
+      "min_covariance_eigenvalue": 0.9090819425606946,
+      "covariance_eigenvalues": [
+        0.9090819425606946,
+        1.0501763199811673,
+        1.1201377487050743
+      ],
+      "max_abs_coordinate_correlation": 0.06539439399415083,
+      "readout_parameter_norm": 1.7143211364746094,
+      "readout_parameter_rms": 0.30305200815200806,
+      "largest_abs_readout_parameter": 0.6585698127746582,
+      "train_affine_feature_rank_floor": 0.625,
+      "whole_train_primitive_variances": [
+        1.0275614413897693,
+        0.9540803847419315,
+        1.097002379448427
+      ]
+    },
+    "linear_1_k3_cross": {
+      "min_covariance_eigenvalue": 0.17531892666725404,
+      "covariance_eigenvalues": [
+        0.17531892666725404,
+        0.8462234947675636,
+        2.1682194566515647
+      ],
+      "max_abs_coordinate_correlation": 0.6735200266578641,
+      "readout_parameter_norm": 3.68056058883667,
+      "readout_parameter_rms": 0.4918355941772461,
+      "largest_abs_readout_parameter": 1.355551838874817,
+      "train_affine_feature_rank_floor": 0.25,
+      "whole_train_primitive_variances": [
+        1.071167966915284,
+        0.9938173700656757,
+        1.1239977906469123
+      ]
+    },
+    "linear_1_k3_squares": {
+      "min_covariance_eigenvalue": 0.6104537741217793,
+      "covariance_eigenvalues": [
+        0.6104537741217793,
+        1.1350798297608753,
+        1.4111540375025764
+      ],
+      "max_abs_coordinate_correlation": 0.3766770143879309,
+      "readout_parameter_norm": 3.1467676162719727,
+      "readout_parameter_rms": 0.35181930661201477,
+      "largest_abs_readout_parameter": 0.9728912115097046,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0261785219109512,
+        1.0031423381955773,
+        1.1265961055850013
+      ]
+    },
+    "linear_1_k3_neural": {
+      "min_covariance_eigenvalue": 0.8434490470379313,
+      "covariance_eigenvalues": [
+        0.8434490470379313,
+        1.0669329973077084,
+        1.258548794260817
+      ],
+      "max_abs_coordinate_correlation": 0.16723027751996725,
+      "readout_parameter_norm": 7.442695617675781,
+      "readout_parameter_rms": 0.3759128749370575,
+      "largest_abs_readout_parameter": 1.3626599311828613,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.103369391395789,
+        0.996171999328375,
+        1.0686157831267753
+      ]
+    },
+    "linear_1_k5_sums": {
+      "min_covariance_eigenvalue": 0.46279670111401927,
+      "covariance_eigenvalues": [
+        0.46279670111401927,
+        0.6873713412997293,
+        1.0423077293256642,
+        1.4731711742371707,
+        1.5091137267881092
+      ],
+      "max_abs_coordinate_correlation": 0.34832217009891375,
+      "readout_parameter_norm": 2.0675926208496094,
+      "readout_parameter_rms": 0.29843130707740784,
+      "largest_abs_readout_parameter": 0.5825259685516357,
+      "train_affine_feature_rank_floor": 0.375,
+      "whole_train_primitive_variances": [
+        1.0744126653273833,
+        1.0349818941300772,
+        1.082191940035063,
+        1.0401991889723614,
+        0.9417116149949337
+      ]
+    },
+    "linear_1_k5_cross": {
+      "min_covariance_eigenvalue": 0.12048348999890753,
+      "covariance_eigenvalues": [
+        0.12048348999890753,
+        0.2834525759374686,
+        0.9248560823510346,
+        1.385527055529187,
+        2.415720980380526
+      ],
+      "max_abs_coordinate_correlation": 0.8678217612799038,
+      "readout_parameter_norm": 2.8537709712982178,
+      "readout_parameter_rms": 0.2522400915622711,
+      "largest_abs_readout_parameter": 0.7362696528434753,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.988738796379521,
+        1.0048191172693681,
+        1.0565322133592037,
+        1.055131917522759,
+        1.0235656884494313
+      ]
+    },
+    "linear_1_k5_squares": {
+      "min_covariance_eigenvalue": 0.1653976233111788,
+      "covariance_eigenvalues": [
+        0.1653976233111788,
+        0.21390712088972888,
+        1.2352229121845681,
+        1.595761230659375,
+        1.8604979028980044
+      ],
+      "max_abs_coordinate_correlation": 0.742550864525223,
+      "readout_parameter_norm": 2.6866986751556396,
+      "readout_parameter_rms": 0.20728330314159393,
+      "largest_abs_readout_parameter": 0.7230473756790161,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.979862105489601,
+        0.9953633626251807,
+        1.048662702664628,
+        1.0982691376904614,
+        0.9473914964168463
+      ]
+    },
+    "linear_1_k5_neural": {
+      "min_covariance_eigenvalue": 0.01958307997305606,
+      "covariance_eigenvalues": [
+        0.01958307997305606,
+        0.1777844369665302,
+        1.219760740432719,
+        1.5407517910867967,
+        2.2725325092972946
+      ],
+      "max_abs_coordinate_correlation": 0.6942518314679432,
+      "readout_parameter_norm": 6.099608421325684,
+      "readout_parameter_rms": 0.28564032912254333,
+      "largest_abs_readout_parameter": 0.889281690120697,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.1219342275509838,
+        1.1064203978342377,
+        0.977078281468208,
+        1.053225737753615,
+        0.9704769569584862
+      ]
+    },
+    "linear_2_k3_sums": {
+      "min_covariance_eigenvalue": 0.683790259677426,
+      "covariance_eigenvalues": [
+        0.683790259677426,
+        1.132858158947733,
+        1.258764427634186
+      ],
+      "max_abs_coordinate_correlation": 0.2151992212640351,
+      "readout_parameter_norm": 1.766664743423462,
+      "readout_parameter_rms": 0.31230515241622925,
+      "largest_abs_readout_parameter": 0.7277818918228149,
+      "train_affine_feature_rank_floor": 0.625,
+      "whole_train_primitive_variances": [
+        1.0269108441976875,
+        1.0615283308517613,
+        0.9862228379954748
+      ]
+    },
+    "linear_2_k3_cross": {
+      "min_covariance_eigenvalue": 0.1285350618636749,
+      "covariance_eigenvalues": [
+        0.1285350618636749,
+        1.1222923042129862,
+        1.7896877799393232
+      ],
+      "max_abs_coordinate_correlation": 0.5799114994626848,
+      "readout_parameter_norm": 3.574625015258789,
+      "readout_parameter_rms": 0.4776793420314789,
+      "largest_abs_readout_parameter": 1.217707872390747,
+      "train_affine_feature_rank_floor": 0.25,
+      "whole_train_primitive_variances": [
+        1.0237491000595424,
+        0.967140919445385,
+        1.048882813242989
+      ]
+    },
+    "linear_2_k3_squares": {
+      "min_covariance_eigenvalue": 0.32413951338583935,
+      "covariance_eigenvalues": [
+        0.32413951338583935,
+        0.8715872696164629,
+        1.8058158336028145
+      ],
+      "max_abs_coordinate_correlation": 0.5787340809707614,
+      "readout_parameter_norm": 2.6482086181640625,
+      "readout_parameter_rms": 0.29607874155044556,
+      "largest_abs_readout_parameter": 0.7160823345184326,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9523530290008663,
+        1.001162355521046,
+        1.047294433592818
+      ]
+    },
+    "linear_2_k3_neural": {
+      "min_covariance_eigenvalue": 0.8496459947624927,
+      "covariance_eigenvalues": [
+        0.8496459947624927,
+        1.0582592191587321,
+        1.139513280695966
+      ],
+      "max_abs_coordinate_correlation": 0.11957097265083122,
+      "readout_parameter_norm": 6.9986114501953125,
+      "readout_parameter_rms": 0.35348325967788696,
+      "largest_abs_readout_parameter": 1.1793298721313477,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9691054464172536,
+        1.0520487420863578,
+        1.0255203074576686
+      ]
+    },
+    "linear_2_k5_sums": {
+      "min_covariance_eigenvalue": 0.3357145268108887,
+      "covariance_eigenvalues": [
+        0.3357145268108887,
+        0.6182091087830127,
+        1.0456926939144724,
+        1.417100310941383,
+        1.6616016332806587
+      ],
+      "max_abs_coordinate_correlation": 0.4934243489957063,
+      "readout_parameter_norm": 1.9562009572982788,
+      "readout_parameter_rms": 0.28235331177711487,
+      "largest_abs_readout_parameter": 0.6415237784385681,
+      "train_affine_feature_rank_floor": 0.375,
+      "whole_train_primitive_variances": [
+        0.9924389231781677,
+        1.0256676441498553,
+        0.9998900469309141,
+        0.99660437046667,
+        1.0624774652075133
+      ]
+    },
+    "linear_2_k5_cross": {
+      "min_covariance_eigenvalue": 0.057403527501041676,
+      "covariance_eigenvalues": [
+        0.057403527501041676,
+        0.2151673748496311,
+        0.9269757924092138,
+        1.4132234623844393,
+        2.4267985697252126
+      ],
+      "max_abs_coordinate_correlation": 0.70734772772502,
+      "readout_parameter_norm": 2.4433155059814453,
+      "readout_parameter_rms": 0.21596062183380127,
+      "largest_abs_readout_parameter": 0.7603592276573181,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0529945569304744,
+        1.0125642737889549,
+        0.993522561692704,
+        0.9512461773029016,
+        1.0280107936957965
+      ]
+    },
+    "linear_2_k5_squares": {
+      "min_covariance_eigenvalue": 0.07432439352669916,
+      "covariance_eigenvalues": [
+        0.07432439352669916,
+        0.08328960757272724,
+        1.162300669111003,
+        1.3627150028830974,
+        2.404627716704373
+      ],
+      "max_abs_coordinate_correlation": 0.8850284584619739,
+      "readout_parameter_norm": 2.359212875366211,
+      "readout_parameter_rms": 0.1820172220468521,
+      "largest_abs_readout_parameter": 0.6779040098190308,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0327543541747313,
+        1.0663201907425535,
+        0.985689417722487,
+        0.9705996638382519,
+        1.0306517571211957
+      ]
+    },
+    "linear_2_k5_neural": {
+      "min_covariance_eigenvalue": 0.15924367581151783,
+      "covariance_eigenvalues": [
+        0.15924367581151783,
+        0.18998829223869804,
+        1.30022399329655,
+        1.3611203999277823,
+        2.0605225698616585
+      ],
+      "max_abs_coordinate_correlation": 0.6510187591573265,
+      "readout_parameter_norm": 5.347938060760498,
+      "readout_parameter_rms": 0.25044015049934387,
+      "largest_abs_readout_parameter": 0.8306896090507507,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9720940005813523,
+        1.0040229779395182,
+        1.048346134638603,
+        1.041230537926552,
+        1.0041672187876978
+      ]
+    },
+    "nonlinear_0_k3_sums": {
+      "min_covariance_eigenvalue": 0.8573059185100708,
+      "covariance_eigenvalues": [
+        0.8573059185100708,
+        0.9882950331026911,
+        1.249781712164174
+      ],
+      "max_abs_coordinate_correlation": 0.15420419168281327,
+      "readout_parameter_norm": 1.7264257669448853,
+      "readout_parameter_rms": 0.30519184470176697,
+      "largest_abs_readout_parameter": 0.6403862833976746,
+      "train_affine_feature_rank_floor": 0.625,
+      "whole_train_primitive_variances": [
+        0.9999114172872721,
+        0.963372915696699,
+        1.131342622134814
+      ]
+    },
+    "nonlinear_0_k3_cross": {
+      "min_covariance_eigenvalue": 0.5688201818237453,
+      "covariance_eigenvalues": [
+        0.5688201818237453,
+        0.907724319583899,
+        1.539130687739907
+      ],
+      "max_abs_coordinate_correlation": 0.4003247600541026,
+      "readout_parameter_norm": 3.463026523590088,
+      "readout_parameter_rms": 0.4627663791179657,
+      "largest_abs_readout_parameter": 1.3189949989318848,
+      "train_affine_feature_rank_floor": 0.25,
+      "whole_train_primitive_variances": [
+        1.0210069141818465,
+        1.030569167820528,
+        0.9633628583197044
+      ]
+    },
+    "nonlinear_0_k3_squares": {
+      "min_covariance_eigenvalue": 0.8681236794149695,
+      "covariance_eigenvalues": [
+        0.8681236794149695,
+        0.9724051055682676,
+        1.1292936031116394
+      ],
+      "max_abs_coordinate_correlation": 0.11388568965273314,
+      "readout_parameter_norm": 3.3623147010803223,
+      "readout_parameter_rms": 0.3759182095527649,
+      "largest_abs_readout_parameter": 1.0577021837234497,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9544106324614385,
+        0.9692675152158393,
+        1.0454191861236313
+      ]
+    },
+    "nonlinear_0_k3_neural": {
+      "min_covariance_eigenvalue": 0.7789579013190215,
+      "covariance_eigenvalues": [
+        0.7789579013190215,
+        1.0907043527804459,
+        1.2727596740699167
+      ],
+      "max_abs_coordinate_correlation": 0.19670614239424075,
+      "readout_parameter_norm": 14.48861026763916,
+      "readout_parameter_rms": 0.7317853569984436,
+      "largest_abs_readout_parameter": 2.891860246658325,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.1057030690617555,
+        0.9978784150889394,
+        1.038073251165132
+      ]
+    },
+    "nonlinear_0_k5_sums": {
+      "min_covariance_eigenvalue": 0.7558774562744699,
+      "covariance_eigenvalues": [
+        0.7558774562744699,
+        0.8986306114385516,
+        1.0387034235571813,
+        1.1414336219023078,
+        1.2829192036431778
+      ],
+      "max_abs_coordinate_correlation": 0.15031677292752485,
+      "readout_parameter_norm": 2.250555992126465,
+      "readout_parameter_rms": 0.3248397707939148,
+      "largest_abs_readout_parameter": 0.6323712468147278,
+      "train_affine_feature_rank_floor": 0.375,
+      "whole_train_primitive_variances": [
+        1.0509316226849723,
+        1.0289385234030344,
+        0.9610903828513724,
+        0.957996316541725,
+        1.1173580659838027
+      ]
+    },
+    "nonlinear_0_k5_cross": {
+      "min_covariance_eigenvalue": 0.1830056490510367,
+      "covariance_eigenvalues": [
+        0.1830056490510367,
+        0.6497911862278185,
+        0.7854290393555811,
+        1.336587807058515,
+        1.9100635484973587
+      ],
+      "max_abs_coordinate_correlation": 0.5401482626457162,
+      "readout_parameter_norm": 5.635213375091553,
+      "readout_parameter_rms": 0.49808716773986816,
+      "largest_abs_readout_parameter": 1.4113523960113525,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.068932660022833,
+        0.9606950305307639,
+        0.8916405849010427,
+        0.9181901146097279,
+        1.024231125958415
+      ]
+    },
+    "nonlinear_0_k5_squares": {
+      "min_covariance_eigenvalue": 0.5835953189682151,
+      "covariance_eigenvalues": [
+        0.5835953189682151,
+        0.7578736439991903,
+        1.085072297437093,
+        1.2725536525814964,
+        1.4996481176015246
+      ],
+      "max_abs_coordinate_correlation": 0.2423119772377479,
+      "readout_parameter_norm": 5.572883129119873,
+      "readout_parameter_rms": 0.4299572706222534,
+      "largest_abs_readout_parameter": 1.6403075456619263,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0568329161929286,
+        0.9585465564108883,
+        1.0896682536173046,
+        1.0910920849468426,
+        1.0013339950468592
+      ]
+    },
+    "nonlinear_0_k5_neural": {
+      "min_covariance_eigenvalue": 0.46342518585502473,
+      "covariance_eigenvalues": [
+        0.46342518585502473,
+        0.7915396488286838,
+        0.9505696815330936,
+        1.302026729237622,
+        1.4882884011717339
+      ],
+      "max_abs_coordinate_correlation": 0.34013077185221663,
+      "readout_parameter_norm": 12.669987678527832,
+      "readout_parameter_rms": 0.5933265686035156,
+      "largest_abs_readout_parameter": 2.2563912868499756,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9981562763289824,
+        1.024619579913351,
+        0.9883024253547075,
+        0.9761988598879155,
+        1.0073528152860707
+      ]
+    },
+    "nonlinear_1_k3_sums": {
+      "min_covariance_eigenvalue": 0.8309141628748665,
+      "covariance_eigenvalues": [
+        0.8309141628748665,
+        1.0026114202735024,
+        1.2071034769298907
+      ],
+      "max_abs_coordinate_correlation": 0.17288639068395414,
+      "readout_parameter_norm": 1.73860502243042,
+      "readout_parameter_rms": 0.30734485387802124,
+      "largest_abs_readout_parameter": 0.7071601748466492,
+      "train_affine_feature_rank_floor": 0.625,
+      "whole_train_primitive_variances": [
+        1.0503638710381378,
+        0.9872038111617979,
+        1.0023190367992016
+      ]
+    },
+    "nonlinear_1_k3_cross": {
+      "min_covariance_eigenvalue": 0.1328807472663289,
+      "covariance_eigenvalues": [
+        0.1328807472663289,
+        1.0477053620218626,
+        1.9001303347633032
+      ],
+      "max_abs_coordinate_correlation": 0.6595910073258809,
+      "readout_parameter_norm": 4.481554985046387,
+      "readout_parameter_rms": 0.5988729596138,
+      "largest_abs_readout_parameter": 1.2853156328201294,
+      "train_affine_feature_rank_floor": 0.25,
+      "whole_train_primitive_variances": [
+        0.998559180646883,
+        1.029595839032794,
+        1.051809296333714
+      ]
+    },
+    "nonlinear_1_k3_squares": {
+      "min_covariance_eigenvalue": 0.8101955304535514,
+      "covariance_eigenvalues": [
+        0.8101955304535514,
+        0.9949419227280605,
+        1.1981058139256997
+      ],
+      "max_abs_coordinate_correlation": 0.18203788642680574,
+      "readout_parameter_norm": 3.7390499114990234,
+      "readout_parameter_rms": 0.4180384874343872,
+      "largest_abs_readout_parameter": 1.4575546979904175,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9963870362451369,
+        1.065397611482518,
+        0.9407254056913974
+      ]
+    },
+    "nonlinear_1_k3_neural": {
+      "min_covariance_eigenvalue": 0.8268020647563904,
+      "covariance_eigenvalues": [
+        0.8268020647563904,
+        1.1083687886314915,
+        1.1762521481574324
+      ],
+      "max_abs_coordinate_correlation": 0.16044253406587605,
+      "readout_parameter_norm": 14.498164176940918,
+      "readout_parameter_rms": 0.7322679162025452,
+      "largest_abs_readout_parameter": 2.70788836479187,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.1142820648509861,
+        0.9361492669503769,
+        1.0602320449877136
+      ]
+    },
+    "nonlinear_1_k5_sums": {
+      "min_covariance_eigenvalue": 0.7455796684433625,
+      "covariance_eigenvalues": [
+        0.7455796684433625,
+        0.8878683753278395,
+        0.9703153288132452,
+        1.1831286191379085,
+        1.2532010568344931
+      ],
+      "max_abs_coordinate_correlation": 0.1436827484741158,
+      "readout_parameter_norm": 2.263498306274414,
+      "readout_parameter_rms": 0.3267078697681427,
+      "largest_abs_readout_parameter": 0.6089844703674316,
+      "train_affine_feature_rank_floor": 0.375,
+      "whole_train_primitive_variances": [
+        1.038536641375935,
+        1.0239440132515065,
+        1.0060793851785845,
+        0.9337178147529788,
+        1.036584702530915
+      ]
+    },
+    "nonlinear_1_k5_cross": {
+      "min_covariance_eigenvalue": 0.12431197652771307,
+      "covariance_eigenvalues": [
+        0.12431197652771307,
+        0.24429124568065497,
+        1.0758468545213453,
+        1.2982816994803894,
+        2.2340313657011395
+      ],
+      "max_abs_coordinate_correlation": 0.620876570451428,
+      "readout_parameter_norm": 6.910275936126709,
+      "readout_parameter_rms": 0.6107878684997559,
+      "largest_abs_readout_parameter": 1.7533597946166992,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0166177892236536,
+        0.9937839530872032,
+        0.9980809797296641,
+        0.9910262193863804,
+        0.9760391704203976
+      ]
+    },
+    "nonlinear_1_k5_squares": {
+      "min_covariance_eigenvalue": 0.4431872851816672,
+      "covariance_eigenvalues": [
+        0.4431872851816672,
+        0.796458755884295,
+        1.1052107937406501,
+        1.1851469946206945,
+        1.4623003766314002
+      ],
+      "max_abs_coordinate_correlation": 0.3710091465942324,
+      "readout_parameter_norm": 5.3297438621521,
+      "readout_parameter_rms": 0.4111986756324768,
+      "largest_abs_readout_parameter": 1.5251259803771973,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0010877685487087,
+        0.9977930416538832,
+        0.9679076325639936,
+        1.0389685833520488,
+        0.9853283556710141
+      ]
+    },
+    "nonlinear_1_k5_neural": {
+      "min_covariance_eigenvalue": 0.2924844741026077,
+      "covariance_eigenvalues": [
+        0.2924844741026077,
+        0.34157822427574536,
+        0.40082097749999035,
+        1.5390729795986187,
+        2.5030583172188368
+      ],
+      "max_abs_coordinate_correlation": 0.7045179762580099,
+      "readout_parameter_norm": 11.44922924041748,
+      "readout_parameter_rms": 0.5361592769622803,
+      "largest_abs_readout_parameter": 1.7377355098724365,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.0405837681589525,
+        0.9773174632509598,
+        0.9397875866255554,
+        1.1255235188587223,
+        0.992563130193042
+      ]
+    },
+    "nonlinear_2_k3_sums": {
+      "min_covariance_eigenvalue": 0.781697274574505,
+      "covariance_eigenvalues": [
+        0.781697274574505,
+        1.0261615747243906,
+        1.3463887447160527
+      ],
+      "max_abs_coordinate_correlation": 0.2604888408686986,
+      "readout_parameter_norm": 1.7321611642837524,
+      "readout_parameter_rms": 0.30620574951171875,
+      "largest_abs_readout_parameter": 0.6183192133903503,
+      "train_affine_feature_rank_floor": 0.625,
+      "whole_train_primitive_variances": [
+        1.0240800546942435,
+        1.0712575845750298,
+        1.0581398747666626
+      ]
+    },
+    "nonlinear_2_k3_cross": {
+      "min_covariance_eigenvalue": 0.531969833580906,
+      "covariance_eigenvalues": [
+        0.531969833580906,
+        0.9946891103254829,
+        1.5982607672758822
+      ],
+      "max_abs_coordinate_correlation": 0.4911086509905387,
+      "readout_parameter_norm": 3.3434383869171143,
+      "readout_parameter_rms": 0.44678571820259094,
+      "largest_abs_readout_parameter": 1.2073605060577393,
+      "train_affine_feature_rank_floor": 0.25,
+      "whole_train_primitive_variances": [
+        1.0405232161363553,
+        1.0505147578451595,
+        1.0331188173493915
+      ]
+    },
+    "nonlinear_2_k3_squares": {
+      "min_covariance_eigenvalue": 0.808256830550716,
+      "covariance_eigenvalues": [
+        0.808256830550716,
+        1.0235042936283076,
+        1.1654633486593478
+      ],
+      "max_abs_coordinate_correlation": 0.17507864985829608,
+      "readout_parameter_norm": 3.971088171005249,
+      "readout_parameter_rms": 0.4439811408519745,
+      "largest_abs_readout_parameter": 1.6733139753341675,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9532633046652251,
+        1.0225776873580963,
+        1.0206517365589827
+      ]
+    },
+    "nonlinear_2_k3_neural": {
+      "min_covariance_eigenvalue": 0.8351525614097297,
+      "covariance_eigenvalues": [
+        0.8351525614097297,
+        1.0455114116245912,
+        1.3602364189591216
+      ],
+      "max_abs_coordinate_correlation": 0.2177942726656406,
+      "readout_parameter_norm": 14.32426929473877,
+      "readout_parameter_rms": 0.7234848141670227,
+      "largest_abs_readout_parameter": 2.5678699016571045,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.1623573398604758,
+        1.0367309905772695,
+        1.0410208261084335
+      ]
+    },
+    "nonlinear_2_k5_sums": {
+      "min_covariance_eigenvalue": 0.7564208654563646,
+      "covariance_eigenvalues": [
+        0.7564208654563646,
+        0.8881737711447352,
+        1.012129237589646,
+        1.1659765793377665,
+        1.2957921917647766
+      ],
+      "max_abs_coordinate_correlation": 0.19056377667118243,
+      "readout_parameter_norm": 2.2441458702087402,
+      "readout_parameter_rms": 0.3239145576953888,
+      "largest_abs_readout_parameter": 0.6868276000022888,
+      "train_affine_feature_rank_floor": 0.375,
+      "whole_train_primitive_variances": [
+        0.9586823409660911,
+        1.066877840246359,
+        1.060278653884427,
+        0.984986328274455,
+        1.0464178499284758
+      ]
+    },
+    "nonlinear_2_k5_cross": {
+      "min_covariance_eigenvalue": 0.2891264996374159,
+      "covariance_eigenvalues": [
+        0.2891264996374159,
+        0.6011023829802038,
+        0.7708628368216025,
+        0.996047068157131,
+        2.402359602510237
+      ],
+      "max_abs_coordinate_correlation": 0.6834318884525962,
+      "readout_parameter_norm": 5.382650375366211,
+      "readout_parameter_rms": 0.47576358914375305,
+      "largest_abs_readout_parameter": 1.466892123222351,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.013185015866594,
+        1.081081700556792,
+        1.0090343219193485,
+        1.019909361771885,
+        0.9350527608928272
+      ]
+    },
+    "nonlinear_2_k5_squares": {
+      "min_covariance_eigenvalue": 0.5324756186590438,
+      "covariance_eigenvalues": [
+        0.5324756186590438,
+        0.7504161640535585,
+        0.9469583026543146,
+        1.1123486324386294,
+        1.6344532268850704
+      ],
+      "max_abs_coordinate_correlation": 0.4049207577285802,
+      "readout_parameter_norm": 5.971228122711182,
+      "readout_parameter_rms": 0.4606902301311493,
+      "largest_abs_readout_parameter": 2.016134262084961,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        0.9895567500195758,
+        1.0818071903558804,
+        0.9688614986798509,
+        1.0307104692540976,
+        0.9045010334650251
+      ]
+    },
+    "nonlinear_2_k5_neural": {
+      "min_covariance_eigenvalue": 0.6971826529501769,
+      "covariance_eigenvalues": [
+        0.6971826529501769,
+        0.7639390824473569,
+        0.9920193735574898,
+        1.1657689265401479,
+        1.5518879040088716
+      ],
+      "max_abs_coordinate_correlation": 0.2675249790337734,
+      "readout_parameter_norm": 12.466906547546387,
+      "readout_parameter_rms": 0.583816409111023,
+      "largest_abs_readout_parameter": 2.224388360977173,
+      "train_affine_feature_rank_floor": 0.0,
+      "whole_train_primitive_variances": [
+        1.033849543332153,
+        1.05664610569952,
+        1.1413582852126656,
+        0.9758770799152024,
+        0.9618045235037991
+      ]
+    }
+  },
+  "correlated_coordinate_control": [
+    {
+      "epsilon": 1.0,
+      "consistency": 0.004904218966728117,
+      "cross_view_prediction_mse": 0.019730314435974797,
+      "readout_norm": 1.7370713401442806,
+      "min_covariance_eigenvalue": 0.28649847369882514
+    },
+    {
+      "epsilon": 0.1,
+      "consistency": 9.695239777211485e-05,
+      "cross_view_prediction_mse": 0.019730314435974786,
+      "readout_norm": 14.224546731587939,
+      "min_covariance_eigenvalue": 0.004860437302148559
+    },
+    {
+      "epsilon": 0.01,
+      "consistency": 9.805053147640093e-07,
+      "cross_view_prediction_mse": 0.019730314435974575,
+      "readout_norm": 141.84432812727678,
+      "min_covariance_eigenvalue": 4.903213870769946e-05
+    },
+    {
+      "epsilon": 0.001,
+      "consistency": 9.807582860570448e-09,
+      "cross_view_prediction_mse": 0.01973031443597277,
+      "readout_norm": 1418.3517993364953,
+      "min_covariance_eigenvalue": 4.9043170057022e-07
+    }
+  ],
+  "audit_source_sha256": "152c6e9e65c807ae73a2c4617c666b16fdd01ef9c4b554bc1381d8a9b65c4d97"
+}

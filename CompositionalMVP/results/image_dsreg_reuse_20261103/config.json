@@ -1,0 +1,21 @@
+{
+  "encoder_steps": 10000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "estimated_dimension_cap": 8,
+  "encoder": "whole-image 96-96 tanh MLP; no variable-specific crops or heads",
+  "objective": ".95 paired-image alignment/4 + .05 per-view sliced CF Gaussian penalty",
+  "model_selection": "unlabeled validation objective only; source outcomes only for reuse",
+  "python": "3.14.7",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "source_sha256": {
+    "image_dsreg_mvp.py": "6dc774e443c2b79e68ad25ac659429b7cd6655a940c20832b623744f835fa190",
+    "image_mvp_world.py": "62ffe1e8b42edb11986befbc695bd0ed3d99533fb2c6910f2a82902cbf0ca1d4",
+    "image_dsreg_adapter.py": "93bca47203a6c639abb6f3a1e14dd17d7f725a0a028d51619d26f57bc7bb245a",
+    "image_reuse_engine.py": "745affd04e30408af0427175d10c823c7299285bfc3cb37e962abaab64edcc33"
+  }
+}

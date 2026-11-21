@@ -1,0 +1,13 @@
+{
+  "source_only_software_fixture": true,
+  "original_failure_reproduced_exactly": "Constrained probe solver did not converge: 1.0300634000077823e-07",
+  "reported_new_residual": 8.729276852951693e-09,
+  "independent_bisection_projection_residual": 8.729273585227335e-09,
+  "coefficient_l1": 10.0,
+  "bias": -2.3788156127876032,
+  "normalized_convex_objective_without_target_constant": -0.45483126003476687,
+  "fixture_sha256": "00c306006a1de9e3a7459f6a5b7b07f74029fc2878cf71385055c1050a971054",
+  "old_evaluator_sha256": "e146a8b3102a21bda4f5174b7356033cc932de9c3e4903301b041b07448c92be",
+  "new_evaluator_sha256": "b0de2e123c12b1b24c6a586056d94b0b5be0661b122d33b5c718fba20790a33b",
+  "objective_ridge_bounds_and_thresholds_unchanged": true
+}

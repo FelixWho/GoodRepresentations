@@ -1,0 +1,1209 @@
+{
+  "expected_runs": 180,
+  "trained": 56,
+  "evaluated": 56,
+  "pending": [
+    [
+      "objects_image",
+      "nested",
+      2
+    ],
+    [
+      "objects_image",
+      "nested",
+      3
+    ],
+    [
+      "objects_image",
+      "nested",
+      4
+    ],
+    [
+      "objects_image",
+      "full",
+      2
+    ],
+    [
+      "objects_image",
+      "full",
+      3
+    ],
+    [
+      "objects_image",
+      "full",
+      4
+    ],
+    [
+      "objects_image",
+      "full_compute",
+      1
+    ],
+    [
+      "objects_image",
+      "full_compute",
+      2
+    ],
+    [
+      "objects_image",
+      "full_compute",
+      3
+    ],
+    [
+      "objects_image",
+      "full_compute",
+      4
+    ],
+    [
+      "objects_image",
+      "additive",
+      1
+    ],
+    [
+      "objects_image",
+      "additive",
+      2
+    ],
+    [
+      "objects_image",
+      "additive",
+      3
+    ],
+    [
+      "objects_image",
+      "additive",
+      4
+    ],
+    [
+      "objects_image",
+      "untied_width",
+      1
+    ],
+    [
+      "objects_image",
+      "untied_width",
+      2
+    ],
+    [
+      "objects_image",
+      "untied_width",
+      3
+    ],
+    [
+      "objects_image",
+      "untied_width",
+      4
+    ],
+    [
+      "objects_image",
+      "untied_params",
+      1
+    ],
+    [
+      "objects_image",
+      "untied_params",
+      2
+    ],
+    [
+      "objects_image",
+      "untied_params",
+      3
+    ],
+    [
+      "objects_image",
+      "untied_params",
+      4
+    ],
+    [
+      "objects_image",
+      "direct",
+      1
+    ],
+    [
+      "objects_image",
+      "direct",
+      2
+    ],
+    [
+      "objects_image",
+      "direct",
+      3
+    ],
+    [
+      "objects_image",
+      "direct",
+      4
+    ],
+    [
+      "objects_image",
+      "one_child",
+      1
+    ],
+    [
+      "objects_image",
+      "one_child",
+      2
+    ],
+    [
+      "objects_image",
+      "one_child",
+      3
+    ],
+    [
+      "objects_image",
+      "one_child",
+      4
+    ],
+    [
+      "objects_image",
+      "random",
+      1
+    ],
+    [
+      "objects_image",
+      "random",
+      2
+    ],
+    [
+      "objects_image",
+      "random",
+      3
+    ],
+    [
+      "objects_image",
+      "random",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "nested",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "nested",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "nested",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "nested",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "nested",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "full",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "full",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "full",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "full",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "full",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "full_compute",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "full_compute",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "full_compute",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "full_compute",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "full_compute",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "additive",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "additive",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "additive",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "additive",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "additive",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "untied_width",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "untied_width",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "untied_width",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "untied_width",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "untied_width",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "untied_params",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "untied_params",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "untied_params",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "untied_params",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "untied_params",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "direct",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "direct",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "direct",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "direct",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "direct",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "one_child",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "one_child",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "one_child",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "one_child",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "one_child",
+      4
+    ],
+    [
+      "nonlinear_vector",
+      "random",
+      0
+    ],
+    [
+      "nonlinear_vector",
+      "random",
+      1
+    ],
+    [
+      "nonlinear_vector",
+      "random",
+      2
+    ],
+    [
+      "nonlinear_vector",
+      "random",
+      3
+    ],
+    [
+      "nonlinear_vector",
+      "random",
+      4
+    ],
+    [
+      "additive_image",
+      "nested",
+      0
+    ],
+    [
+      "additive_image",
+      "nested",
+      1
+    ],
+    [
+      "additive_image",
+      "nested",
+      2
+    ],
+    [
+      "additive_image",
+      "nested",
+      3
+    ],
+    [
+      "additive_image",
+      "nested",
+      4
+    ],
+    [
+      "additive_image",
+      "full",
+      0
+    ],
+    [
+      "additive_image",
+      "full",
+      1
+    ],
+    [
+      "additive_image",
+      "full",
+      2
+    ],
+    [
+      "additive_image",
+      "full",
+      3
+    ],
+    [
+      "additive_image",
+      "full",
+      4
+    ],
+    [
+      "additive_image",
+      "full_compute",
+      0
+    ],
+    [
+      "additive_image",
+      "full_compute",
+      1
+    ],
+    [
+      "additive_image",
+      "full_compute",
+      2
+    ],
+    [
+      "additive_image",
+      "full_compute",
+      3
+    ],
+    [
+      "additive_image",
+      "full_compute",
+      4
+    ],
+    [
+      "additive_image",
+      "additive",
+      0
+    ],
+    [
+      "additive_image",
+      "additive",
+      1
+    ],
+    [
+      "additive_image",
+      "additive",
+      2
+    ],
+    [
+      "additive_image",
+      "additive",
+      3
+    ],
+    [
+      "additive_image",
+      "additive",
+      4
+    ],
+    [
+      "additive_image",
+      "untied_width",
+      0
+    ],
+    [
+      "additive_image",
+      "untied_width",
+      1
+    ],
+    [
+      "additive_image",
+      "untied_width",
+      2
+    ],
+    [
+      "additive_image",
+      "untied_width",
+      3
+    ],
+    [
+      "additive_image",
+      "untied_width",
+      4
+    ],
+    [
+      "additive_image",
+      "untied_params",
+      0
+    ],
+    [
+      "additive_image",
+      "untied_params",
+      1
+    ],
+    [
+      "additive_image",
+      "untied_params",
+      2
+    ],
+    [
+      "additive_image",
+      "untied_params",
+      3
+    ],
+    [
+      "additive_image",
+      "untied_params",
+      4
+    ],
+    [
+      "additive_image",
+      "direct",
+      0
+    ],
+    [
+      "additive_image",
+      "direct",
+      1
+    ],
+    [
+      "additive_image",
+      "direct",
+      2
+    ],
+    [
+      "additive_image",
+      "direct",
+      3
+    ],
+    [
+      "additive_image",
+      "direct",
+      4
+    ],
+    [
+      "additive_image",
+      "one_child",
+      0
+    ],
+    [
+      "additive_image",
+      "one_child",
+      1
+    ],
+    [
+      "additive_image",
+      "one_child",
+      2
+    ],
+    [
+      "additive_image",
+      "one_child",
+      3
+    ],
+    [
+      "additive_image",
+      "one_child",
+      4
+    ],
+    [
+      "additive_image",
+      "random",
+      0
+    ],
+    [
+      "additive_image",
+      "random",
+      1
+    ],
+    [
+      "additive_image",
+      "random",
+      2
+    ],
+    [
+      "additive_image",
+      "random",
+      3
+    ],
+    [
+      "additive_image",
+      "random",
+      4
+    ]
+  ],
+  "invalid": [],
+  "complete": false,
+  "rows": [
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.35555810082955946,
+      "compound_nmse": 0.4382829597043816,
+      "reconstruction_mse": 0.25635219702962786,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 813.161610915995,
+      "local_interaction_error": 0.9998590830064686,
+      "consumed_native_error": 0.8172093207846082,
+      "consumed_built_error": 1.0000016499975917,
+      "transfer_nmse": 1.078945976708989
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.027831939242214315,
+      "compound_nmse": 0.013446084846913479,
+      "reconstruction_mse": 0.046059296235398506,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 860.3601552080072,
+      "local_interaction_error": 0.9917537919637989,
+      "consumed_native_error": 0.7873879483752906,
+      "consumed_built_error": 0.9999936949463506,
+      "transfer_nmse": 1.214837784918397
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.02300071212380554,
+      "compound_nmse": 0.011886550768687292,
+      "reconstruction_mse": 0.04573247339673495,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 897.6162146250135,
+      "local_interaction_error": 0.9805535308171697,
+      "consumed_native_error": 0.7769795327023586,
+      "consumed_built_error": 0.9999999835138674,
+      "transfer_nmse": 1.176961278719874
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.019824652286250927,
+      "compound_nmse": 0.051430153187235796,
+      "reconstruction_mse": 0.04629497868609178,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 1004.4262967079994,
+      "local_interaction_error": 0.9999999894788497,
+      "consumed_native_error": 0.9999999916826897,
+      "consumed_built_error": 0.9999999916355008,
+      "transfer_nmse": 1.5026300050925683
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.2756200563835627,
+      "compound_nmse": 0.3851846076021762,
+      "reconstruction_mse": 0.08348656052839942,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 1501.7702186249953,
+      "local_interaction_error": 1.0007214514514702,
+      "consumed_native_error": 1.0000037128991583,
+      "consumed_built_error": 1.000001554024722,
+      "transfer_nmse": 1.2031272977102263
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.03515070810313622,
+      "compound_nmse": 0.04576513412203418,
+      "reconstruction_mse": 0.053509424541819804,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 1090.8996676660026,
+      "local_interaction_error": 0.9952293363774448,
+      "consumed_native_error": 0.999504804417079,
+      "consumed_built_error": 1.000000949047445,
+      "transfer_nmse": 1.471259002144532
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.0020087626874480216,
+      "compound_nmse": 0.002003269612021627,
+      "reconstruction_mse": 0.04348646036851278,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 699.956159333,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.19816843507824444,
+      "compound_nmse": 0.1504640083829177,
+      "reconstruction_mse": 0.06514803917525569,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 750.5827190420241,
+      "local_interaction_error": 0.9999999894625256,
+      "consumed_native_error": 0.9999999916355008,
+      "consumed_built_error": 0.9999999916355008,
+      "transfer_nmse": 1.94940151627224
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "evaluated": 5,
+      "composition_passes": 0,
+      "primitive_nmse": 0.5919174092414323,
+      "compound_nmse": 0.8190871343194019,
+      "reconstruction_mse": 0.9581728583822647,
+      "constant_reconstruction_mse": 0.9525515647449841,
+      "training_seconds_median": 0.0002891249896492809,
+      "local_interaction_error": 0.9999999532227444,
+      "consumed_native_error": 1.0000002528860705,
+      "consumed_built_error": 0.9999999916355008,
+      "transfer_nmse": 1.0237109032928453
+    },
+    {
+      "family": "objects_image",
+      "condition": "nested",
+      "evaluated": 2,
+      "composition_passes": 0,
+      "primitive_nmse": 0.11733720963565494,
+      "compound_nmse": 0.14721140716267744,
+      "reconstruction_mse": 0.11536890954448609,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 758.1733422084944,
+      "local_interaction_error": 1.0141631714930934,
+      "consumed_native_error": 0.8764209379161862,
+      "consumed_built_error": 0.9998868905711991,
+      "transfer_nmse": 1.418037107520364
+    },
+    {
+      "family": "objects_image",
+      "condition": "full",
+      "evaluated": 2,
+      "composition_passes": 0,
+      "primitive_nmse": 0.090302777924767,
+      "compound_nmse": 0.039648982195544816,
+      "reconstruction_mse": 0.029151093019966844,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 859.0154256875103,
+      "local_interaction_error": 1.0001863885722235,
+      "consumed_native_error": 0.990259978645556,
+      "consumed_built_error": 1.0000007905994865,
+      "transfer_nmse": 1.4586745075793033
+    },
+    {
+      "family": "objects_image",
+      "condition": "full_compute",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.10372843492406503,
+      "compound_nmse": 0.03485724893001437,
+      "reconstruction_mse": 0.029201950950361304,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 895.2039256250137,
+      "local_interaction_error": 1.000130303398772,
+      "consumed_native_error": 0.9889171108323742,
+      "consumed_built_error": 1.0000013555397307,
+      "transfer_nmse": 1.4696402867439247
+    },
+    {
+      "family": "objects_image",
+      "condition": "additive",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.11249759115757267,
+      "compound_nmse": 0.07784924387875608,
+      "reconstruction_mse": 0.031640777920983965,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 1002.6340867919789,
+      "local_interaction_error": 0.9999999884687434,
+      "consumed_native_error": 0.9999999903890407,
+      "consumed_built_error": 0.9999999906755132,
+      "transfer_nmse": 1.4960658190670477
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_width",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.03759380755112337,
+      "compound_nmse": 0.1438258841212051,
+      "reconstruction_mse": 0.037873568274032245,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 1141.0550814169983,
+      "local_interaction_error": 1.0016236317190719,
+      "consumed_native_error": 1.065341235377022,
+      "consumed_built_error": 1.0000228253893184,
+      "transfer_nmse": 1.7469883421312664
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_params",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.0775720257189505,
+      "compound_nmse": 0.08269497709161874,
+      "reconstruction_mse": 0.03266784910374554,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 907.6271014999948,
+      "local_interaction_error": 1.000292805777029,
+      "consumed_native_error": 0.9977421259257415,
+      "consumed_built_error": 0.9999999818236495,
+      "transfer_nmse": 1.5660974992483716
+    },
+    {
+      "family": "objects_image",
+      "condition": "direct",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.015159802571266331,
+      "compound_nmse": 0.016303900061746476,
+      "reconstruction_mse": 0.027099394917665148,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 800.2091389170091,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "objects_image",
+      "condition": "one_child",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.785620757552465,
+      "compound_nmse": 0.10754246565324181,
+      "reconstruction_mse": 0.1501072595177296,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 750.0277126250148,
+      "local_interaction_error": 0.9999999885992944,
+      "consumed_native_error": 0.9999999906616921,
+      "consumed_built_error": 0.9999999906616921,
+      "transfer_nmse": 1.8056681297551966
+    },
+    {
+      "family": "objects_image",
+      "condition": "random",
+      "evaluated": 1,
+      "composition_passes": 0,
+      "primitive_nmse": 0.8629717372095911,
+      "compound_nmse": 0.7525970471407553,
+      "reconstruction_mse": 0.8375950800642992,
+      "constant_reconstruction_mse": 0.8320836777566001,
+      "training_seconds_median": 0.000116915995022282,
+      "local_interaction_error": 1.0000001399762797,
+      "consumed_native_error": 0.9999941107516039,
+      "consumed_built_error": 0.9999999908470231,
+      "transfer_nmse": 1.0037517079755263
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "nested",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full_compute",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "additive",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_width",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_params",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "direct",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "one_child",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "random",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "nested",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "full",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "full_compute",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "additive",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_width",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_params",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "direct",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "one_child",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    },
+    {
+      "family": "additive_image",
+      "condition": "random",
+      "evaluated": 0,
+      "composition_passes": 0,
+      "primitive_nmse": null,
+      "compound_nmse": null,
+      "reconstruction_mse": null,
+      "constant_reconstruction_mse": null,
+      "training_seconds_median": null,
+      "local_interaction_error": null,
+      "consumed_native_error": null,
+      "consumed_built_error": null,
+      "transfer_nmse": null
+    }
+  ],
+  "paired_comparisons": {
+    "mixed_image/full": {
+      "mean_control_minus_nested": -0.011312477726718137,
+      "paired95": [
+        -0.10441863174189432,
+        0.08191947865580043
+      ],
+      "per_seed": [
+        -0.14691009266945376,
+        -0.01726344896207394,
+        0.09746992225367412,
+        0.115463998128983,
+        -0.10532276738472011
+      ],
+      "improvement_gate": false,
+      "bootstrap": "paired seeds and configuration families; identical stratum resamples across tests and methods",
+      "nested_composition_passes": 0,
+      "control_composition_passes": 0
+    },
+    "mixed_image/full_compute": {
+      "mean_control_minus_nested": -0.01744995423501376,
+      "paired95": [
+        -0.10742192240039149,
+        0.07272750976908464
+      ],
+      "per_seed": [
+        -0.12797072674717325,
+        -0.06036257392748325,
+        0.09615885627451515,
+        0.11545142899310168,
+        -0.11052675576802912
+      ],
+      "improvement_gate": false,
+      "bootstrap": "paired seeds and configuration families; identical stratum resamples across tests and methods",
+      "nested_composition_passes": 0,
+      "control_composition_passes": 0
+    }
+  }
+}

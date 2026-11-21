@@ -1,0 +1,1740 @@
+{
+  "run": {
+    "family": "mixed_image",
+    "condition": "direct",
+    "seed": 0,
+    "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/direct/seed_0",
+    "checkpoint_sha256": "026ab402a0abead7c36203be28375fecec37359b364b4b9e47059fa6c38017ec",
+    "evaluation_sha256": "88fe2b2c1e02eee199fdd9a2daf077e2710c0d99a5cb63e43638ecc5d2c4e777",
+    "log_sha256": "1c5a97a8041770217d5ad5c739371661df533be8e31253396743754f7ee8d55e"
+  },
+  "recursive": false,
+  "substitutions": {
+    "native": {
+      "nested_loss": 0.10366762927188766,
+      "prefix_losses": {
+        "8": 0.3889576250621758,
+        "16": 0.02164884260787403,
+        "32": 0.002036511796163154,
+        "64": 0.0020275376213376717
+      },
+      "paired_nested_loss_change": 0.0,
+      "paired95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "native_path_max_error": 0.0,
+  "trajectory": {
+    "best_logged_2500_update_window": {
+      "start": 34250,
+      "end": 36500,
+      "mean_loss": 0.10072957873344421
+    },
+    "last_logged_2500_update_window": {
+      "start": 47750,
+      "end": 50000,
+      "mean_loss": 0.10537097603082657
+    },
+    "diagnostics": [
+      {
+        "step": 2500,
+        "loss": 0.15656492114067078,
+        "prefix_losses": {
+          "8": 0.44958171248435974,
+          "16": 0.1438620388507843,
+          "32": 0.01838858798146248,
+          "64": 0.014427329413592815
+        },
+        "training_seconds": 33.204042833007406,
+        "seconds_per_step_since_resume": 0.013281871733203297,
+        "diagnostics": {
+          "step": 2500,
+          "port_abs_max": 0.9965131878852844,
+          "root_variance": 0.24332931637763977,
+          "root_effective_rank": 15.211859011710205,
+          "reader_tanh_saturation_fraction": 0.07080078125,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 8.233047485351562,
+            "head_bias_abs_max": 0.10682754963636398,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.10742577910423279,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 5000,
+        "loss": 0.11745122075080872,
+        "prefix_losses": {
+          "8": 0.39831894636154175,
+          "16": 0.05239097774028778,
+          "32": 0.009653558023273945,
+          "64": 0.009441401809453964
+        },
+        "training_seconds": 65.34041716600768,
+        "seconds_per_step_since_resume": 0.013068208333200892,
+        "diagnostics": {
+          "step": 5000,
+          "port_abs_max": 0.9965049028396606,
+          "root_variance": 0.15750724077224731,
+          "root_effective_rank": 14.529595814142494,
+          "reader_tanh_saturation_fraction": 0.02880859375,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 9.589761734008789,
+            "head_bias_abs_max": 0.21546508371829987,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.15920387208461761,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 7500,
+        "loss": 0.11103606224060059,
+        "prefix_losses": {
+          "8": 0.403390496969223,
+          "16": 0.028774386271834373,
+          "32": 0.006824541836977005,
+          "64": 0.005154818296432495
+        },
+        "training_seconds": 101.245380458,
+        "seconds_per_step_since_resume": 0.013499459805467632,
+        "diagnostics": {
+          "step": 7500,
+          "port_abs_max": 0.9945904016494751,
+          "root_variance": 0.13661713898181915,
+          "root_effective_rank": 15.090515786249608,
+          "reader_tanh_saturation_fraction": 0.01513671875,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 9.476804733276367,
+            "head_bias_abs_max": 0.3094198703765869,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.17248788475990295,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 10000,
+        "loss": 0.11342401057481766,
+        "prefix_losses": {
+          "8": 0.41715583205223083,
+          "16": 0.02754797600209713,
+          "32": 0.004536645021289587,
+          "64": 0.0044555747881531715
+        },
+        "training_seconds": 129.94904337500338,
+        "seconds_per_step_since_resume": 0.012994970024999929,
+        "diagnostics": {
+          "step": 10000,
+          "port_abs_max": 0.992694079875946,
+          "root_variance": 0.1317031979560852,
+          "root_effective_rank": 14.834555311162084,
+          "reader_tanh_saturation_fraction": 0.009765625,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 9.631185531616211,
+            "head_bias_abs_max": 0.3639999330043793,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.20776189863681793,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 12500,
+        "loss": 0.11528075486421585,
+        "prefix_losses": {
+          "8": 0.42984217405319214,
+          "16": 0.023378729820251465,
+          "32": 0.003969813697040081,
+          "64": 0.0039322953671216965
+        },
+        "training_seconds": 157.74147566600004,
+        "seconds_per_step_since_resume": 0.012619370683280286,
+        "diagnostics": {
+          "step": 12500,
+          "port_abs_max": 0.9888749122619629,
+          "root_variance": 0.12856221199035645,
+          "root_effective_rank": 14.79935053800683,
+          "reader_tanh_saturation_fraction": 0.0078125,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 8.825313568115234,
+            "head_bias_abs_max": 0.3713153302669525,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.1603584885597229,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 15000,
+        "loss": 0.10021346062421799,
+        "prefix_losses": {
+          "8": 0.3732944428920746,
+          "16": 0.021086087450385094,
+          "32": 0.003231436712667346,
+          "64": 0.0032418714836239815
+        },
+        "training_seconds": 187.93124958300905,
+        "seconds_per_step_since_resume": 0.012528794002733776,
+        "diagnostics": {
+          "step": 15000,
+          "port_abs_max": 0.9807519912719727,
+          "root_variance": 0.12931042909622192,
+          "root_effective_rank": 14.657918043092256,
+          "reader_tanh_saturation_fraction": 0.00244140625,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 8.096443176269531,
+            "head_bias_abs_max": 0.38308605551719666,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.16698986291885376,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 17500,
+        "loss": 0.0975646898150444,
+        "prefix_losses": {
+          "8": 0.35996007919311523,
+          "16": 0.023669015616178513,
+          "32": 0.003306635422632098,
+          "64": 0.0033230294939130545
+        },
+        "training_seconds": 216.8599990829971,
+        "seconds_per_step_since_resume": 0.012392037285714676,
+        "diagnostics": {
+          "step": 17500,
+          "port_abs_max": 0.9923592805862427,
+          "root_variance": 0.13563752174377441,
+          "root_effective_rank": 14.77078195626698,
+          "reader_tanh_saturation_fraction": 0.0029296875,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 7.620612144470215,
+            "head_bias_abs_max": 0.3795710802078247,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.13630050420761108,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 20000,
+        "loss": 0.09508561342954636,
+        "prefix_losses": {
+          "8": 0.354208767414093,
+          "16": 0.020097270607948303,
+          "32": 0.003010908141732216,
+          "64": 0.0030255296733230352
+        },
+        "training_seconds": 246.72423758299556,
+        "seconds_per_step_since_resume": 0.01233624502704988,
+        "diagnostics": {
+          "step": 20000,
+          "port_abs_max": 0.9849756360054016,
+          "root_variance": 0.13862353563308716,
+          "root_effective_rank": 14.761996247565477,
+          "reader_tanh_saturation_fraction": 0.0029296875,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 7.421125888824463,
+            "head_bias_abs_max": 0.372538298368454,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.17170315980911255,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 22500,
+        "loss": 0.11069812625646591,
+        "prefix_losses": {
+          "8": 0.41463610529899597,
+          "16": 0.02185496687889099,
+          "32": 0.0031551853753626347,
+          "64": 0.003146267030388117
+        },
+        "training_seconds": 276.0261659579992,
+        "seconds_per_step_since_resume": 0.012267859242577752,
+        "diagnostics": {
+          "step": 22500,
+          "port_abs_max": 0.9887797832489014,
+          "root_variance": 0.1440979242324829,
+          "root_effective_rank": 14.90791157260048,
+          "reader_tanh_saturation_fraction": 0.0029296875,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 7.280056953430176,
+            "head_bias_abs_max": 0.37161120772361755,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.1797197163105011,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 25000,
+        "loss": 0.10553581267595291,
+        "prefix_losses": {
+          "8": 0.3949143886566162,
+          "16": 0.02235948108136654,
+          "32": 0.002442831639200449,
+          "64": 0.002426551189273596
+        },
+        "training_seconds": 304.07871687499573,
+        "seconds_per_step_since_resume": 0.012163173795000185,
+        "diagnostics": {
+          "step": 25000,
+          "port_abs_max": 0.9893265962600708,
+          "root_variance": 0.14837415516376495,
+          "root_effective_rank": 14.871387330926437,
+          "reader_tanh_saturation_fraction": 0.0029296875,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 7.111312389373779,
+            "head_bias_abs_max": 0.3571048080921173,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.12977734208106995,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 27500,
+        "loss": 0.09929914772510529,
+        "prefix_losses": {
+          "8": 0.3704558312892914,
+          "16": 0.021689942106604576,
+          "32": 0.0025215072091668844,
+          "64": 0.0025292886421084404
+        },
+        "training_seconds": 333.75982266600477,
+        "seconds_per_step_since_resume": 0.012136743678763742,
+        "diagnostics": {
+          "step": 27500,
+          "port_abs_max": 0.9915363788604736,
+          "root_variance": 0.15414288640022278,
+          "root_effective_rank": 14.866977377054814,
+          "reader_tanh_saturation_fraction": 0.00390625,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.98008918762207,
+            "head_bias_abs_max": 0.3555355668067932,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.16373875737190247,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 30000,
+        "loss": 0.10147537291049957,
+        "prefix_losses": {
+          "8": 0.38011035323143005,
+          "16": 0.020950257778167725,
+          "32": 0.0024166193325072527,
+          "64": 0.0024242838844656944
+        },
+        "training_seconds": 363.2783261660079,
+        "seconds_per_step_since_resume": 0.012109302413866681,
+        "diagnostics": {
+          "step": 30000,
+          "port_abs_max": 0.9863476753234863,
+          "root_variance": 0.15644828975200653,
+          "root_effective_rank": 14.916400324442405,
+          "reader_tanh_saturation_fraction": 0.00244140625,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.815893173217773,
+            "head_bias_abs_max": 0.3487759530544281,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.12407395988702774,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 32500,
+        "loss": 0.10533995181322098,
+        "prefix_losses": {
+          "8": 0.39577436447143555,
+          "16": 0.021038293838500977,
+          "32": 0.002274453407153487,
+          "64": 0.0022726922761648893
+        },
+        "training_seconds": 392.1393198750011,
+        "seconds_per_step_since_resume": 0.01206584477692332,
+        "diagnostics": {
+          "step": 32500,
+          "port_abs_max": 0.9859236478805542,
+          "root_variance": 0.16253884136676788,
+          "root_effective_rank": 14.860368266148607,
+          "reader_tanh_saturation_fraction": 0.00439453125,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.695306777954102,
+            "head_bias_abs_max": 0.34479692578315735,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.14851869642734528,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 35000,
+        "loss": 0.10089432448148727,
+        "prefix_losses": {
+          "8": 0.37725600600242615,
+          "16": 0.022128161042928696,
+          "32": 0.0021015098318457603,
+          "64": 0.002091617090627551
+        },
+        "training_seconds": 420.94149554100295,
+        "seconds_per_step_since_resume": 0.012026918075000035,
+        "diagnostics": {
+          "step": 35000,
+          "port_abs_max": 0.9836775064468384,
+          "root_variance": 0.16375568509101868,
+          "root_effective_rank": 15.027868524626848,
+          "reader_tanh_saturation_fraction": 0.00439453125,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.670570373535156,
+            "head_bias_abs_max": 0.3399876356124878,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.12192948162555695,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 37500,
+        "loss": 0.10979919135570526,
+        "prefix_losses": {
+          "8": 0.41024941205978394,
+          "16": 0.024656381458044052,
+          "32": 0.002149655018001795,
+          "64": 0.0021413201466202736
+        },
+        "training_seconds": 449.61447545800183,
+        "seconds_per_step_since_resume": 0.01198973700109326,
+        "diagnostics": {
+          "step": 37500,
+          "port_abs_max": 0.9866970181465149,
+          "root_variance": 0.17066946625709534,
+          "root_effective_rank": 15.105589757013625,
+          "reader_tanh_saturation_fraction": 0.005859375,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.566965103149414,
+            "head_bias_abs_max": 0.3300063908100128,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.09453996270895004,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 40000,
+        "loss": 0.0977955088019371,
+        "prefix_losses": {
+          "8": 0.3658475875854492,
+          "16": 0.020684849470853806,
+          "32": 0.0023252107203006744,
+          "64": 0.0023243906907737255
+        },
+        "training_seconds": 485.120797208001,
+        "seconds_per_step_since_resume": 0.012128035557275143,
+        "diagnostics": {
+          "step": 40000,
+          "port_abs_max": 0.9862894415855408,
+          "root_variance": 0.17361098527908325,
+          "root_effective_rank": 15.490803132269049,
+          "reader_tanh_saturation_fraction": 0.00634765625,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.510944843292236,
+            "head_bias_abs_max": 0.31546294689178467,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.10389014333486557,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 42500,
+        "loss": 0.10280433297157288,
+        "prefix_losses": {
+          "8": 0.38654351234436035,
+          "16": 0.0203762948513031,
+          "32": 0.0021442018914967775,
+          "64": 0.002153330948203802
+        },
+        "training_seconds": 526.1223875410069,
+        "seconds_per_step_since_resume": 0.012379375078423661,
+        "diagnostics": {
+          "step": 42500,
+          "port_abs_max": 0.9858703017234802,
+          "root_variance": 0.1761767566204071,
+          "root_effective_rank": 15.257037957155813,
+          "reader_tanh_saturation_fraction": 0.00634765625,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.462538242340088,
+            "head_bias_abs_max": 0.30917271971702576,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.11473049223423004,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 45000,
+        "loss": 0.10665919631719589,
+        "prefix_losses": {
+          "8": 0.4012947082519531,
+          "16": 0.02061244659125805,
+          "32": 0.0023781179916113615,
+          "64": 0.0023515187203884125
+        },
+        "training_seconds": 562.4057852499973,
+        "seconds_per_step_since_resume": 0.012497921265733507,
+        "diagnostics": {
+          "step": 45000,
+          "port_abs_max": 0.9865289926528931,
+          "root_variance": 0.17802497744560242,
+          "root_effective_rank": 15.318923247845087,
+          "reader_tanh_saturation_fraction": 0.005859375,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.419642925262451,
+            "head_bias_abs_max": 0.3069315552711487,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.1173892691731453,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 47500,
+        "loss": 0.1007813885807991,
+        "prefix_losses": {
+          "8": 0.37822267413139343,
+          "16": 0.02060629427433014,
+          "32": 0.0021478168200701475,
+          "64": 0.002148774918168783
+        },
+        "training_seconds": 594.1215746660018,
+        "seconds_per_step_since_resume": 0.012507836421052803,
+        "diagnostics": {
+          "step": 47500,
+          "port_abs_max": 0.9896518588066101,
+          "root_variance": 0.17901456356048584,
+          "root_effective_rank": 15.242453711305995,
+          "reader_tanh_saturation_fraction": 0.00439453125,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.407314300537109,
+            "head_bias_abs_max": 0.2922932803630829,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.10587036609649658,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      },
+      {
+        "step": 50000,
+        "loss": 0.10191845893859863,
+        "prefix_losses": {
+          "8": 0.38153693079948425,
+          "16": 0.021722860634326935,
+          "32": 0.002223626244813204,
+          "64": 0.00219041109085083
+        },
+        "training_seconds": 624.647029166008,
+        "seconds_per_step_since_resume": 0.012492956195820007,
+        "diagnostics": {
+          "step": 50000,
+          "port_abs_max": 0.9908660650253296,
+          "root_variance": 0.18194392323493958,
+          "root_effective_rank": 15.348791791956709,
+          "reader_tanh_saturation_fraction": 0.005859375,
+          "norms": {
+            "cells": [],
+            "head_row_l1_max": 6.343563079833984,
+            "head_bias_abs_max": 0.286041796207428,
+            "reader_hidden": 636,
+            "parameter_count": 2600008
+          },
+          "reader_gradient_norm": 0.10532046109437943,
+          "cell_gradient_norm": 0.0,
+          "prefix_errors": {
+            "8": 0.0,
+            "16": 0.0,
+            "32": 0.0
+          }
+        },
+        "projection": {
+          "cell_projection_l2": [],
+          "head_projection_l2": 0.0
+        }
+      }
+    ],
+    "caution": "Logged minibatches vary; this is descriptive history, not reevaluation of an earlier checkpoint."
+  },
+  "primitive_probes": {
+    "scope": "Diagnostic bounded affine probes on a distinct source fit/eval split; no composition claim.",
+    "fit_n": 1024,
+    "eval_n": 1024,
+    "ridge": 0.001,
+    "weight_l1_bound": 10.0,
+    "bias_bound": 5.0,
+    "per_port": [
+      {
+        "port": 0,
+        "nmse": [
+          0.0013785645625571867,
+          0.0013296784598868761,
+          0.001633430816672988,
+          0.0013597746528793266,
+          0.002093286403631206,
+          0.0031610542164602225,
+          0.0033523265978292363,
+          0.0013999203586719793
+        ],
+        "attributes_below_0_2": 8,
+        "maximum_kkt_residual": 2.5425869022433834e-16
+      }
+    ],
+    "mean_nmse": 0.0019635045085736277
+  },
+  "gradient_diagnostics": {
+    "scope": "Sensitivity of all four unchanged prefix losses, including at controls trained on a different subset.",
+    "batches": [
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.06842547732363827,
+              0.1277103861864833,
+              0.13850546458601123,
+              0.13915635817835392
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0000000000000002,
+                0.5240084275131743,
+                0.48570362717084253,
+                0.48574556333507357
+              ],
+              [
+                0.5240084275131743,
+                0.9999999999999998,
+                0.9848054437016835,
+                0.9842446141598895
+              ],
+              [
+                0.48570362717084253,
+                0.9848054437016835,
+                1.0000000000000002,
+                0.9992321295056907
+              ],
+              [
+                0.48574556333507357,
+                0.9842446141598895,
+                0.9992321295056907,
+                1.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9332038870915167
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.009427438488594177,
+              0.0033327067791718923,
+              0.0010725079682582534,
+              0.0010935159039075118
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.9999999999999999,
+                0.27122267952816864,
+                0.12552900382643267,
+                0.12388645013467323
+              ],
+              [
+                0.27122267952816864,
+                1.0,
+                0.2836227118453375,
+                0.27732934989138114
+              ],
+              [
+                0.12552900382643267,
+                0.2836227118453375,
+                1.0,
+                0.9795154345424046
+              ],
+              [
+                0.12388645013467323,
+                0.27732934989138114,
+                0.9795154345424046,
+                1.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7662582611454846
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.5976471900939941,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.0029296875
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.07095403884836829,
+              0.09972263981668116,
+              0.10406074871265027,
+              0.10537294428106224
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.9999999999999998,
+                0.6854215335492837,
+                0.6740018073967446,
+                0.670864941017315
+              ],
+              [
+                0.6854215335492837,
+                1.0,
+                0.9737723941441535,
+                0.9723731289019668
+              ],
+              [
+                0.6740018073967446,
+                0.9737723941441535,
+                1.0,
+                0.9983209307714676
+              ],
+              [
+                0.670864941017315,
+                0.9723731289019668,
+                0.9983209307714676,
+                1.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.945391647047436
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.008475133745121599,
+              0.002661570791873384,
+              0.0010662319802508826,
+              0.001091403084366091
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0,
+                0.1560929213125851,
+                -0.028628070047919934,
+                -0.035168200994716556
+              ],
+              [
+                0.1560929213125851,
+                1.0,
+                0.288053751268487,
+                0.28168190705745877
+              ],
+              [
+                -0.028628070047919934,
+                0.288053751268487,
+                1.0,
+                0.9776591837751997
+              ],
+              [
+                -0.035168200994716556,
+                0.28168190705745877,
+                0.9776591837751997,
+                0.9999999999999998
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7240706867760914
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.5852547287940979,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.00390625
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.07562600811283753,
+              0.09179199075526306,
+              0.09524403337448477,
+              0.09535261289221719
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0,
+                0.7510046347915517,
+                0.7474235911533229,
+                0.7501943341108702
+              ],
+              [
+                0.7510046347915517,
+                1.0,
+                0.9587196117276475,
+                0.958469493970221
+              ],
+              [
+                0.7474235911533229,
+                0.9587196117276475,
+                1.0,
+                0.9983551055542786
+              ],
+              [
+                0.7501943341108702,
+                0.958469493970221,
+                0.9983551055542786,
+                1.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9513131262330972
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.009716849873388469,
+              0.0031253508891564558,
+              0.0010196377276151147,
+              0.001044466392329849
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0000000000000002,
+                0.19683781416490423,
+                0.006936545150525636,
+                -0.0034577159751782516
+              ],
+              [
+                0.19683781416490423,
+                1.0,
+                0.24001401031428732,
+                0.2321490175917605
+              ],
+              [
+                0.006936545150525636,
+                0.24001401031428732,
+                1.0,
+                0.9793555884933118
+              ],
+              [
+                -0.0034577159751782516,
+                0.2321490175917605,
+                0.9793555884933118,
+                1.0000000000000002
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7454351429694223
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.6056714057922363,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.0029296875
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.07630630304233033,
+              0.11898972952770319,
+              0.12549410006668357,
+              0.12543661548782925
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0,
+                0.6142715111649565,
+                0.6002338049483366,
+                0.6004907202377138
+              ],
+              [
+                0.6142715111649565,
+                1.0,
+                0.9813758455181731,
+                0.9811085121638772
+              ],
+              [
+                0.6002338049483366,
+                0.9813758455181731,
+                1.0000000000000002,
+                0.9991148287544758
+              ],
+              [
+                0.6004907202377138,
+                0.9811085121638772,
+                0.9991148287544758,
+                1.0000000000000002
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9392532749705778
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.010458125018549768,
+              0.0025280293111442343,
+              0.0010476683385975752,
+              0.0010728735607671454
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0000000000000002,
+                0.09459939251273027,
+                -0.003489271116668581,
+                -0.012916385840798171
+              ],
+              [
+                0.09459939251273027,
+                0.9999999999999999,
+                0.3855919621191052,
+                0.37610516590511806
+              ],
+              [
+                -0.003489271116668581,
+                0.3855919621191052,
+                1.0000000000000002,
+                0.9787581364695364
+              ],
+              [
+                -0.012916385840798171,
+                0.37610516590511806,
+                0.9787581364695364,
+                1.0000000000000002
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7516380884538818
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.5882236957550049,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.00439453125
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.08173394028993179,
+              0.10501001456021167,
+              0.112129841761226,
+              0.11231323485473273
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.9999999999999999,
+                0.7668090654377003,
+                0.7561796262158277,
+                0.756101051672109
+              ],
+              [
+                0.7668090654377003,
+                1.0,
+                0.9807003975485281,
+                0.9809198888138557
+              ],
+              [
+                0.7561796262158277,
+                0.9807003975485281,
+                1.0,
+                0.9988530747145177
+              ],
+              [
+                0.756101051672109,
+                0.9809198888138557,
+                0.9988530747145177,
+                1.0000000000000002
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9580637759291711
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.010043254581996015,
+              0.003815521613747864,
+              0.0011162292368403618,
+              0.0011437761333033705
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0,
+                0.2939846417580795,
+                -0.034033667152666966,
+                -0.04478267539018549
+              ],
+              [
+                0.2939846417580795,
+                1.0000000000000002,
+                0.22456031727060782,
+                0.21611619039257293
+              ],
+              [
+                -0.034033667152666966,
+                0.22456031727060782,
+                1.0000000000000002,
+                0.9764533312437943
+              ],
+              [
+                -0.04478267539018549,
+                0.21611619039257293,
+                0.9764533312437943,
+                0.9999999999999999
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7470819270607532
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.5999522805213928,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.00439453125
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.0845330967035752,
+              0.0969699223010678,
+              0.10155878157046874,
+              0.10353223633962569
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0,
+                0.7960273106824015,
+                0.794741783972161,
+                0.7973181171642553
+              ],
+              [
+                0.7960273106824015,
+                1.0,
+                0.9768726787832623,
+                0.9767320040687246
+              ],
+              [
+                0.794741783972161,
+                0.9768726787832623,
+                0.9999999999999998,
+                0.9985107831882498
+              ],
+              [
+                0.7973181171642553,
+                0.9767320040687246,
+                0.9985107831882498,
+                1.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9612092391339092
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.008240800811022785,
+              0.002470681875865658,
+              0.0010263626391058152,
+              0.001047556603733536
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.9999999999999998,
+                0.17889757390238778,
+                0.08720947979109665,
+                0.07929313569104947
+              ],
+              [
+                0.17889757390238778,
+                1.0,
+                0.35891373195527193,
+                0.35004794080732116
+              ],
+              [
+                0.08720947979109665,
+                0.35891373195527193,
+                1.0,
+                0.9789938235281143
+              ],
+              [
+                0.07929313569104947,
+                0.35004794080732116,
+                0.9789938235281143,
+                1.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7503364074634721
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.6198631525039673,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.0048828125
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.06668985415822402,
+              0.09575910429197786,
+              0.09958458763888124,
+              0.10026100927753148
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.9999999999999998,
+                0.6756602388320028,
+                0.6477480502019443,
+                0.6383878027459294
+              ],
+              [
+                0.6756602388320028,
+                1.0000000000000002,
+                0.9680525356804526,
+                0.9675935661816693
+              ],
+              [
+                0.6477480502019443,
+                0.9680525356804526,
+                1.0,
+                0.9980105547767416
+              ],
+              [
+                0.6383878027459294,
+                0.9675935661816693,
+                0.9980105547767416,
+                0.9999999999999998
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9414169398658703
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.01018573421247471,
+              0.0027694473015820067,
+              0.0010411490174060064,
+              0.0010623387466855497
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0000000000000002,
+                0.20124806299915593,
+                0.09351050872552408,
+                0.06490652016939942
+              ],
+              [
+                0.20124806299915593,
+                1.0,
+                0.3185106437070428,
+                0.30793157285391104
+              ],
+              [
+                0.09351050872552408,
+                0.3185106437070428,
+                0.9999999999999998,
+                0.9714020385048758
+              ],
+              [
+                0.06490652016939942,
+                0.30793157285391104,
+                0.9714020385048758,
+                1.0000000000000002
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7692063867290788
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.5756666660308838,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.00439453125
+      },
+      {
+        "groups": {
+          "reader": {
+            "prefix_gradient_norms": [
+              0.0840381043624597,
+              0.10368507014903314,
+              0.10573196102763346,
+              0.10744793784803708
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0,
+                0.766092621600346,
+                0.7639532309111761,
+                0.7495829162510204
+              ],
+              [
+                0.766092621600346,
+                1.0,
+                0.9819763579565778,
+                0.9814314461287944
+              ],
+              [
+                0.7639532309111761,
+                0.9819763579565778,
+                1.0,
+                0.9979683204735832
+              ],
+              [
+                0.7495829162510204,
+                0.9814314461287944,
+                0.9979683204735832,
+                0.9999999999999999
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.9565983148401541
+          },
+          "cell": {
+            "prefix_gradient_norms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "prefix_cosine_matrix": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.0
+          },
+          "head": {
+            "prefix_gradient_norms": [
+              0.009571848337898647,
+              0.002855069122731617,
+              0.0011575918162815221,
+              0.0011954072674057016
+            ],
+            "prefix_cosine_matrix": [
+              [
+                1.0000000000000002,
+                0.2188348680655025,
+                0.16441215545838142,
+                0.1376073870485301
+              ],
+              [
+                0.2188348680655025,
+                0.9999999999999998,
+                0.39350734208784377,
+                0.37650350448824954
+              ],
+              [
+                0.16441215545838142,
+                0.39350734208784377,
+                0.9999999999999999,
+                0.9571992246513982
+              ],
+              [
+                0.1376073870485301,
+                0.37650350448824954,
+                0.9571992246513982,
+                0.9999999999999999
+              ]
+            ],
+            "sum_gradient_over_sum_norms": 0.7688030385691794
+          }
+        },
+        "pre_tanh_gradient_over_code_gradient": 0.6035760641098022,
+        "gradient_chain_max_error": 0.0,
+        "code_saturation_fraction": 0.0068359375
+      }
+    ],
+    "mean_pre_tanh_gradient_over_code_gradient": 0.5969818979501724,
+    "mean_reader_prefix_cosines": [
+      [
+        1.0,
+        0.6974119179464271,
+        0.6837481902462944,
+        0.6810856808167857
+      ],
+      [
+        0.6974119179464271,
+        1.0,
+        0.97578440813256,
+        0.9753590817986247
+      ],
+      [
+        0.6837481902462944,
+        0.97578440813256,
+        1.0,
+        0.9985457159673756
+      ],
+      [
+        0.6810856808167857,
+        0.9753590817986247,
+        0.9985457159673756,
+        1.0
+      ]
+    ],
+    "mean_reader_gradient_alignment": 0.9483062756389665
+  },
+  "elapsed_seconds": 1.6799445419892436
+}

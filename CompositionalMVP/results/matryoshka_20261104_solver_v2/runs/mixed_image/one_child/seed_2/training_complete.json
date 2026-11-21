@@ -1,0 +1,26 @@
+{
+  "budget": 50000,
+  "completed_utc": "2026-11-05T02:52:33.053873+00:00",
+  "condition": "one_child",
+  "family": "mixed_image",
+  "final_sha256": "3a10b529c2b22a29ffa547b2ff32f93ed9010ad42b5397e8951e6ddb514d9f7b",
+  "full_only_parent": null,
+  "manifest_sha256": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+  "norms": {
+    "cells": [
+      {
+        "combined_row_l1_max": 1.000000238418579,
+        "parameter_count": 38016,
+        "product_row_l1_max": 0.8616531491279602
+      }
+    ],
+    "head_bias_abs_max": 0.29750874638557434,
+    "head_row_l1_max": 10.00000286102295,
+    "parameter_count": 2599040,
+    "reader_hidden": 512
+  },
+  "objective": "nested",
+  "seed": 2,
+  "step": 50000,
+  "training_seconds": 749.6840103330032
+}

@@ -1,0 +1,14 @@
+SIGReg product-family theorem review — 2026-11-05
+
+Impact: PASS. Extends beyond the sparse X example to a fixed smooth isotropic product family with non-Gaussianity in every coordinate.
+Simplicity: PASS. One construction and one page; population attenuation and finite-batch ranking reversal share the same characteristic-function calculation.
+Validity: PASS. Independent reviewers checked the characteristic function, bounds, spherical moments, finite-batch identity, and n <= 2d simplification. The quadrature constant c > 7 was certified by interval arithmetic. The finite-dimensional two-sided expected-gap bound was independently checked.
+
+Primary-source review: LeJEPA already acknowledges finite-batch bias and U-statistic debiasing. This note gives a concrete consequence of that known bias; it makes no novelty claim.
+Scope: Expected default SIGReg objective under iid data and independent uniform directions. Not an optimizer-convergence theorem, a claim about the entire LeJEPA objective, or an impossibility theorem for all distribution-matching methods.
+
+Numerical verification: SIGReg/theory/check_sigreg_products.py
+Certificate and bounds: SIGReg/theory/sigreg_product_checks.json
+Source: SIGReg/theory/SIGREG_PRODUCT_CLASS_NOTE.tex
+Deliverable: output/pdf/sigreg_product_class_note.pdf
+PDF verification: One page; rendered and inspected without clipping or overlap.

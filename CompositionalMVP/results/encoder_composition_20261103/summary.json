@@ -1,0 +1,705 @@
+{
+  "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+  "conditions": {
+    "reuse": {
+      "passing_runs": 0,
+      "total": 9,
+      "by_renderer": [
+        0,
+        0,
+        0
+      ],
+      "robust_positive": false,
+      "source_root_accuracy": 0.24284221402631193,
+      "small_compound": 0.19456028015895527,
+      "large_compound": 0.18966197775124716,
+      "root8": 0.17679658079447721,
+      "leaf": 0.5714285714285714,
+      "minimum_body_rows": 8.0,
+      "donor_parent": 0.1447704081632653,
+      "donor_root": 0.14094213530822955,
+      "observed_active_reuse_updates": 9,
+      "elapsed_worker_seconds": 8269.196012541004
+    },
+    "ordinary": {
+      "passing_runs": 0,
+      "total": 9,
+      "by_renderer": [
+        0,
+        0,
+        0
+      ],
+      "robust_positive": false,
+      "source_root_accuracy": 0.24315376164137387,
+      "small_compound": 0.19244762983991978,
+      "large_compound": 0.1885693767755497,
+      "root8": 0.17755123751822724,
+      "leaf": 0.5714285714285714,
+      "minimum_body_rows": 8.0,
+      "donor_parent": 0.14741136839351127,
+      "donor_root": 0.14627837014200282,
+      "observed_active_reuse_updates": 0,
+      "elapsed_worker_seconds": 8950.789619001
+    },
+    "blocked": {
+      "passing_runs": 0,
+      "total": 9,
+      "by_renderer": [
+        0,
+        0,
+        0
+      ],
+      "robust_positive": false,
+      "source_root_accuracy": 0.24501673587366513,
+      "small_compound": 0.19456028015895527,
+      "large_compound": 0.18966197775124716,
+      "root8": 0.17679658079447721,
+      "leaf": 0.5714285714285714,
+      "minimum_body_rows": 8.0,
+      "donor_parent": 0.1447704081632653,
+      "donor_root": 0.14094213530822955,
+      "observed_active_reuse_updates": 0,
+      "elapsed_worker_seconds": 8682.033669751014
+    }
+  },
+  "paired": {
+    "ordinary": {
+      "pairs": [
+        {
+          "world": 0,
+          "seed": 17,
+          "compound": 0.0007310004299406203,
+          "donor": 0.010413089514651974
+        },
+        {
+          "world": 0,
+          "seed": 29,
+          "compound": -0.024139837513425244,
+          "donor": -0.009445725405546834
+        },
+        {
+          "world": 0,
+          "seed": 43,
+          "compound": 0.003491651143935265,
+          "donor": 0.0017354297488225978
+        },
+        {
+          "world": 1,
+          "seed": 17,
+          "compound": -0.0002941457662209712,
+          "donor": -0.0015432855834641435
+        },
+        {
+          "world": 1,
+          "seed": 29,
+          "compound": -0.0010412533804275148,
+          "donor": 0.0033609898286237616
+        },
+        {
+          "world": 1,
+          "seed": 43,
+          "compound": -0.010822431814435818,
+          "donor": 0.003897562630821555
+        },
+        {
+          "world": 2,
+          "seed": 17,
+          "compound": 0.025566532749220466,
+          "donor": -0.002483565541601257
+        },
+        {
+          "world": 2,
+          "seed": 29,
+          "compound": -0.03226242646733052,
+          "donor": -0.007690365809785438
+        },
+        {
+          "world": 2,
+          "seed": 43,
+          "compound": 0.020932125358187448,
+          "donor": -0.0021253393184196556
+        }
+      ],
+      "median_compound": -0.0002941457662209712,
+      "median_donor": -0.0015432855834641435
+    },
+    "blocked": {
+      "pairs": [
+        {
+          "world": 0,
+          "seed": 17,
+          "compound": 0.0,
+          "donor": 0.0
+        },
+        {
+          "world": 0,
+          "seed": 29,
+          "compound": 0.00032163295055887,
+          "donor": 0.012628368655154348
+        },
+        {
+          "world": 0,
+          "seed": 43,
+          "compound": 0.0030034234639931545,
+          "donor": -0.007672991071428548
+        },
+        {
+          "world": 1,
+          "seed": 17,
+          "compound": 0.0,
+          "donor": 0.0
+        },
+        {
+          "world": 1,
+          "seed": 29,
+          "compound": 0.0,
+          "donor": 0.0
+        },
+        {
+          "world": 1,
+          "seed": 43,
+          "compound": 0.0,
+          "donor": 0.0
+        },
+        {
+          "world": 2,
+          "seed": 17,
+          "compound": 0.0,
+          "donor": 0.0
+        },
+        {
+          "world": 2,
+          "seed": 29,
+          "compound": -0.03622080093859281,
+          "donor": -0.009893891450811099
+        },
+        {
+          "world": 2,
+          "seed": 43,
+          "compound": 0.0,
+          "donor": 0.0
+        }
+      ],
+      "median_compound": 0.0,
+      "median_donor": 0.0
+    }
+  },
+  "incremental_objective_benefit": false,
+  "structural_positive": false,
+  "all_run_gates": [
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 17,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/reuse_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 29,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/reuse_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": true,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 43,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/reuse_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 17,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/reuse_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 29,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/reuse_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 43,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/reuse_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 17,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/reuse_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 29,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/reuse_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 43,
+      "condition": "reuse",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/reuse_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 17,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/ordinary_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 29,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/ordinary_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": true,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 43,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/ordinary_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 17,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/ordinary_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 29,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/ordinary_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 43,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/ordinary_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 17,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/ordinary_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 29,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/ordinary_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 43,
+      "condition": "ordinary",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/ordinary_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 17,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/blocked_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 29,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/blocked_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": true,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 0,
+      "renderer_seed": 911,
+      "seed": 43,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_0/blocked_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 17,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/blocked_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 29,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/blocked_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 1,
+      "renderer_seed": 912,
+      "seed": 43,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_1/blocked_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 17,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/blocked_seed17",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 29,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/blocked_seed29",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    },
+    {
+      "world": 2,
+      "renderer_seed": 913,
+      "seed": 43,
+      "condition": "blocked",
+      "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103/world_2/blocked_seed43",
+      "pass_all": false,
+      "gates": {
+        "semantics": false,
+        "tables": false,
+        "donors": false,
+        "necessity": false,
+        "root_naming": false,
+        "actual_repeated_use": true,
+        "detach_correct": true,
+        "operator_gate": true,
+        "frozen": true
+      }
+    }
+  ],
+  "any_condition_structural_positive": false
+}

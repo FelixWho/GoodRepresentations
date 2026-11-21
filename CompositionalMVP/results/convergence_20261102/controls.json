@@ -1,0 +1,24 @@
+{
+  "lorenz_cross": {
+    "train": {
+      "zero_target_nmse": 1.0,
+      "persistence_nmse": 0.20759658949984214,
+      "direct_linear_nmse": 0.022816090177048522
+    },
+    "val": {
+      "zero_target_nmse": 1.0,
+      "persistence_nmse": 0.20649037808509807,
+      "direct_linear_nmse": 0.022785089783780365
+    },
+    "id": {
+      "zero_target_nmse": 1.0,
+      "persistence_nmse": 0.2105963853614933,
+      "direct_linear_nmse": 0.02321025648848397
+    },
+    "ood": {
+      "zero_target_nmse": 1.0,
+      "persistence_nmse": 0.019868905044852142,
+      "direct_linear_nmse": 0.033511670371590856
+    }
+  }
+}

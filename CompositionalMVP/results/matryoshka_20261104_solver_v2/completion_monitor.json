@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-11-04T19:26:22.620589+00:00",
+  "runner_pid": 65501,
+  "monitor_pid": 65503,
+  "expected_runs": 180,
+  "watched_sha256": {
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/manifest.json": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/matryoshka_report.py": "634efd82b7ba885f60f867a381412406f208bdbac3970e0be433b27ccb08bfec",
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/verify_matryoshka_outputs.py": "e2fcbd8eb516eff6782316b73b62b513987751d5bdd3c332640dc0abd7fcfd86",
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/matryoshka_completion_monitor.py": "98b56d215609c28939d41921ab21a4a79688b51e8f86282c1846f5111e799ef7"
+  },
+  "verification_output": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/matryoshka_postrun_verification_20261104_solver_v2.json",
+  "scope": "Observe file completion, regenerate the frozen report, run independent verification. No training changes or automatic restarts."
+}

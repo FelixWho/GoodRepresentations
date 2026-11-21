@@ -1,5 +1,18 @@
 # GoodRepresentations
 
+## Saved artifacts
+
+The repository retains source code, research notes, reports, figures, configurations,
+and numerical result summaries. On November 21, 2026, generated datasets, model
+checkpoints, and prediction caches were removed to keep the repository pushable.
+The removal inventory is in [ARTIFACT_CLEANUP.json](ARTIFACT_CLEANUP.json).
+Small previously published SIGReg reference arrays and test fixtures are retained.
+
+Historical reports still describe their original runs. Replaying removed
+checkpoints, resuming those runs, or auditing their raw arrays requires regenerating
+the artifacts using the saved source and configurations. Generated binary outputs
+are now ignored by Git; reports and compact metrics remain versionable.
+
 Research for Guarantees of Machine Learning, Fall 2026. The current project asks:
 **Can LeJEPA's random-slice Gaussian regularizer favor a representation that
 suppresses some of the information shared between two views?**
@@ -7,17 +20,39 @@ suppresses some of the information shared between two views?**
 LeJEPA learns a representation by bringing two views of the same object closer
 while encouraging the representations to follow a standard Gaussian. Its
 SIGReg regularizer checks Gaussianity along random one-dimensional directions.
-Here, we study that trade-off in a controlled setting where every input factor
-is known: paired Gaussian data and a fully trainable linear encoder.
+Here, we study that trade-off in controlled settings where every input factor
+is known: paired Gaussian data with linear encoders, and rendered images with
+fully trainable nonlinear convolutional encoders.
+
+**Current proposal: [adaptive sampling that preserves the spectral anti-collapse force](SIGReg/PRECISION_SAMPLING.md).**
+One failure mechanism and one specified algorithm: random compression can remove
+a spectral barrier, while persistent precision sampling targets the full
+spectral gradient. Includes a sharp collapse theorem, a coupled learning-dynamics
+proof in a controlled model, and an explicit prior-art audit.
+
+**Nonlinear theorem: [selective collapse under the actual SIGReg objective](SIGReg/theory/NONLINEAR_SIGREG_COLLAPSE.md).**
+A separate sufficient condition makes every optimum over a broad Lipschitz
+encoder class ignore the weaker factors while remaining nonconstant. This
+extends factor-removal theory beyond linear encoders, with a different weight
+regime and an explicit distinction between intrinsic dimension and covariance rank.
+
+The earlier [nonlinear theory review](SIGReg/THEORY_RESEARCH_DIRECTIONS.md)
+is retained as background. Its folding example is a limitation of geometry-only
+guarantees, not a failure when the erased feature is an intended nuisance.
+
+**New: [nonlinear images and downstream prediction costs](SIGReg/NONLINEAR_AND_DOWNSTREAM.md).**
+The follow-up adds 34 CNN runs and downstream evaluation of 20 saved linear
+encoders. It measures held-out factor-prediction MSE, including whitening,
+larger nonlinear probes, and controlled representation noise.
 
 ## What we found
 
-In this model, the complete random-slice objective can favor selective
+In the linear Gaussian model, the complete random-slice objective can favor selective
 dimensional collapse. A theorem gives sufficient conditions for exact collapse
 at every global optimum. Unrestricted training exhibits selective near-collapse
 across seeds, dimensions, rotations, initializations, and optimizers.
 
-The empirical campaign contains **140 runs and 1,584,000 optimizer steps**.
+The original linear campaign contains **140 runs and 1,584,000 optimizer steps**.
 In the main setting, with dimension $128$ and batch size $32$, ten paired
 seeds give:
 
@@ -44,16 +79,21 @@ Larger batches and stronger regularization restore substantial factor variance.
 See the [empirical report](SIGReg/EMPIRICAL_REPORT.md) for uncertainty, controls,
 and optimization gaps.
 
-These results concern a **linear Gaussian model**. Participation ratio is not
+The original results above concern a **linear Gaussian model**. Participation ratio is not
 algebraic rank, and tiny nonzero singular values alone do not prove information
-loss under a noiseless inverse. Nonlinear image experiments and a novelty claim
-remain open. The theorem's sufficient condition and empirical training results
-are separate forms of evidence.
+loss under a noiseless inverse. The new controlled-image experiments extend the
+empirical evidence; they do not extend the global-minimizer theorem to nonlinear
+networks. Natural-image validation and a novelty claim remain open.
 
 ## Where to start
 
 | If you want to… | Read |
 |---|---|
+| Understand the chosen contribution, algorithm, guarantees, and prior art | [Precision sampling proposal](SIGReg/PRECISION_SAMPLING.md) |
+| Read the nonlinear SIGReg factor-removal theorem and its conditions | [Nonlinear collapse proof](SIGReg/theory/NONLINEAR_SIGREG_COLLAPSE.md) |
+| Read the failure modes in plain language, with proofs in the same file | [Failure modes and proofs](SIGReg/FAILURE_MODES.md) |
+| Read the earlier nonlinear counterexamples and their limits | [Nonlinear theory background](SIGReg/THEORY_RESEARCH_DIRECTIONS.md) |
+| See nonlinear CNN experiments and measured prediction costs | [New research update](SIGReg/NONLINEAR_AND_DOWNSTREAM.md) |
 | Understand the background papers in plain language | [Paper guide](papers/README.md) |
 | Identify a number, axis, or error bar | [Metric guide](SIGReg/docs/METRICS.md) |
 | Understand the model, objective, and terminology | [Model guide](SIGReg/docs/MODEL.md) |
@@ -91,6 +131,7 @@ papers/
 SIGReg/
   README.md              Code map and experiment workflow
   EMPIRICAL_REPORT.md    Main results, generated from saved runs
+  NONLINEAR_AND_DOWNSTREAM.md  CNN evidence and downstream prediction costs
   docs/                  Metrics, model, theory, reproduction, initial experiments
   theory/main.tex        Formal theorem and proof
   objective.py           Expected objective and deterministic benchmarks

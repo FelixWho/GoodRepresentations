@@ -1,0 +1,4394 @@
+{
+  "actual_support_query_meta_objective_ranking": {
+    "4": {
+      "full_table_fit_bank_comparison": {
+        "bank": [
+          6,
+          8
+        ],
+        "mean_query_brier": 0.17163110422740524,
+        "mean_query_brier_exact": "1883823/10976000",
+        "mean_uniform_function_query_error": 0.35204931972789116,
+        "mean_uniform_function_query_error_exact": "41401/117600",
+        "rank_with_ties": 1
+      },
+      "full_table_fit_bank_is_unique_meta_minimizer": true,
+      "minimizing_banks": [
+        [
+          6,
+          8
+        ]
+      ],
+      "minimum_mean_query_brier": 0.17163110422740524,
+      "minimum_mean_query_brier_exact": "1883823/10976000",
+      "number_of_task_support_splits_per_bank": 140,
+      "objective": "Mean query Brier loss after support-only ERM and uniform posterior over distinct tied functions; average every support-index subset and both training tasks.",
+      "ranking_all_136_banks": [
+        {
+          "bank": [
+            6,
+            8
+          ],
+          "mean_query_brier": 0.17163110422740524,
+          "mean_query_brier_exact": "1883823/10976000",
+          "mean_uniform_function_query_error": 0.35204931972789116,
+          "mean_uniform_function_query_error_exact": "41401/117600",
+          "rank_with_ties": 1
+        },
+        {
+          "bank": [
+            8,
+            14
+          ],
+          "mean_query_brier": 0.29058362015441097,
+          "mean_query_brier_exact": "86115037/296352000",
+          "mean_uniform_function_query_error": 0.4217545351473923,
+          "mean_uniform_function_query_error_exact": "29759/70560",
+          "rank_with_ties": 2
+        },
+        {
+          "bank": [
+            7,
+            9
+          ],
+          "mean_query_brier": 0.2931405423280423,
+          "mean_query_brier_exact": "886457/3024000",
+          "mean_uniform_function_query_error": 0.4521825396825397,
+          "mean_uniform_function_query_error_exact": "2279/5040",
+          "rank_with_ties": 3
+        },
+        {
+          "bank": [
+            2,
+            9
+          ],
+          "mean_query_brier": 0.33005783747245077,
+          "mean_query_brier_exact": "205147095059/621548928000",
+          "mean_uniform_function_query_error": 0.49232593299557587,
+          "mean_uniform_function_query_error_exact": "11039129/22422400",
+          "rank_with_ties": 4
+        },
+        {
+          "bank": [
+            4,
+            9
+          ],
+          "mean_query_brier": 0.33005783747245077,
+          "mean_query_brier_exact": "205147095059/621548928000",
+          "mean_uniform_function_query_error": 0.49232593299557587,
+          "mean_uniform_function_query_error_exact": "11039129/22422400",
+          "rank_with_ties": 4
+        },
+        {
+          "bank": [
+            2,
+            8
+          ],
+          "mean_query_brier": 0.3316009984900945,
+          "mean_query_brier_exact": "24911601943/75125232000",
+          "mean_uniform_function_query_error": 0.45925300889586607,
+          "mean_uniform_function_query_error_exact": "351053/764400",
+          "rank_with_ties": 6
+        },
+        {
+          "bank": [
+            4,
+            8
+          ],
+          "mean_query_brier": 0.3316009984900945,
+          "mean_query_brier_exact": "24911601943/75125232000",
+          "mean_uniform_function_query_error": 0.45925300889586607,
+          "mean_uniform_function_query_error_exact": "351053/764400",
+          "rank_with_ties": 6
+        },
+        {
+          "bank": [
+            0,
+            14
+          ],
+          "mean_query_brier": 0.38361656746031747,
+          "mean_query_brier_exact": "773371/2016000",
+          "mean_uniform_function_query_error": 0.4757440476190476,
+          "mean_uniform_function_query_error_exact": "3197/6720",
+          "rank_with_ties": 8
+        },
+        {
+          "bank": [
+            10,
+            14
+          ],
+          "mean_query_brier": 0.38361656746031747,
+          "mean_query_brier_exact": "773371/2016000",
+          "mean_uniform_function_query_error": 0.4757440476190476,
+          "mean_uniform_function_query_error_exact": "3197/6720",
+          "rank_with_ties": 8
+        },
+        {
+          "bank": [
+            12,
+            14
+          ],
+          "mean_query_brier": 0.38361656746031747,
+          "mean_query_brier_exact": "773371/2016000",
+          "mean_uniform_function_query_error": 0.4757440476190476,
+          "mean_uniform_function_query_error_exact": "3197/6720",
+          "rank_with_ties": 8
+        },
+        {
+          "bank": [
+            14,
+            14
+          ],
+          "mean_query_brier": 0.38361656746031747,
+          "mean_query_brier_exact": "773371/2016000",
+          "mean_uniform_function_query_error": 0.4757440476190476,
+          "mean_uniform_function_query_error_exact": "3197/6720",
+          "rank_with_ties": 8
+        },
+        {
+          "bank": [
+            14,
+            15
+          ],
+          "mean_query_brier": 0.38361656746031747,
+          "mean_query_brier_exact": "773371/2016000",
+          "mean_uniform_function_query_error": 0.4757440476190476,
+          "mean_uniform_function_query_error_exact": "3197/6720",
+          "rank_with_ties": 8
+        },
+        {
+          "bank": [
+            7,
+            8
+          ],
+          "mean_query_brier": 0.38568261335618903,
+          "mean_query_brier_exact": "685786883/1778112000",
+          "mean_uniform_function_query_error": 0.510907029478458,
+          "mean_uniform_function_query_error_exact": "22531/44100",
+          "rank_with_ties": 13
+        },
+        {
+          "bank": [
+            9,
+            14
+          ],
+          "mean_query_brier": 0.4040322420634921,
+          "mean_query_brier_exact": "814529/2016000",
+          "mean_uniform_function_query_error": 0.5457142857142857,
+          "mean_uniform_function_query_error_exact": "191/350",
+          "rank_with_ties": 14
+        },
+        {
+          "bank": [
+            0,
+            0
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            0,
+            10
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            0,
+            12
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            0,
+            15
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            10,
+            10
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            10,
+            12
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            10,
+            15
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            12,
+            12
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            12,
+            15
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            15,
+            15
+          ],
+          "mean_query_brier": 0.4100347222222222,
+          "mean_query_brier_exact": "11809/28800",
+          "mean_uniform_function_query_error": 0.4828571428571429,
+          "mean_uniform_function_query_error_exact": "169/350",
+          "rank_with_ties": 15
+        },
+        {
+          "bank": [
+            6,
+            14
+          ],
+          "mean_query_brier": 0.4106839096699894,
+          "mean_query_brier_exact": "27424643549/66777984000",
+          "mean_uniform_function_query_error": 0.5267639652014652,
+          "mean_uniform_function_query_error_exact": "460181/873600",
+          "rank_with_ties": 25
+        },
+        {
+          "bank": [
+            1,
+            7
+          ],
+          "mean_query_brier": 0.42337978823643346,
+          "mean_query_brier_exact": "182181637049/430303104000",
+          "mean_uniform_function_query_error": 0.5423442975675119,
+          "mean_uniform_function_query_error_exact": "8418919/15523200",
+          "rank_with_ties": 26
+        },
+        {
+          "bank": [
+            10,
+            11
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            10,
+            13
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            11,
+            11
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            11,
+            12
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            11,
+            13
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            11,
+            15
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            12,
+            13
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            13,
+            13
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            13,
+            15
+          ],
+          "mean_query_brier": 0.42371028034229563,
+          "mean_query_brier_exact": "125567389/296352000",
+          "mean_uniform_function_query_error": 0.5378968253968254,
+          "mean_uniform_function_query_error_exact": "2711/5040",
+          "rank_with_ties": 27
+        },
+        {
+          "bank": [
+            1,
+            3
+          ],
+          "mean_query_brier": 0.4245441771946874,
+          "mean_query_brier_exact": "10484543/24696000",
+          "mean_uniform_function_query_error": 0.5372534013605442,
+          "mean_uniform_function_query_error_exact": "63181/117600",
+          "rank_with_ties": 36
+        },
+        {
+          "bank": [
+            1,
+            5
+          ],
+          "mean_query_brier": 0.4245441771946874,
+          "mean_query_brier_exact": "10484543/24696000",
+          "mean_uniform_function_query_error": 0.5372534013605442,
+          "mean_uniform_function_query_error_exact": "63181/117600",
+          "rank_with_ties": 36
+        },
+        {
+          "bank": [
+            0,
+            1
+          ],
+          "mean_query_brier": 0.4259723661951553,
+          "mean_query_brier_exact": "47339161/111132000",
+          "mean_uniform_function_query_error": 0.5398937074829931,
+          "mean_uniform_function_query_error_exact": "126983/235200",
+          "rank_with_ties": 38
+        },
+        {
+          "bank": [
+            1,
+            1
+          ],
+          "mean_query_brier": 0.4259723661951553,
+          "mean_query_brier_exact": "47339161/111132000",
+          "mean_uniform_function_query_error": 0.5398937074829931,
+          "mean_uniform_function_query_error_exact": "126983/235200",
+          "rank_with_ties": 38
+        },
+        {
+          "bank": [
+            1,
+            10
+          ],
+          "mean_query_brier": 0.4259723661951553,
+          "mean_query_brier_exact": "47339161/111132000",
+          "mean_uniform_function_query_error": 0.5398937074829931,
+          "mean_uniform_function_query_error_exact": "126983/235200",
+          "rank_with_ties": 38
+        },
+        {
+          "bank": [
+            1,
+            12
+          ],
+          "mean_query_brier": 0.4259723661951553,
+          "mean_query_brier_exact": "47339161/111132000",
+          "mean_uniform_function_query_error": 0.5398937074829931,
+          "mean_uniform_function_query_error_exact": "126983/235200",
+          "rank_with_ties": 38
+        },
+        {
+          "bank": [
+            1,
+            15
+          ],
+          "mean_query_brier": 0.4259723661951553,
+          "mean_query_brier_exact": "47339161/111132000",
+          "mean_uniform_function_query_error": 0.5398937074829931,
+          "mean_uniform_function_query_error_exact": "126983/235200",
+          "rank_with_ties": 38
+        },
+        {
+          "bank": [
+            0,
+            6
+          ],
+          "mean_query_brier": 0.4281367832847425,
+          "mean_query_brier_exact": "1762211/4116000",
+          "mean_uniform_function_query_error": 0.5018622448979592,
+          "mean_uniform_function_query_error_exact": "19673/39200",
+          "rank_with_ties": 43
+        },
+        {
+          "bank": [
+            6,
+            6
+          ],
+          "mean_query_brier": 0.4281367832847425,
+          "mean_query_brier_exact": "1762211/4116000",
+          "mean_uniform_function_query_error": 0.5018622448979592,
+          "mean_uniform_function_query_error_exact": "19673/39200",
+          "rank_with_ties": 43
+        },
+        {
+          "bank": [
+            6,
+            10
+          ],
+          "mean_query_brier": 0.4281367832847425,
+          "mean_query_brier_exact": "1762211/4116000",
+          "mean_uniform_function_query_error": 0.5018622448979592,
+          "mean_uniform_function_query_error_exact": "19673/39200",
+          "rank_with_ties": 43
+        },
+        {
+          "bank": [
+            6,
+            12
+          ],
+          "mean_query_brier": 0.4281367832847425,
+          "mean_query_brier_exact": "1762211/4116000",
+          "mean_uniform_function_query_error": 0.5018622448979592,
+          "mean_uniform_function_query_error_exact": "19673/39200",
+          "rank_with_ties": 43
+        },
+        {
+          "bank": [
+            0,
+            8
+          ],
+          "mean_query_brier": 0.42829297254616133,
+          "mean_query_brier_exact": "14102831/32928000",
+          "mean_uniform_function_query_error": 0.4984906462585034,
+          "mean_uniform_function_query_error_exact": "23449/47040",
+          "rank_with_ties": 47
+        },
+        {
+          "bank": [
+            8,
+            8
+          ],
+          "mean_query_brier": 0.42829297254616133,
+          "mean_query_brier_exact": "14102831/32928000",
+          "mean_uniform_function_query_error": 0.4984906462585034,
+          "mean_uniform_function_query_error_exact": "23449/47040",
+          "rank_with_ties": 47
+        },
+        {
+          "bank": [
+            8,
+            10
+          ],
+          "mean_query_brier": 0.42829297254616133,
+          "mean_query_brier_exact": "14102831/32928000",
+          "mean_uniform_function_query_error": 0.4984906462585034,
+          "mean_uniform_function_query_error_exact": "23449/47040",
+          "rank_with_ties": 47
+        },
+        {
+          "bank": [
+            8,
+            12
+          ],
+          "mean_query_brier": 0.42829297254616133,
+          "mean_query_brier_exact": "14102831/32928000",
+          "mean_uniform_function_query_error": 0.4984906462585034,
+          "mean_uniform_function_query_error_exact": "23449/47040",
+          "rank_with_ties": 47
+        },
+        {
+          "bank": [
+            8,
+            15
+          ],
+          "mean_query_brier": 0.42829297254616133,
+          "mean_query_brier_exact": "14102831/32928000",
+          "mean_uniform_function_query_error": 0.4984906462585034,
+          "mean_uniform_function_query_error_exact": "23449/47040",
+          "rank_with_ties": 47
+        },
+        {
+          "bank": [
+            11,
+            14
+          ],
+          "mean_query_brier": 0.43728897981306736,
+          "mean_query_brier_exact": "21900957373/50083488000",
+          "mean_uniform_function_query_error": 0.5636364032792605,
+          "mean_uniform_function_query_error_exact": "1292531/2293200",
+          "rank_with_ties": 52
+        },
+        {
+          "bank": [
+            13,
+            14
+          ],
+          "mean_query_brier": 0.43728897981306736,
+          "mean_query_brier_exact": "21900957373/50083488000",
+          "mean_uniform_function_query_error": 0.5636364032792605,
+          "mean_uniform_function_query_error_exact": "1292531/2293200",
+          "rank_with_ties": 52
+        },
+        {
+          "bank": [
+            8,
+            11
+          ],
+          "mean_query_brier": 0.44026455927215435,
+          "mean_query_brier_exact": "5262422401/11952864000",
+          "mean_uniform_function_query_error": 0.5593141877963307,
+          "mean_uniform_function_query_error_exact": "4341173/7761600",
+          "rank_with_ties": 54
+        },
+        {
+          "bank": [
+            8,
+            13
+          ],
+          "mean_query_brier": 0.44026455927215435,
+          "mean_query_brier_exact": "5262422401/11952864000",
+          "mean_uniform_function_query_error": 0.5593141877963307,
+          "mean_uniform_function_query_error_exact": "4341173/7761600",
+          "rank_with_ties": 54
+        },
+        {
+          "bank": [
+            1,
+            14
+          ],
+          "mean_query_brier": 0.44406855410459695,
+          "mean_query_brier_exact": "9554203861/21515155200",
+          "mean_uniform_function_query_error": 0.5681367243867244,
+          "mean_uniform_function_query_error_exact": "12599/22176",
+          "rank_with_ties": 56
+        },
+        {
+          "bank": [
+            2,
+            6
+          ],
+          "mean_query_brier": 0.4449910568063204,
+          "mean_query_brier_exact": "395621969/889056000",
+          "mean_uniform_function_query_error": 0.5578528911564626,
+          "mean_uniform_function_query_error_exact": "131207/235200",
+          "rank_with_ties": 57
+        },
+        {
+          "bank": [
+            4,
+            6
+          ],
+          "mean_query_brier": 0.4449910568063204,
+          "mean_query_brier_exact": "395621969/889056000",
+          "mean_uniform_function_query_error": 0.5578528911564626,
+          "mean_uniform_function_query_error_exact": "131207/235200",
+          "rank_with_ties": 57
+        },
+        {
+          "bank": [
+            0,
+            2
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            0,
+            4
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            2,
+            2
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            2,
+            4
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            2,
+            10
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            2,
+            12
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            4,
+            4
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            4,
+            10
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            4,
+            12
+          ],
+          "mean_query_brier": 0.4465855705377389,
+          "mean_query_brier_exact": "44115509/98784000",
+          "mean_uniform_function_query_error": 0.5451856575963718,
+          "mean_uniform_function_query_error_exact": "384683/705600",
+          "rank_with_ties": 59
+        },
+        {
+          "bank": [
+            9,
+            9
+          ],
+          "mean_query_brier": 0.44938755264010366,
+          "mean_query_brier_exact": "443923/987840",
+          "mean_uniform_function_query_error": 0.5296683673469388,
+          "mean_uniform_function_query_error_exact": "20763/39200",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            9,
+            10
+          ],
+          "mean_query_brier": 0.44938755264010366,
+          "mean_query_brier_exact": "443923/987840",
+          "mean_uniform_function_query_error": 0.5296683673469388,
+          "mean_uniform_function_query_error_exact": "20763/39200",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            9,
+            12
+          ],
+          "mean_query_brier": 0.44938755264010366,
+          "mean_query_brier_exact": "443923/987840",
+          "mean_uniform_function_query_error": 0.5296683673469388,
+          "mean_uniform_function_query_error_exact": "20763/39200",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            9,
+            15
+          ],
+          "mean_query_brier": 0.44938755264010366,
+          "mean_query_brier_exact": "443923/987840",
+          "mean_uniform_function_query_error": 0.5296683673469388,
+          "mean_uniform_function_query_error_exact": "20763/39200",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            1,
+            8
+          ],
+          "mean_query_brier": 0.44965820347649643,
+          "mean_query_brier_exact": "319817059/711244800",
+          "mean_uniform_function_query_error": 0.5598490646258504,
+          "mean_uniform_function_query_error_exact": "263353/470400",
+          "rank_with_ties": 72
+        },
+        {
+          "bank": [
+            1,
+            2
+          ],
+          "mean_query_brier": 0.4497964349747366,
+          "mean_query_brier_exact": "15018249569/33388992000",
+          "mean_uniform_function_query_error": 0.5755891330891331,
+          "mean_uniform_function_query_error_exact": "188563/327600",
+          "rank_with_ties": 73
+        },
+        {
+          "bank": [
+            1,
+            4
+          ],
+          "mean_query_brier": 0.4497964349747366,
+          "mean_query_brier_exact": "15018249569/33388992000",
+          "mean_uniform_function_query_error": 0.5755891330891331,
+          "mean_uniform_function_query_error_exact": "188563/327600",
+          "rank_with_ties": 73
+        },
+        {
+          "bank": [
+            9,
+            11
+          ],
+          "mean_query_brier": 0.4505519174270237,
+          "mean_query_brier_exact": "801131771/1778112000",
+          "mean_uniform_function_query_error": 0.5774418934240363,
+          "mean_uniform_function_query_error_exact": "407443/705600",
+          "rank_with_ties": 75
+        },
+        {
+          "bank": [
+            9,
+            13
+          ],
+          "mean_query_brier": 0.4505519174270237,
+          "mean_query_brier_exact": "801131771/1778112000",
+          "mean_uniform_function_query_error": 0.5774418934240363,
+          "mean_uniform_function_query_error_exact": "407443/705600",
+          "rank_with_ties": 75
+        },
+        {
+          "bank": [
+            2,
+            15
+          ],
+          "mean_query_brier": 0.4541492448169744,
+          "mean_query_brier_exact": "44862679/98784000",
+          "mean_uniform_function_query_error": 0.5585870181405895,
+          "mean_uniform_function_query_error_exact": "394139/705600",
+          "rank_with_ties": 77
+        },
+        {
+          "bank": [
+            4,
+            15
+          ],
+          "mean_query_brier": 0.4541492448169744,
+          "mean_query_brier_exact": "44862679/98784000",
+          "mean_uniform_function_query_error": 0.5585870181405895,
+          "mean_uniform_function_query_error_exact": "394139/705600",
+          "rank_with_ties": 77
+        },
+        {
+          "bank": [
+            3,
+            8
+          ],
+          "mean_query_brier": 0.45422087585034016,
+          "mean_query_brier_exact": "427331/940800",
+          "mean_uniform_function_query_error": 0.562062074829932,
+          "mean_uniform_function_query_error_exact": "132197/235200",
+          "rank_with_ties": 79
+        },
+        {
+          "bank": [
+            5,
+            8
+          ],
+          "mean_query_brier": 0.45422087585034016,
+          "mean_query_brier_exact": "427331/940800",
+          "mean_uniform_function_query_error": 0.562062074829932,
+          "mean_uniform_function_query_error_exact": "132197/235200",
+          "rank_with_ties": 79
+        },
+        {
+          "bank": [
+            3,
+            11
+          ],
+          "mean_query_brier": 0.45890014415513025,
+          "mean_query_brier_exact": "8227756519/17929296000",
+          "mean_uniform_function_query_error": 0.5704993815708101,
+          "mean_uniform_function_query_error_exact": "368999/646800",
+          "rank_with_ties": 81
+        },
+        {
+          "bank": [
+            3,
+            13
+          ],
+          "mean_query_brier": 0.45890014415513025,
+          "mean_query_brier_exact": "8227756519/17929296000",
+          "mean_uniform_function_query_error": 0.5704993815708101,
+          "mean_uniform_function_query_error_exact": "368999/646800",
+          "rank_with_ties": 81
+        },
+        {
+          "bank": [
+            5,
+            11
+          ],
+          "mean_query_brier": 0.45890014415513025,
+          "mean_query_brier_exact": "8227756519/17929296000",
+          "mean_uniform_function_query_error": 0.5704993815708101,
+          "mean_uniform_function_query_error_exact": "368999/646800",
+          "rank_with_ties": 81
+        },
+        {
+          "bank": [
+            5,
+            13
+          ],
+          "mean_query_brier": 0.45890014415513025,
+          "mean_query_brier_exact": "8227756519/17929296000",
+          "mean_uniform_function_query_error": 0.5704993815708101,
+          "mean_uniform_function_query_error_exact": "368999/646800",
+          "rank_with_ties": 81
+        },
+        {
+          "bank": [
+            2,
+            11
+          ],
+          "mean_query_brier": 0.45933412068124424,
+          "mean_query_brier_exact": "256110007/557568000",
+          "mean_uniform_function_query_error": 0.5913031834237191,
+          "mean_uniform_function_query_error_exact": "26516873/44844800",
+          "rank_with_ties": 85
+        },
+        {
+          "bank": [
+            2,
+            13
+          ],
+          "mean_query_brier": 0.45933412068124424,
+          "mean_query_brier_exact": "256110007/557568000",
+          "mean_uniform_function_query_error": 0.5913031834237191,
+          "mean_uniform_function_query_error_exact": "26516873/44844800",
+          "rank_with_ties": 85
+        },
+        {
+          "bank": [
+            4,
+            11
+          ],
+          "mean_query_brier": 0.45933412068124424,
+          "mean_query_brier_exact": "256110007/557568000",
+          "mean_uniform_function_query_error": 0.5913031834237191,
+          "mean_uniform_function_query_error_exact": "26516873/44844800",
+          "rank_with_ties": 85
+        },
+        {
+          "bank": [
+            4,
+            13
+          ],
+          "mean_query_brier": 0.45933412068124424,
+          "mean_query_brier_exact": "256110007/557568000",
+          "mean_uniform_function_query_error": 0.5913031834237191,
+          "mean_uniform_function_query_error_exact": "26516873/44844800",
+          "rank_with_ties": 85
+        },
+        {
+          "bank": [
+            3,
+            14
+          ],
+          "mean_query_brier": 0.4596090538728719,
+          "mean_query_brier_exact": "408618187/889056000",
+          "mean_uniform_function_query_error": 0.5765405328798185,
+          "mean_uniform_function_query_error_exact": "406807/705600",
+          "rank_with_ties": 89
+        },
+        {
+          "bank": [
+            5,
+            14
+          ],
+          "mean_query_brier": 0.4596090538728719,
+          "mean_query_brier_exact": "408618187/889056000",
+          "mean_uniform_function_query_error": 0.5765405328798185,
+          "mean_uniform_function_query_error_exact": "406807/705600",
+          "rank_with_ties": 89
+        },
+        {
+          "bank": [
+            0,
+            11
+          ],
+          "mean_query_brier": 0.45977961677218115,
+          "mean_query_brier_exact": "7327577639/15937152000",
+          "mean_uniform_function_query_error": 0.5729473948670377,
+          "mean_uniform_function_query_error_exact": "2964659/5174400",
+          "rank_with_ties": 91
+        },
+        {
+          "bank": [
+            0,
+            13
+          ],
+          "mean_query_brier": 0.45977961677218115,
+          "mean_query_brier_exact": "7327577639/15937152000",
+          "mean_uniform_function_query_error": 0.5729473948670377,
+          "mean_uniform_function_query_error_exact": "2964659/5174400",
+          "rank_with_ties": 91
+        },
+        {
+          "bank": [
+            1,
+            9
+          ],
+          "mean_query_brier": 0.46025877364249185,
+          "mean_query_brier_exact": "3347058164113/7272122457600",
+          "mean_uniform_function_query_error": 0.5635733809840953,
+          "mean_uniform_function_query_error_exact": "11373001/20180160",
+          "rank_with_ties": 93
+        },
+        {
+          "bank": [
+            2,
+            14
+          ],
+          "mean_query_brier": 0.4617910959889279,
+          "mean_query_brier_exact": "2098875874913/4545076536000",
+          "mean_uniform_function_query_error": 0.567791761809619,
+          "mean_uniform_function_query_error_exact": "6365627/11211200",
+          "rank_with_ties": 94
+        },
+        {
+          "bank": [
+            4,
+            14
+          ],
+          "mean_query_brier": 0.4617910959889279,
+          "mean_query_brier_exact": "2098875874913/4545076536000",
+          "mean_uniform_function_query_error": 0.567791761809619,
+          "mean_uniform_function_query_error_exact": "6365627/11211200",
+          "rank_with_ties": 94
+        },
+        {
+          "bank": [
+            7,
+            11
+          ],
+          "mean_query_brier": 0.46202748700313634,
+          "mean_query_brier_exact": "1538425121/3329726400",
+          "mean_uniform_function_query_error": 0.5795078631685775,
+          "mean_uniform_function_query_error_exact": "58472807/100900800",
+          "rank_with_ties": 96
+        },
+        {
+          "bank": [
+            7,
+            13
+          ],
+          "mean_query_brier": 0.46202748700313634,
+          "mean_query_brier_exact": "1538425121/3329726400",
+          "mean_uniform_function_query_error": 0.5795078631685775,
+          "mean_uniform_function_query_error_exact": "58472807/100900800",
+          "rank_with_ties": 96
+        },
+        {
+          "bank": [
+            0,
+            3
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            0,
+            5
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            3,
+            3
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            3,
+            5
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            3,
+            10
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            3,
+            12
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            3,
+            15
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            5,
+            5
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            5,
+            10
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            5,
+            12
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            5,
+            15
+          ],
+          "mean_query_brier": 0.4623511904761905,
+          "mean_query_brier_exact": "3107/6720",
+          "mean_uniform_function_query_error": 0.5511904761904762,
+          "mean_uniform_function_query_error_exact": "463/840",
+          "rank_with_ties": 98
+        },
+        {
+          "bank": [
+            6,
+            15
+          ],
+          "mean_query_brier": 0.46401316002591514,
+          "mean_query_brier_exact": "11459269/24696000",
+          "mean_uniform_function_query_error": 0.536530612244898,
+          "mean_uniform_function_query_error_exact": "2629/4900",
+          "rank_with_ties": 109
+        },
+        {
+          "bank": [
+            1,
+            6
+          ],
+          "mean_query_brier": 0.4679328167399204,
+          "mean_query_brier_exact": "5858926903/12520872000",
+          "mean_uniform_function_query_error": 0.5896980202337345,
+          "mean_uniform_function_query_error_exact": "2704591/4586400",
+          "rank_with_ties": 110
+        },
+        {
+          "bank": [
+            8,
+            9
+          ],
+          "mean_query_brier": 0.4741357123171336,
+          "mean_query_brier_exact": "957770267081/2020034016000",
+          "mean_uniform_function_query_error": 0.5705000654107797,
+          "mean_uniform_function_query_error_exact": "1744361/3057600",
+          "rank_with_ties": 111
+        },
+        {
+          "bank": [
+            2,
+            3
+          ],
+          "mean_query_brier": 0.4796239971743267,
+          "mean_query_brier_exact": "18762154067/39118464000",
+          "mean_uniform_function_query_error": 0.5868094851576995,
+          "mean_uniform_function_query_error_exact": "1012129/1724800",
+          "rank_with_ties": 112
+        },
+        {
+          "bank": [
+            2,
+            5
+          ],
+          "mean_query_brier": 0.4796239971743267,
+          "mean_query_brier_exact": "18762154067/39118464000",
+          "mean_uniform_function_query_error": 0.5868094851576995,
+          "mean_uniform_function_query_error_exact": "1012129/1724800",
+          "rank_with_ties": 112
+        },
+        {
+          "bank": [
+            3,
+            4
+          ],
+          "mean_query_brier": 0.4796239971743267,
+          "mean_query_brier_exact": "18762154067/39118464000",
+          "mean_uniform_function_query_error": 0.5868094851576995,
+          "mean_uniform_function_query_error_exact": "1012129/1724800",
+          "rank_with_ties": 112
+        },
+        {
+          "bank": [
+            4,
+            5
+          ],
+          "mean_query_brier": 0.4796239971743267,
+          "mean_query_brier_exact": "18762154067/39118464000",
+          "mean_uniform_function_query_error": 0.5868094851576995,
+          "mean_uniform_function_query_error_exact": "1012129/1724800",
+          "rank_with_ties": 112
+        },
+        {
+          "bank": [
+            7,
+            14
+          ],
+          "mean_query_brier": 0.4814146749473599,
+          "mean_query_brier_exact": "190224269/395136000",
+          "mean_uniform_function_query_error": 0.5908056972789115,
+          "mean_uniform_function_query_error_exact": "55583/94080",
+          "rank_with_ties": 116
+        },
+        {
+          "bank": [
+            1,
+            11
+          ],
+          "mean_query_brier": 0.48227192817479764,
+          "mean_query_brier_exact": "7793645599/16160272128",
+          "mean_uniform_function_query_error": 0.5925444049997621,
+          "mean_uniform_function_query_error_exact": "39858803/67267200",
+          "rank_with_ties": 117
+        },
+        {
+          "bank": [
+            1,
+            13
+          ],
+          "mean_query_brier": 0.48227192817479764,
+          "mean_query_brier_exact": "7793645599/16160272128",
+          "mean_uniform_function_query_error": 0.5925444049997621,
+          "mean_uniform_function_query_error_exact": "39858803/67267200",
+          "rank_with_ties": 117
+        },
+        {
+          "bank": [
+            6,
+            11
+          ],
+          "mean_query_brier": 0.48733824081901006,
+          "mean_query_brier_exact": "20754761/42588000",
+          "mean_uniform_function_query_error": 0.5957142857142858,
+          "mean_uniform_function_query_error_exact": "417/700",
+          "rank_with_ties": 119
+        },
+        {
+          "bank": [
+            6,
+            13
+          ],
+          "mean_query_brier": 0.48733824081901006,
+          "mean_query_brier_exact": "20754761/42588000",
+          "mean_uniform_function_query_error": 0.5957142857142858,
+          "mean_uniform_function_query_error_exact": "417/700",
+          "rank_with_ties": 119
+        },
+        {
+          "bank": [
+            0,
+            9
+          ],
+          "mean_query_brier": 0.4889871031746032,
+          "mean_query_brier_exact": "492899/1008000",
+          "mean_uniform_function_query_error": 0.585952380952381,
+          "mean_uniform_function_query_error_exact": "2461/4200",
+          "rank_with_ties": 121
+        },
+        {
+          "bank": [
+            3,
+            6
+          ],
+          "mean_query_brier": 0.4903790087463557,
+          "mean_query_brier_exact": "841/1715",
+          "mean_uniform_function_query_error": 0.5612244897959183,
+          "mean_uniform_function_query_error_exact": "55/98",
+          "rank_with_ties": 122
+        },
+        {
+          "bank": [
+            3,
+            9
+          ],
+          "mean_query_brier": 0.4903790087463557,
+          "mean_query_brier_exact": "841/1715",
+          "mean_uniform_function_query_error": 0.5612244897959183,
+          "mean_uniform_function_query_error_exact": "55/98",
+          "rank_with_ties": 122
+        },
+        {
+          "bank": [
+            5,
+            6
+          ],
+          "mean_query_brier": 0.4903790087463557,
+          "mean_query_brier_exact": "841/1715",
+          "mean_uniform_function_query_error": 0.5612244897959183,
+          "mean_uniform_function_query_error_exact": "55/98",
+          "rank_with_ties": 122
+        },
+        {
+          "bank": [
+            5,
+            9
+          ],
+          "mean_query_brier": 0.4903790087463557,
+          "mean_query_brier_exact": "841/1715",
+          "mean_uniform_function_query_error": 0.5612244897959183,
+          "mean_uniform_function_query_error_exact": "55/98",
+          "rank_with_ties": 122
+        },
+        {
+          "bank": [
+            2,
+            7
+          ],
+          "mean_query_brier": 0.5055486666556791,
+          "mean_query_brier_exact": "14502610699/28686873600",
+          "mean_uniform_function_query_error": 0.6094597119150691,
+          "mean_uniform_function_query_error_exact": "1892153/3104640",
+          "rank_with_ties": 126
+        },
+        {
+          "bank": [
+            4,
+            7
+          ],
+          "mean_query_brier": 0.5055486666556791,
+          "mean_query_brier_exact": "14502610699/28686873600",
+          "mean_uniform_function_query_error": 0.6094597119150691,
+          "mean_uniform_function_query_error_exact": "1892153/3104640",
+          "rank_with_ties": 126
+        },
+        {
+          "bank": [
+            6,
+            9
+          ],
+          "mean_query_brier": 0.5071428571428571,
+          "mean_query_brier_exact": "71/140",
+          "mean_uniform_function_query_error": 0.5571428571428572,
+          "mean_uniform_function_query_error_exact": "39/70",
+          "rank_with_ties": 128
+        },
+        {
+          "bank": [
+            0,
+            7
+          ],
+          "mean_query_brier": 0.5190714285714285,
+          "mean_query_brier_exact": "7267/14000",
+          "mean_uniform_function_query_error": 0.6108333333333333,
+          "mean_uniform_function_query_error_exact": "733/1200",
+          "rank_with_ties": 129
+        },
+        {
+          "bank": [
+            7,
+            7
+          ],
+          "mean_query_brier": 0.5190714285714285,
+          "mean_query_brier_exact": "7267/14000",
+          "mean_uniform_function_query_error": 0.6108333333333333,
+          "mean_uniform_function_query_error_exact": "733/1200",
+          "rank_with_ties": 129
+        },
+        {
+          "bank": [
+            7,
+            10
+          ],
+          "mean_query_brier": 0.5190714285714285,
+          "mean_query_brier_exact": "7267/14000",
+          "mean_uniform_function_query_error": 0.6108333333333333,
+          "mean_uniform_function_query_error_exact": "733/1200",
+          "rank_with_ties": 129
+        },
+        {
+          "bank": [
+            7,
+            12
+          ],
+          "mean_query_brier": 0.5190714285714285,
+          "mean_query_brier_exact": "7267/14000",
+          "mean_uniform_function_query_error": 0.6108333333333333,
+          "mean_uniform_function_query_error_exact": "733/1200",
+          "rank_with_ties": 129
+        },
+        {
+          "bank": [
+            7,
+            15
+          ],
+          "mean_query_brier": 0.5190714285714285,
+          "mean_query_brier_exact": "7267/14000",
+          "mean_uniform_function_query_error": 0.6108333333333333,
+          "mean_uniform_function_query_error_exact": "733/1200",
+          "rank_with_ties": 129
+        },
+        {
+          "bank": [
+            3,
+            7
+          ],
+          "mean_query_brier": 0.5218846169420149,
+          "mean_query_brier_exact": "1031077/1975680",
+          "mean_uniform_function_query_error": 0.6111054421768708,
+          "mean_uniform_function_query_error_exact": "35933/58800",
+          "rank_with_ties": 134
+        },
+        {
+          "bank": [
+            5,
+            7
+          ],
+          "mean_query_brier": 0.5218846169420149,
+          "mean_query_brier_exact": "1031077/1975680",
+          "mean_uniform_function_query_error": 0.6111054421768708,
+          "mean_uniform_function_query_error_exact": "35933/58800",
+          "rank_with_ties": 134
+        },
+        {
+          "bank": [
+            6,
+            7
+          ],
+          "mean_query_brier": 0.5224848513479465,
+          "mean_query_brier_exact": "16589939/31752000",
+          "mean_uniform_function_query_error": 0.5923866213151927,
+          "mean_uniform_function_query_error_exact": "104497/176400",
+          "rank_with_ties": 136
+        }
+      ],
+      "support_size": 4
+    },
+    "6": {
+      "full_table_fit_bank_comparison": {
+        "bank": [
+          6,
+          8
+        ],
+        "mean_query_brier": 0.10714285714285714,
+        "mean_query_brier_exact": "3/28",
+        "mean_uniform_function_query_error": 0.21428571428571427,
+        "mean_uniform_function_query_error_exact": "3/14",
+        "rank_with_ties": 1
+      },
+      "full_table_fit_bank_is_unique_meta_minimizer": true,
+      "minimizing_banks": [
+        [
+          6,
+          8
+        ]
+      ],
+      "minimum_mean_query_brier": 0.10714285714285714,
+      "minimum_mean_query_brier_exact": "3/28",
+      "number_of_task_support_splits_per_bank": 56,
+      "objective": "Mean query Brier loss after support-only ERM and uniform posterior over distinct tied functions; average every support-index subset and both training tasks.",
+      "ranking_all_136_banks": [
+        {
+          "bank": [
+            6,
+            8
+          ],
+          "mean_query_brier": 0.10714285714285714,
+          "mean_query_brier_exact": "3/28",
+          "mean_uniform_function_query_error": 0.21428571428571427,
+          "mean_uniform_function_query_error_exact": "3/14",
+          "rank_with_ties": 1
+        },
+        {
+          "bank": [
+            8,
+            14
+          ],
+          "mean_query_brier": 0.2697172619047619,
+          "mean_query_brier_exact": "725/2688",
+          "mean_uniform_function_query_error": 0.38244047619047616,
+          "mean_uniform_function_query_error_exact": "257/672",
+          "rank_with_ties": 2
+        },
+        {
+          "bank": [
+            2,
+            8
+          ],
+          "mean_query_brier": 0.3234623015873016,
+          "mean_query_brier_exact": "6521/20160",
+          "mean_uniform_function_query_error": 0.43392857142857144,
+          "mean_uniform_function_query_error_exact": "243/560",
+          "rank_with_ties": 3
+        },
+        {
+          "bank": [
+            4,
+            8
+          ],
+          "mean_query_brier": 0.3234623015873016,
+          "mean_query_brier_exact": "6521/20160",
+          "mean_uniform_function_query_error": 0.43392857142857144,
+          "mean_uniform_function_query_error_exact": "243/560",
+          "rank_with_ties": 3
+        },
+        {
+          "bank": [
+            7,
+            9
+          ],
+          "mean_query_brier": 0.33611971574344024,
+          "mean_query_brier_exact": "14757/43904",
+          "mean_uniform_function_query_error": 0.41964285714285715,
+          "mean_uniform_function_query_error_exact": "47/112",
+          "rank_with_ties": 5
+        },
+        {
+          "bank": [
+            2,
+            9
+          ],
+          "mean_query_brier": 0.3547445942662779,
+          "mean_query_brier_exact": "1168103/3292800",
+          "mean_uniform_function_query_error": 0.44829931972789117,
+          "mean_uniform_function_query_error_exact": "659/1470",
+          "rank_with_ties": 6
+        },
+        {
+          "bank": [
+            4,
+            9
+          ],
+          "mean_query_brier": 0.3547445942662779,
+          "mean_query_brier_exact": "1168103/3292800",
+          "mean_uniform_function_query_error": 0.44829931972789117,
+          "mean_uniform_function_query_error_exact": "659/1470",
+          "rank_with_ties": 6
+        },
+        {
+          "bank": [
+            6,
+            9
+          ],
+          "mean_query_brier": 0.35714285714285715,
+          "mean_query_brier_exact": "5/14",
+          "mean_uniform_function_query_error": 0.5714285714285714,
+          "mean_uniform_function_query_error_exact": "4/7",
+          "rank_with_ties": 8
+        },
+        {
+          "bank": [
+            7,
+            8
+          ],
+          "mean_query_brier": 0.35996527777777776,
+          "mean_query_brier_exact": "10367/28800",
+          "mean_uniform_function_query_error": 0.4824404761904762,
+          "mean_uniform_function_query_error_exact": "1621/3360",
+          "rank_with_ties": 9
+        },
+        {
+          "bank": [
+            0,
+            0
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            0,
+            10
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            0,
+            12
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            0,
+            15
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            10,
+            10
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            10,
+            12
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            10,
+            15
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            12,
+            12
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            12,
+            15
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            15,
+            15
+          ],
+          "mean_query_brier": 0.376984126984127,
+          "mean_query_brier_exact": "95/252",
+          "mean_uniform_function_query_error": 0.44642857142857145,
+          "mean_uniform_function_query_error_exact": "25/56",
+          "rank_with_ties": 10
+        },
+        {
+          "bank": [
+            9,
+            9
+          ],
+          "mean_query_brier": 0.3933531746031746,
+          "mean_query_brier_exact": "793/2016",
+          "mean_uniform_function_query_error": 0.4791666666666667,
+          "mean_uniform_function_query_error_exact": "23/48",
+          "rank_with_ties": 20
+        },
+        {
+          "bank": [
+            9,
+            10
+          ],
+          "mean_query_brier": 0.3933531746031746,
+          "mean_query_brier_exact": "793/2016",
+          "mean_uniform_function_query_error": 0.4791666666666667,
+          "mean_uniform_function_query_error_exact": "23/48",
+          "rank_with_ties": 20
+        },
+        {
+          "bank": [
+            9,
+            12
+          ],
+          "mean_query_brier": 0.3933531746031746,
+          "mean_query_brier_exact": "793/2016",
+          "mean_uniform_function_query_error": 0.4791666666666667,
+          "mean_uniform_function_query_error_exact": "23/48",
+          "rank_with_ties": 20
+        },
+        {
+          "bank": [
+            9,
+            15
+          ],
+          "mean_query_brier": 0.3933531746031746,
+          "mean_query_brier_exact": "793/2016",
+          "mean_uniform_function_query_error": 0.4791666666666667,
+          "mean_uniform_function_query_error_exact": "23/48",
+          "rank_with_ties": 20
+        },
+        {
+          "bank": [
+            0,
+            3
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            0,
+            5
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            3,
+            3
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            3,
+            5
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            3,
+            10
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            3,
+            12
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            3,
+            15
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            5,
+            5
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            5,
+            10
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            5,
+            12
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            5,
+            15
+          ],
+          "mean_query_brier": 0.4037698412698413,
+          "mean_query_brier_exact": "407/1008",
+          "mean_uniform_function_query_error": 0.4880952380952381,
+          "mean_uniform_function_query_error_exact": "41/84",
+          "rank_with_ties": 24
+        },
+        {
+          "bank": [
+            0,
+            8
+          ],
+          "mean_query_brier": 0.41267857142857145,
+          "mean_query_brier_exact": "2311/5600",
+          "mean_uniform_function_query_error": 0.46726190476190477,
+          "mean_uniform_function_query_error_exact": "157/336",
+          "rank_with_ties": 35
+        },
+        {
+          "bank": [
+            8,
+            8
+          ],
+          "mean_query_brier": 0.41267857142857145,
+          "mean_query_brier_exact": "2311/5600",
+          "mean_uniform_function_query_error": 0.46726190476190477,
+          "mean_uniform_function_query_error_exact": "157/336",
+          "rank_with_ties": 35
+        },
+        {
+          "bank": [
+            8,
+            10
+          ],
+          "mean_query_brier": 0.41267857142857145,
+          "mean_query_brier_exact": "2311/5600",
+          "mean_uniform_function_query_error": 0.46726190476190477,
+          "mean_uniform_function_query_error_exact": "157/336",
+          "rank_with_ties": 35
+        },
+        {
+          "bank": [
+            8,
+            12
+          ],
+          "mean_query_brier": 0.41267857142857145,
+          "mean_query_brier_exact": "2311/5600",
+          "mean_uniform_function_query_error": 0.46726190476190477,
+          "mean_uniform_function_query_error_exact": "157/336",
+          "rank_with_ties": 35
+        },
+        {
+          "bank": [
+            8,
+            15
+          ],
+          "mean_query_brier": 0.41267857142857145,
+          "mean_query_brier_exact": "2311/5600",
+          "mean_uniform_function_query_error": 0.46726190476190477,
+          "mean_uniform_function_query_error_exact": "157/336",
+          "rank_with_ties": 35
+        },
+        {
+          "bank": [
+            0,
+            9
+          ],
+          "mean_query_brier": 0.4191468253968254,
+          "mean_query_brier_exact": "845/2016",
+          "mean_uniform_function_query_error": 0.5029761904761905,
+          "mean_uniform_function_query_error_exact": "169/336",
+          "rank_with_ties": 40
+        },
+        {
+          "bank": [
+            0,
+            6
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            3,
+            6
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            3,
+            9
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            5,
+            6
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            5,
+            9
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            6,
+            6
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            6,
+            7
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            6,
+            10
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            6,
+            12
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            6,
+            15
+          ],
+          "mean_query_brier": 0.42857142857142855,
+          "mean_query_brier_exact": "3/7",
+          "mean_uniform_function_query_error": 0.5357142857142857,
+          "mean_uniform_function_query_error_exact": "15/28",
+          "rank_with_ties": 41
+        },
+        {
+          "bank": [
+            0,
+            14
+          ],
+          "mean_query_brier": 0.4313938492063492,
+          "mean_query_brier_exact": "86969/201600",
+          "mean_uniform_function_query_error": 0.48660714285714285,
+          "mean_uniform_function_query_error_exact": "109/224",
+          "rank_with_ties": 51
+        },
+        {
+          "bank": [
+            10,
+            14
+          ],
+          "mean_query_brier": 0.4313938492063492,
+          "mean_query_brier_exact": "86969/201600",
+          "mean_uniform_function_query_error": 0.48660714285714285,
+          "mean_uniform_function_query_error_exact": "109/224",
+          "rank_with_ties": 51
+        },
+        {
+          "bank": [
+            12,
+            14
+          ],
+          "mean_query_brier": 0.4313938492063492,
+          "mean_query_brier_exact": "86969/201600",
+          "mean_uniform_function_query_error": 0.48660714285714285,
+          "mean_uniform_function_query_error_exact": "109/224",
+          "rank_with_ties": 51
+        },
+        {
+          "bank": [
+            14,
+            14
+          ],
+          "mean_query_brier": 0.4313938492063492,
+          "mean_query_brier_exact": "86969/201600",
+          "mean_uniform_function_query_error": 0.48660714285714285,
+          "mean_uniform_function_query_error_exact": "109/224",
+          "rank_with_ties": 51
+        },
+        {
+          "bank": [
+            14,
+            15
+          ],
+          "mean_query_brier": 0.4313938492063492,
+          "mean_query_brier_exact": "86969/201600",
+          "mean_uniform_function_query_error": 0.48660714285714285,
+          "mean_uniform_function_query_error_exact": "109/224",
+          "rank_with_ties": 51
+        },
+        {
+          "bank": [
+            1,
+            7
+          ],
+          "mean_query_brier": 0.45339763476351774,
+          "mean_query_brier_exact": "4335520213/9562291200",
+          "mean_uniform_function_query_error": 0.5508648345701918,
+          "mean_uniform_function_query_error_exact": "570079/1034880",
+          "rank_with_ties": 56
+        },
+        {
+          "bank": [
+            8,
+            9
+          ],
+          "mean_query_brier": 0.4541170634920635,
+          "mean_query_brier_exact": "1831/4032",
+          "mean_uniform_function_query_error": 0.5202380952380953,
+          "mean_uniform_function_query_error_exact": "437/840",
+          "rank_with_ties": 57
+        },
+        {
+          "bank": [
+            3,
+            14
+          ],
+          "mean_query_brier": 0.45492063492063495,
+          "mean_query_brier_exact": "1433/3150",
+          "mean_uniform_function_query_error": 0.5285714285714286,
+          "mean_uniform_function_query_error_exact": "37/70",
+          "rank_with_ties": 58
+        },
+        {
+          "bank": [
+            5,
+            14
+          ],
+          "mean_query_brier": 0.45492063492063495,
+          "mean_query_brier_exact": "1433/3150",
+          "mean_uniform_function_query_error": 0.5285714285714286,
+          "mean_uniform_function_query_error_exact": "37/70",
+          "rank_with_ties": 58
+        },
+        {
+          "bank": [
+            7,
+            14
+          ],
+          "mean_query_brier": 0.45565972222222223,
+          "mean_query_brier_exact": "13123/28800",
+          "mean_uniform_function_query_error": 0.5288690476190476,
+          "mean_uniform_function_query_error_exact": "1777/3360",
+          "rank_with_ties": 60
+        },
+        {
+          "bank": [
+            7,
+            11
+          ],
+          "mean_query_brier": 0.4579342808551992,
+          "mean_query_brier_exact": "753943/1646400",
+          "mean_uniform_function_query_error": 0.5647108843537415,
+          "mean_uniform_function_query_error_exact": "6641/11760",
+          "rank_with_ties": 61
+        },
+        {
+          "bank": [
+            7,
+            13
+          ],
+          "mean_query_brier": 0.4579342808551992,
+          "mean_query_brier_exact": "753943/1646400",
+          "mean_uniform_function_query_error": 0.5647108843537415,
+          "mean_uniform_function_query_error_exact": "6641/11760",
+          "rank_with_ties": 61
+        },
+        {
+          "bank": [
+            0,
+            7
+          ],
+          "mean_query_brier": 0.46015128968253965,
+          "mean_query_brier_exact": "185533/403200",
+          "mean_uniform_function_query_error": 0.5479166666666667,
+          "mean_uniform_function_query_error_exact": "263/480",
+          "rank_with_ties": 63
+        },
+        {
+          "bank": [
+            7,
+            7
+          ],
+          "mean_query_brier": 0.46015128968253965,
+          "mean_query_brier_exact": "185533/403200",
+          "mean_uniform_function_query_error": 0.5479166666666667,
+          "mean_uniform_function_query_error_exact": "263/480",
+          "rank_with_ties": 63
+        },
+        {
+          "bank": [
+            7,
+            10
+          ],
+          "mean_query_brier": 0.46015128968253965,
+          "mean_query_brier_exact": "185533/403200",
+          "mean_uniform_function_query_error": 0.5479166666666667,
+          "mean_uniform_function_query_error_exact": "263/480",
+          "rank_with_ties": 63
+        },
+        {
+          "bank": [
+            7,
+            12
+          ],
+          "mean_query_brier": 0.46015128968253965,
+          "mean_query_brier_exact": "185533/403200",
+          "mean_uniform_function_query_error": 0.5479166666666667,
+          "mean_uniform_function_query_error_exact": "263/480",
+          "rank_with_ties": 63
+        },
+        {
+          "bank": [
+            7,
+            15
+          ],
+          "mean_query_brier": 0.46015128968253965,
+          "mean_query_brier_exact": "185533/403200",
+          "mean_uniform_function_query_error": 0.5479166666666667,
+          "mean_uniform_function_query_error_exact": "263/480",
+          "rank_with_ties": 63
+        },
+        {
+          "bank": [
+            10,
+            11
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            10,
+            13
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            11,
+            11
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            11,
+            12
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            11,
+            13
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            11,
+            15
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            12,
+            13
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            13,
+            13
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            13,
+            15
+          ],
+          "mean_query_brier": 0.46054563492063494,
+          "mean_query_brier_exact": "46423/100800",
+          "mean_uniform_function_query_error": 0.5476190476190477,
+          "mean_uniform_function_query_error_exact": "23/42",
+          "rank_with_ties": 68
+        },
+        {
+          "bank": [
+            0,
+            11
+          ],
+          "mean_query_brier": 0.4671279761904762,
+          "mean_query_brier_exact": "31391/67200",
+          "mean_uniform_function_query_error": 0.55625,
+          "mean_uniform_function_query_error_exact": "89/160",
+          "rank_with_ties": 77
+        },
+        {
+          "bank": [
+            0,
+            13
+          ],
+          "mean_query_brier": 0.4671279761904762,
+          "mean_query_brier_exact": "31391/67200",
+          "mean_uniform_function_query_error": 0.55625,
+          "mean_uniform_function_query_error_exact": "89/160",
+          "rank_with_ties": 77
+        },
+        {
+          "bank": [
+            9,
+            14
+          ],
+          "mean_query_brier": 0.4766789156138646,
+          "mean_query_brier_exact": "188353/395136",
+          "mean_uniform_function_query_error": 0.5580357142857143,
+          "mean_uniform_function_query_error_exact": "125/224",
+          "rank_with_ties": 79
+        },
+        {
+          "bank": [
+            11,
+            14
+          ],
+          "mean_query_brier": 0.48277777777777775,
+          "mean_query_brier_exact": "869/1800",
+          "mean_uniform_function_query_error": 0.5883928571428572,
+          "mean_uniform_function_query_error_exact": "659/1120",
+          "rank_with_ties": 80
+        },
+        {
+          "bank": [
+            13,
+            14
+          ],
+          "mean_query_brier": 0.48277777777777775,
+          "mean_query_brier_exact": "869/1800",
+          "mean_uniform_function_query_error": 0.5883928571428572,
+          "mean_uniform_function_query_error_exact": "659/1120",
+          "rank_with_ties": 80
+        },
+        {
+          "bank": [
+            3,
+            7
+          ],
+          "mean_query_brier": 0.48827851676384837,
+          "mean_query_brier_exact": "1071869/2195200",
+          "mean_uniform_function_query_error": 0.5602465986394558,
+          "mean_uniform_function_query_error_exact": "13177/23520",
+          "rank_with_ties": 82
+        },
+        {
+          "bank": [
+            5,
+            7
+          ],
+          "mean_query_brier": 0.48827851676384837,
+          "mean_query_brier_exact": "1071869/2195200",
+          "mean_uniform_function_query_error": 0.5602465986394558,
+          "mean_uniform_function_query_error_exact": "13177/23520",
+          "rank_with_ties": 82
+        },
+        {
+          "bank": [
+            9,
+            11
+          ],
+          "mean_query_brier": 0.492626994250081,
+          "mean_query_brier_exact": "9732733/19756800",
+          "mean_uniform_function_query_error": 0.5710884353741497,
+          "mean_uniform_function_query_error_exact": "1679/2940",
+          "rank_with_ties": 84
+        },
+        {
+          "bank": [
+            9,
+            13
+          ],
+          "mean_query_brier": 0.492626994250081,
+          "mean_query_brier_exact": "9732733/19756800",
+          "mean_uniform_function_query_error": 0.5710884353741497,
+          "mean_uniform_function_query_error_exact": "1679/2940",
+          "rank_with_ties": 84
+        },
+        {
+          "bank": [
+            0,
+            1
+          ],
+          "mean_query_brier": 0.49723082685455133,
+          "mean_query_brier_exact": "982369/1975680",
+          "mean_uniform_function_query_error": 0.5735119047619047,
+          "mean_uniform_function_query_error_exact": "1927/3360",
+          "rank_with_ties": 86
+        },
+        {
+          "bank": [
+            1,
+            1
+          ],
+          "mean_query_brier": 0.49723082685455133,
+          "mean_query_brier_exact": "982369/1975680",
+          "mean_uniform_function_query_error": 0.5735119047619047,
+          "mean_uniform_function_query_error_exact": "1927/3360",
+          "rank_with_ties": 86
+        },
+        {
+          "bank": [
+            1,
+            10
+          ],
+          "mean_query_brier": 0.49723082685455133,
+          "mean_query_brier_exact": "982369/1975680",
+          "mean_uniform_function_query_error": 0.5735119047619047,
+          "mean_uniform_function_query_error_exact": "1927/3360",
+          "rank_with_ties": 86
+        },
+        {
+          "bank": [
+            1,
+            12
+          ],
+          "mean_query_brier": 0.49723082685455133,
+          "mean_query_brier_exact": "982369/1975680",
+          "mean_uniform_function_query_error": 0.5735119047619047,
+          "mean_uniform_function_query_error_exact": "1927/3360",
+          "rank_with_ties": 86
+        },
+        {
+          "bank": [
+            1,
+            15
+          ],
+          "mean_query_brier": 0.49723082685455133,
+          "mean_query_brier_exact": "982369/1975680",
+          "mean_uniform_function_query_error": 0.5735119047619047,
+          "mean_uniform_function_query_error_exact": "1927/3360",
+          "rank_with_ties": 86
+        },
+        {
+          "bank": [
+            8,
+            11
+          ],
+          "mean_query_brier": 0.4997273175143073,
+          "mean_query_brier_exact": "14809519/29635200",
+          "mean_uniform_function_query_error": 0.5845096371882086,
+          "mean_uniform_function_query_error_exact": "41243/70560",
+          "rank_with_ties": 91
+        },
+        {
+          "bank": [
+            8,
+            13
+          ],
+          "mean_query_brier": 0.4997273175143073,
+          "mean_query_brier_exact": "14809519/29635200",
+          "mean_uniform_function_query_error": 0.5845096371882086,
+          "mean_uniform_function_query_error_exact": "41243/70560",
+          "rank_with_ties": 91
+        },
+        {
+          "bank": [
+            2,
+            11
+          ],
+          "mean_query_brier": 0.5024180595063753,
+          "mean_query_brier_exact": "1429368929/2844979200",
+          "mean_uniform_function_query_error": 0.6212602749433107,
+          "mean_uniform_function_query_error_exact": "350689/564480",
+          "rank_with_ties": 93
+        },
+        {
+          "bank": [
+            2,
+            13
+          ],
+          "mean_query_brier": 0.5024180595063753,
+          "mean_query_brier_exact": "1429368929/2844979200",
+          "mean_uniform_function_query_error": 0.6212602749433107,
+          "mean_uniform_function_query_error_exact": "350689/564480",
+          "rank_with_ties": 93
+        },
+        {
+          "bank": [
+            4,
+            11
+          ],
+          "mean_query_brier": 0.5024180595063753,
+          "mean_query_brier_exact": "1429368929/2844979200",
+          "mean_uniform_function_query_error": 0.6212602749433107,
+          "mean_uniform_function_query_error_exact": "350689/564480",
+          "rank_with_ties": 93
+        },
+        {
+          "bank": [
+            4,
+            13
+          ],
+          "mean_query_brier": 0.5024180595063753,
+          "mean_query_brier_exact": "1429368929/2844979200",
+          "mean_uniform_function_query_error": 0.6212602749433107,
+          "mean_uniform_function_query_error_exact": "350689/564480",
+          "rank_with_ties": 93
+        },
+        {
+          "bank": [
+            1,
+            2
+          ],
+          "mean_query_brier": 0.5026661073655653,
+          "mean_query_brier_exact": "7944859/15805440",
+          "mean_uniform_function_query_error": 0.6148065476190476,
+          "mean_uniform_function_query_error_exact": "8263/13440",
+          "rank_with_ties": 97
+        },
+        {
+          "bank": [
+            1,
+            4
+          ],
+          "mean_query_brier": 0.5026661073655653,
+          "mean_query_brier_exact": "7944859/15805440",
+          "mean_uniform_function_query_error": 0.6148065476190476,
+          "mean_uniform_function_query_error_exact": "8263/13440",
+          "rank_with_ties": 97
+        },
+        {
+          "bank": [
+            1,
+            3
+          ],
+          "mean_query_brier": 0.519890873015873,
+          "mean_query_brier_exact": "10481/20160",
+          "mean_uniform_function_query_error": 0.593452380952381,
+          "mean_uniform_function_query_error_exact": "997/1680",
+          "rank_with_ties": 99
+        },
+        {
+          "bank": [
+            1,
+            5
+          ],
+          "mean_query_brier": 0.519890873015873,
+          "mean_query_brier_exact": "10481/20160",
+          "mean_uniform_function_query_error": 0.593452380952381,
+          "mean_uniform_function_query_error_exact": "997/1680",
+          "rank_with_ties": 99
+        },
+        {
+          "bank": [
+            0,
+            2
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            0,
+            4
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            2,
+            2
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            2,
+            4
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            2,
+            10
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            2,
+            12
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            4,
+            4
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            4,
+            10
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            4,
+            12
+          ],
+          "mean_query_brier": 0.5268105158730159,
+          "mean_query_brier_exact": "21241/40320",
+          "mean_uniform_function_query_error": 0.5824404761904762,
+          "mean_uniform_function_query_error_exact": "1957/3360",
+          "rank_with_ties": 101
+        },
+        {
+          "bank": [
+            3,
+            8
+          ],
+          "mean_query_brier": 0.5274603680758018,
+          "mean_query_brier_exact": "1157881/2195200",
+          "mean_uniform_function_query_error": 0.5860969387755102,
+          "mean_uniform_function_query_error_exact": "919/1568",
+          "rank_with_ties": 110
+        },
+        {
+          "bank": [
+            5,
+            8
+          ],
+          "mean_query_brier": 0.5274603680758018,
+          "mean_query_brier_exact": "1157881/2195200",
+          "mean_uniform_function_query_error": 0.5860969387755102,
+          "mean_uniform_function_query_error_exact": "919/1568",
+          "rank_with_ties": 110
+        },
+        {
+          "bank": [
+            1,
+            9
+          ],
+          "mean_query_brier": 0.5279117063492064,
+          "mean_query_brier_exact": "106427/201600",
+          "mean_uniform_function_query_error": 0.600297619047619,
+          "mean_uniform_function_query_error_exact": "2017/3360",
+          "rank_with_ties": 112
+        },
+        {
+          "bank": [
+            1,
+            14
+          ],
+          "mean_query_brier": 0.5291914682539682,
+          "mean_query_brier_exact": "21337/40320",
+          "mean_uniform_function_query_error": 0.6157738095238096,
+          "mean_uniform_function_query_error_exact": "2069/3360",
+          "rank_with_ties": 113
+        },
+        {
+          "bank": [
+            3,
+            11
+          ],
+          "mean_query_brier": 0.5299603174603175,
+          "mean_query_brier_exact": "2671/5040",
+          "mean_uniform_function_query_error": 0.6029761904761904,
+          "mean_uniform_function_query_error_exact": "1013/1680",
+          "rank_with_ties": 114
+        },
+        {
+          "bank": [
+            3,
+            13
+          ],
+          "mean_query_brier": 0.5299603174603175,
+          "mean_query_brier_exact": "2671/5040",
+          "mean_uniform_function_query_error": 0.6029761904761904,
+          "mean_uniform_function_query_error_exact": "1013/1680",
+          "rank_with_ties": 114
+        },
+        {
+          "bank": [
+            5,
+            11
+          ],
+          "mean_query_brier": 0.5299603174603175,
+          "mean_query_brier_exact": "2671/5040",
+          "mean_uniform_function_query_error": 0.6029761904761904,
+          "mean_uniform_function_query_error_exact": "1013/1680",
+          "rank_with_ties": 114
+        },
+        {
+          "bank": [
+            5,
+            13
+          ],
+          "mean_query_brier": 0.5299603174603175,
+          "mean_query_brier_exact": "2671/5040",
+          "mean_uniform_function_query_error": 0.6029761904761904,
+          "mean_uniform_function_query_error_exact": "1013/1680",
+          "rank_with_ties": 114
+        },
+        {
+          "bank": [
+            2,
+            15
+          ],
+          "mean_query_brier": 0.5302926587301587,
+          "mean_query_brier_exact": "106907/201600",
+          "mean_uniform_function_query_error": 0.5877976190476191,
+          "mean_uniform_function_query_error_exact": "395/672",
+          "rank_with_ties": 118
+        },
+        {
+          "bank": [
+            4,
+            15
+          ],
+          "mean_query_brier": 0.5302926587301587,
+          "mean_query_brier_exact": "106907/201600",
+          "mean_uniform_function_query_error": 0.5877976190476191,
+          "mean_uniform_function_query_error_exact": "395/672",
+          "rank_with_ties": 118
+        },
+        {
+          "bank": [
+            1,
+            8
+          ],
+          "mean_query_brier": 0.5307129697116942,
+          "mean_query_brier_exact": "1048519/1975680",
+          "mean_uniform_function_query_error": 0.5973214285714286,
+          "mean_uniform_function_query_error_exact": "669/1120",
+          "rank_with_ties": 120
+        },
+        {
+          "bank": [
+            2,
+            3
+          ],
+          "mean_query_brier": 0.5362401805960479,
+          "mean_query_brier_exact": "1059439/1975680",
+          "mean_uniform_function_query_error": 0.5939200680272109,
+          "mean_uniform_function_query_error_exact": "13969/23520",
+          "rank_with_ties": 121
+        },
+        {
+          "bank": [
+            2,
+            5
+          ],
+          "mean_query_brier": 0.5362401805960479,
+          "mean_query_brier_exact": "1059439/1975680",
+          "mean_uniform_function_query_error": 0.5939200680272109,
+          "mean_uniform_function_query_error_exact": "13969/23520",
+          "rank_with_ties": 121
+        },
+        {
+          "bank": [
+            3,
+            4
+          ],
+          "mean_query_brier": 0.5362401805960479,
+          "mean_query_brier_exact": "1059439/1975680",
+          "mean_uniform_function_query_error": 0.5939200680272109,
+          "mean_uniform_function_query_error_exact": "13969/23520",
+          "rank_with_ties": 121
+        },
+        {
+          "bank": [
+            4,
+            5
+          ],
+          "mean_query_brier": 0.5362401805960479,
+          "mean_query_brier_exact": "1059439/1975680",
+          "mean_uniform_function_query_error": 0.5939200680272109,
+          "mean_uniform_function_query_error_exact": "13969/23520",
+          "rank_with_ties": 121
+        },
+        {
+          "bank": [
+            6,
+            14
+          ],
+          "mean_query_brier": 0.5423313492063492,
+          "mean_query_brier_exact": "54667/100800",
+          "mean_uniform_function_query_error": 0.6089285714285714,
+          "mean_uniform_function_query_error_exact": "341/560",
+          "rank_with_ties": 125
+        },
+        {
+          "bank": [
+            6,
+            11
+          ],
+          "mean_query_brier": 0.5437894800777454,
+          "mean_query_brier_exact": "179059/329280",
+          "mean_uniform_function_query_error": 0.6519557823129252,
+          "mean_uniform_function_query_error_exact": "7667/11760",
+          "rank_with_ties": 126
+        },
+        {
+          "bank": [
+            6,
+            13
+          ],
+          "mean_query_brier": 0.5437894800777454,
+          "mean_query_brier_exact": "179059/329280",
+          "mean_uniform_function_query_error": 0.6519557823129252,
+          "mean_uniform_function_query_error_exact": "7667/11760",
+          "rank_with_ties": 126
+        },
+        {
+          "bank": [
+            2,
+            7
+          ],
+          "mean_query_brier": 0.5467932053773891,
+          "mean_query_brier_exact": "2700721/4939200",
+          "mean_uniform_function_query_error": 0.6042517006802721,
+          "mean_uniform_function_query_error_exact": "3553/5880",
+          "rank_with_ties": 128
+        },
+        {
+          "bank": [
+            4,
+            7
+          ],
+          "mean_query_brier": 0.5467932053773891,
+          "mean_query_brier_exact": "2700721/4939200",
+          "mean_uniform_function_query_error": 0.6042517006802721,
+          "mean_uniform_function_query_error_exact": "3553/5880",
+          "rank_with_ties": 128
+        },
+        {
+          "bank": [
+            1,
+            11
+          ],
+          "mean_query_brier": 0.549404761904762,
+          "mean_query_brier_exact": "923/1680",
+          "mean_uniform_function_query_error": 0.6202380952380953,
+          "mean_uniform_function_query_error_exact": "521/840",
+          "rank_with_ties": 130
+        },
+        {
+          "bank": [
+            1,
+            13
+          ],
+          "mean_query_brier": 0.549404761904762,
+          "mean_query_brier_exact": "923/1680",
+          "mean_uniform_function_query_error": 0.6202380952380953,
+          "mean_uniform_function_query_error_exact": "521/840",
+          "rank_with_ties": 130
+        },
+        {
+          "bank": [
+            1,
+            6
+          ],
+          "mean_query_brier": 0.5543059245047881,
+          "mean_query_brier_exact": "13521517/24393600",
+          "mean_uniform_function_query_error": 0.6457521645021645,
+          "mean_uniform_function_query_error_exact": "23867/36960",
+          "rank_with_ties": 132
+        },
+        {
+          "bank": [
+            2,
+            6
+          ],
+          "mean_query_brier": 0.5755851149983803,
+          "mean_query_brier_exact": "284293/493920",
+          "mean_uniform_function_query_error": 0.6352891156462585,
+          "mean_uniform_function_query_error_exact": "7471/11760",
+          "rank_with_ties": 133
+        },
+        {
+          "bank": [
+            4,
+            6
+          ],
+          "mean_query_brier": 0.5755851149983803,
+          "mean_query_brier_exact": "284293/493920",
+          "mean_uniform_function_query_error": 0.6352891156462585,
+          "mean_uniform_function_query_error_exact": "7471/11760",
+          "rank_with_ties": 133
+        },
+        {
+          "bank": [
+            2,
+            14
+          ],
+          "mean_query_brier": 0.5776289682539683,
+          "mean_query_brier_exact": "2329/4032",
+          "mean_uniform_function_query_error": 0.6398809523809523,
+          "mean_uniform_function_query_error_exact": "215/336",
+          "rank_with_ties": 135
+        },
+        {
+          "bank": [
+            4,
+            14
+          ],
+          "mean_query_brier": 0.5776289682539683,
+          "mean_query_brier_exact": "2329/4032",
+          "mean_uniform_function_query_error": 0.6398809523809523,
+          "mean_uniform_function_query_error_exact": "215/336",
+          "rank_with_ties": 135
+        }
+      ],
+      "support_size": 6
+    }
+  },
+  "architecture_and_data_assumptions": [
+    "Three separate observed input positions, each locally encoded into one bit before task routing; no record encoder sees another record.",
+    "The initial check fixes identity coding; the learned-code audit uses a shared local unary map and its inverse output decoder when invertible.",
+    "Nonempty bank of at most two binary Boolean functions; all 16 truth tables, including constants/projections, are candidates. Duplicate bank entries represent a one-function bank.",
+    "At most two primitive calls; both tree orientations and every observed-port routing, including repeated reads and all distinct-port permutations. Zero-call copies/constants and one-call programs are allowed. A repeated-leaf two-call program sees at most two distinct inputs and cannot fit the three-input-essential training targets.",
+    "No query-aware encoder, arbitrary global output head, sample-dependent shared memory/randomness, continuous adaptation, or task identifier entering primitive values.",
+    "Complete ordinary IO tables for two training tasks. No true programs or primitive names are given to fitting or support routing.",
+    "At evaluation the encoder and primitive bank are frozen. Task support can select only an existing discrete bounded program.",
+    "Primary held-out results average all support-index subsets at each size, fixed independently of target labels. Query labels are used only for evaluation.",
+    "Programs are deduplicated by their complete representable function; the router uses a uniform prior over distinct functions, so dummy program multiplicity earns no advantage.",
+    "The finite hypothesis class may be evaluated on every unlabeled input to deduplicate functions; this uses no target query labels."
+  ],
+  "enumeration": {
+    "constant_encoder_exact_fits": 0,
+    "learned_bank_names_for_posthoc_audit": [
+      "XOR",
+      "AND"
+    ],
+    "learned_local_code_exact_fit_candidates": [
+      {
+        "bank": [
+          6,
+          8
+        ],
+        "canonical_raw_bit_bank": [
+          6,
+          8
+        ],
+        "inverse_decoder": [
+          0,
+          1
+        ],
+        "local_encoder": [
+          0,
+          1
+        ]
+      },
+      {
+        "bank": [
+          9,
+          14
+        ],
+        "canonical_raw_bit_bank": [
+          6,
+          8
+        ],
+        "inverse_decoder": [
+          1,
+          0
+        ],
+        "local_encoder": [
+          1,
+          0
+        ]
+      }
+    ],
+    "minimizing_banks": [
+      [
+        6,
+        8
+      ]
+    ],
+    "minimum_training_errors": 0,
+    "number_of_candidate_gate_banks": 136,
+    "number_of_distinct_learned_bank_functions": 25,
+    "ordered_two_gate_equivalent_count": 256
+  },
+  "experiment": "exact_binary_frozen_composition_reuse",
+  "failure_controls": {
+    "both_tasks_but_only_observation_000": {
+      "libraries": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "libraries_unable_to_express_all_heldout_tables": 135,
+      "minimum_training_errors": 0,
+      "number_of_tied_libraries": 136
+    },
+    "only_first_training_task": {
+      "libraries": [
+        [
+          2,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "libraries_unable_to_express_all_heldout_tables": 2,
+      "minimum_training_errors": 0,
+      "number_of_tied_libraries": 3
+    },
+    "only_second_training_task": {
+      "libraries": [
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "libraries_unable_to_express_all_heldout_tables": 1,
+      "minimum_training_errors": 0,
+      "number_of_tied_libraries": 2
+    }
+  },
+  "heldout_evaluation": {
+    "H0": {
+      "a_canonical_program_for_posthoc_audit_only": "g8(g8(input[0],input[1]),input[2])",
+      "io_truth_table": "00000001",
+      "minimum_program_calls": 2,
+      "oracle_full_table_diagnostics_only": {
+        "any_binary_gate_one_call_error": 0.125,
+        "best_possible_error_omitting_each_input": [
+          0.125,
+          0.125,
+          0.125
+        ],
+        "frozen_composition_error": 0.0,
+        "one_call_learned_library_error": 0.125
+      },
+      "support_only_routing": {
+        "any_binary_gate_one_call": [
+          {
+            "erm_function_count_histogram": {
+              "2": 3,
+              "3": 3,
+              "4": 8,
+              "5": 9,
+              "6": 18,
+              "7": 15
+            },
+            "mean_erm_function_count": 5.446428571428571,
+            "mean_majority_query_error_with_random_ties": 0.32321428571428573,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.22237281341107873,
+            "mean_uniform_function_query_error": 0.4303571428571429,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.5428571428571428
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 7,
+              "2": 9,
+              "3": 28,
+              "4": 22,
+              "6": 3,
+              "10": 1
+            },
+            "mean_erm_function_count": 3.2142857142857144,
+            "mean_majority_query_error_with_random_ties": 0.37142857142857144,
+            "mean_minimum_support_errors": 0.014285714285714285,
+            "mean_posterior_predictive_brier": 0.23698214285714286,
+            "mean_uniform_function_query_error": 0.4060714285714286,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.1,
+            "worst_uniform_function_query_error": 0.5833333333333334
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 16,
+              "2": 6,
+              "4": 3,
+              "6": 3
+            },
+            "mean_erm_function_count": 2.0714285714285716,
+            "mean_majority_query_error_with_random_ties": 0.39285714285714285,
+            "mean_minimum_support_errors": 0.21428571428571427,
+            "mean_posterior_predictive_brier": 0.35119047619047616,
+            "mean_uniform_function_query_error": 0.42857142857142855,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.5714285714285714,
+            "worst_uniform_function_query_error": 0.5
+          }
+        ],
+        "at_most_one_call_learned_library": [
+          {
+            "erm_function_count_histogram": {
+              "1": 4,
+              "2": 15,
+              "3": 15,
+              "4": 16,
+              "5": 6
+            },
+            "mean_erm_function_count": 3.0892857142857144,
+            "mean_majority_query_error_with_random_ties": 0.2017857142857143,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.13026785714285713,
+            "mean_uniform_function_query_error": 0.2664285714285714,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.07142857142857142,
+            "worst_uniform_function_query_error": 0.4
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 16,
+              "2": 27,
+              "3": 19,
+              "4": 8
+            },
+            "mean_erm_function_count": 2.2714285714285714,
+            "mean_majority_query_error_with_random_ties": 0.2392857142857143,
+            "mean_minimum_support_errors": 0.014285714285714285,
+            "mean_posterior_predictive_brier": 0.1636904761904762,
+            "mean_uniform_function_query_error": 0.2785714285714286,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.22857142857142856,
+            "worst_uniform_function_query_error": 0.4166666666666667
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 16,
+              "2": 6,
+              "4": 6
+            },
+            "mean_erm_function_count": 1.8571428571428572,
+            "mean_majority_query_error_with_random_ties": 0.39285714285714285,
+            "mean_minimum_support_errors": 0.21428571428571427,
+            "mean_posterior_predictive_brier": 0.3392857142857143,
+            "mean_uniform_function_query_error": 0.39285714285714285,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.5714285714285714,
+            "worst_uniform_function_query_error": 0.5
+          }
+        ],
+        "frozen_learned_library": [
+          {
+            "erm_function_count_histogram": {
+              "3": 7,
+              "4": 12,
+              "5": 9,
+              "6": 12,
+              "8": 7,
+              "9": 6,
+              "12": 3
+            },
+            "mean_erm_function_count": 5.928571428571429,
+            "mean_majority_query_error_with_random_ties": 0.20535714285714285,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.13338880621693122,
+            "mean_uniform_function_query_error": 0.3103869047619048,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.45
+          },
+          {
+            "erm_function_count_histogram": {
+              "2": 13,
+              "3": 16,
+              "4": 22,
+              "5": 9,
+              "6": 6,
+              "8": 4
+            },
+            "mean_erm_function_count": 3.9285714285714284,
+            "mean_majority_query_error_with_random_ties": 0.1625,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.11575545634920635,
+            "mean_uniform_function_query_error": 0.27172619047619045,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.46875
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 6,
+              "2": 16,
+              "3": 6
+            },
+            "mean_erm_function_count": 2.0,
+            "mean_majority_query_error_with_random_ties": 0.14285714285714285,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.09523809523809523,
+            "mean_uniform_function_query_error": 0.21428571428571427,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.21428571428571427,
+            "worst_uniform_function_query_error": 0.3333333333333333
+          }
+        ]
+      }
+    },
+    "H1": {
+      "a_canonical_program_for_posthoc_audit_only": "g6(g6(input[0],input[1]),input[2])",
+      "io_truth_table": "01101001",
+      "minimum_program_calls": 2,
+      "oracle_full_table_diagnostics_only": {
+        "any_binary_gate_one_call_error": 0.5,
+        "best_possible_error_omitting_each_input": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "frozen_composition_error": 0.0,
+        "one_call_learned_library_error": 0.5
+      },
+      "support_only_routing": {
+        "any_binary_gate_one_call": [
+          {
+            "erm_function_count_histogram": {
+              "2": 24,
+              "3": 24,
+              "4": 8
+            },
+            "mean_erm_function_count": 2.7142857142857144,
+            "mean_majority_query_error_with_random_ties": 0.9142857142857144,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.6785714285714286,
+            "mean_uniform_function_query_error": 0.8,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.8
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 38,
+              "10": 32
+            },
+            "mean_erm_function_count": 5.114285714285714,
+            "mean_majority_query_error_with_random_ties": 1.0,
+            "mean_minimum_support_errors": 0.45714285714285713,
+            "mean_posterior_predictive_brier": 0.8017142857142857,
+            "mean_uniform_function_query_error": 0.8857142857142857,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.5428571428571428,
+            "worst_uniform_function_query_error": 1.0
+          },
+          {
+            "erm_function_count_histogram": {
+              "7": 12,
+              "9": 16
+            },
+            "mean_erm_function_count": 8.142857142857142,
+            "mean_majority_query_error_with_random_ties": 1.0,
+            "mean_minimum_support_errors": 2.0,
+            "mean_posterior_predictive_brier": 1.0,
+            "mean_uniform_function_query_error": 1.0,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 1.0
+          }
+        ],
+        "at_most_one_call_learned_library": [
+          {
+            "erm_function_count_histogram": {
+              "1": 29,
+              "2": 3,
+              "3": 3,
+              "4": 15,
+              "6": 6
+            },
+            "mean_erm_function_count": 2.5,
+            "mean_majority_query_error_with_random_ties": 0.7785714285714286,
+            "mean_minimum_support_errors": 0.375,
+            "mean_posterior_predictive_brier": 0.6520833333333333,
+            "mean_uniform_function_query_error": 0.725,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.5178571428571429,
+            "worst_uniform_function_query_error": 0.8
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 23,
+              "2": 18,
+              "3": 6,
+              "4": 14,
+              "5": 6,
+              "8": 3
+            },
+            "mean_erm_function_count": 2.6714285714285713,
+            "mean_majority_query_error_with_random_ties": 0.8625,
+            "mean_minimum_support_errors": 0.8857142857142857,
+            "mean_posterior_predictive_brier": 0.6869151785714286,
+            "mean_uniform_function_query_error": 0.7785714285714286,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.32857142857142857,
+            "worst_uniform_function_query_error": 1.0
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 3,
+              "2": 6,
+              "3": 12,
+              "5": 4,
+              "8": 3
+            },
+            "mean_erm_function_count": 3.392857142857143,
+            "mean_majority_query_error_with_random_ties": 0.9285714285714286,
+            "mean_minimum_support_errors": 2.142857142857143,
+            "mean_posterior_predictive_brier": 0.9111383928571428,
+            "mean_uniform_function_query_error": 0.9285714285714286,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.10714285714285714,
+            "worst_uniform_function_query_error": 1.0
+          }
+        ],
+        "frozen_learned_library": [
+          {
+            "erm_function_count_histogram": {
+              "1": 15,
+              "2": 22,
+              "3": 10,
+              "4": 3,
+              "5": 3,
+              "6": 3
+            },
+            "mean_erm_function_count": 2.392857142857143,
+            "mean_majority_query_error_with_random_ties": 0.37678571428571433,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.19595039682539683,
+            "mean_uniform_function_query_error": 0.3458333333333333,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.26785714285714285,
+            "worst_uniform_function_query_error": 0.6333333333333333
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 52,
+              "2": 14,
+              "3": 4
+            },
+            "mean_erm_function_count": 1.3142857142857143,
+            "mean_majority_query_error_with_random_ties": 0.14107142857142857,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.0697420634920635,
+            "mean_uniform_function_query_error": 0.13154761904761905,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.7428571428571429,
+            "worst_uniform_function_query_error": 0.5833333333333334
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 28
+            },
+            "mean_erm_function_count": 1.0,
+            "mean_majority_query_error_with_random_ties": 0.0,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.0,
+            "mean_uniform_function_query_error": 0.0,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 1.0,
+            "worst_uniform_function_query_error": 0.0
+          }
+        ]
+      }
+    },
+    "H2": {
+      "a_canonical_program_for_posthoc_audit_only": "g8(g6(input[1],input[2]),input[0])",
+      "io_truth_table": "00000110",
+      "minimum_program_calls": 2,
+      "oracle_full_table_diagnostics_only": {
+        "any_binary_gate_one_call_error": 0.25,
+        "best_possible_error_omitting_each_input": [
+          0.25,
+          0.25,
+          0.25
+        ],
+        "frozen_composition_error": 0.0,
+        "one_call_learned_library_error": 0.25
+      },
+      "support_only_routing": {
+        "any_binary_gate_one_call": [
+          {
+            "erm_function_count_histogram": {
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 12,
+              "6": 12,
+              "7": 8
+            },
+            "mean_erm_function_count": 4.642857142857143,
+            "mean_majority_query_error_with_random_ties": 0.5571428571428572,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.33825121477162295,
+            "mean_uniform_function_query_error": 0.5278571428571428,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.6666666666666666
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 15,
+              "2": 19,
+              "3": 20,
+              "4": 9,
+              "6": 1,
+              "10": 6
+            },
+            "mean_erm_function_count": 3.0714285714285716,
+            "mean_majority_query_error_with_random_ties": 0.6,
+            "mean_minimum_support_errors": 0.08571428571428572,
+            "mean_posterior_predictive_brier": 0.4234325396825397,
+            "mean_uniform_function_query_error": 0.5569047619047619,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.21428571428571427,
+            "worst_uniform_function_query_error": 0.75
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 9,
+              "2": 4,
+              "3": 4,
+              "4": 4,
+              "5": 4,
+              "6": 2,
+              "9": 1
+            },
+            "mean_erm_function_count": 3.0714285714285716,
+            "mean_majority_query_error_with_random_ties": 0.6428571428571429,
+            "mean_minimum_support_errors": 0.7142857142857143,
+            "mean_posterior_predictive_brier": 0.5926984126984127,
+            "mean_uniform_function_query_error": 0.6428571428571429,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.32142857142857145,
+            "worst_uniform_function_query_error": 1.0
+          }
+        ],
+        "at_most_one_call_learned_library": [
+          {
+            "erm_function_count_histogram": {
+              "1": 17,
+              "2": 19,
+              "3": 10,
+              "4": 5,
+              "5": 3,
+              "7": 2
+            },
+            "mean_erm_function_count": 2.392857142857143,
+            "mean_majority_query_error_with_random_ties": 0.4553571428571429,
+            "mean_minimum_support_errors": 0.03571428571428571,
+            "mean_posterior_predictive_brier": 0.33606187236799484,
+            "mean_uniform_function_query_error": 0.45790816326530615,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.30357142857142855,
+            "worst_uniform_function_query_error": 0.8
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 35,
+              "2": 14,
+              "3": 5,
+              "4": 10,
+              "5": 4,
+              "7": 2
+            },
+            "mean_erm_function_count": 2.1714285714285713,
+            "mean_majority_query_error_with_random_ties": 0.4928571428571429,
+            "mean_minimum_support_errors": 0.22857142857142856,
+            "mean_posterior_predictive_brier": 0.40953607871720116,
+            "mean_uniform_function_query_error": 0.4933843537414966,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.5,
+            "worst_uniform_function_query_error": 1.0
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 11,
+              "2": 6,
+              "3": 8,
+              "4": 2,
+              "5": 1
+            },
+            "mean_erm_function_count": 2.142857142857143,
+            "mean_majority_query_error_with_random_ties": 0.5714285714285714,
+            "mean_minimum_support_errors": 0.8571428571428571,
+            "mean_posterior_predictive_brier": 0.49255952380952384,
+            "mean_uniform_function_query_error": 0.5714285714285714,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.39285714285714285,
+            "worst_uniform_function_query_error": 1.0
+          }
+        ],
+        "frozen_learned_library": [
+          {
+            "erm_function_count_histogram": {
+              "3": 1,
+              "4": 11,
+              "5": 6,
+              "6": 15,
+              "7": 4,
+              "8": 7,
+              "9": 6,
+              "11": 3,
+              "12": 3
+            },
+            "mean_erm_function_count": 6.678571428571429,
+            "mean_majority_query_error_with_random_ties": 0.23571428571428574,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.16169925021502982,
+            "mean_uniform_function_query_error": 0.3594409657802515,
+            "number_of_target_independent_splits": 56,
+            "support_size": 3,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.48333333333333334
+          },
+          {
+            "erm_function_count_histogram": {
+              "2": 10,
+              "3": 16,
+              "4": 20,
+              "5": 7,
+              "6": 12,
+              "7": 3,
+              "8": 2
+            },
+            "mean_erm_function_count": 4.171428571428572,
+            "mean_majority_query_error_with_random_ties": 0.30357142857142855,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.17893733803045028,
+            "mean_uniform_function_query_error": 0.37183673469387757,
+            "number_of_target_independent_splits": 70,
+            "support_size": 4,
+            "unique_erm_function_fraction": 0.0,
+            "worst_uniform_function_query_error": 0.53125
+          },
+          {
+            "erm_function_count_histogram": {
+              "1": 14,
+              "2": 14
+            },
+            "mean_erm_function_count": 1.5,
+            "mean_majority_query_error_with_random_ties": 0.25,
+            "mean_minimum_support_errors": 0.0,
+            "mean_posterior_predictive_brier": 0.125,
+            "mean_uniform_function_query_error": 0.25,
+            "number_of_target_independent_splits": 28,
+            "support_size": 6,
+            "unique_erm_function_fraction": 0.5,
+            "worst_uniform_function_query_error": 0.5
+          }
+        ]
+      }
+    }
+  },
+  "heldout_task_formula_key_for_posthoc_audit_only": {
+    "H0": "x AND y AND z",
+    "H1": "x XOR y XOR z",
+    "H2": "x AND (y XOR z)"
+  },
+  "limitations": [
+    "The input partition, one-bit interface, arity, call limit and no-global-head rule are substantive architecture priors. They exclude joint answer banks and universal three-input heads by construction.",
+    "Local encoding cannot fabricate a share of information from another observed input; local within-record reparameterizations are allowed. Arbitrary global encoders invalidate this protection.",
+    "The shared encoder/decoder convention matters. This audit does not establish identifiability with arbitrary independently coded ports or unrestricted output decoding.",
+    "Complete training truth tables and a tiny exhaustive hypothesis class make this an existence check, not a scalable learning algorithm or a general guarantee of compositional generalization.",
+    "Ambiguous support subsets can leave several novel-task functions possible. Their nonzero query errors are retained rather than resolved with held-out labels.",
+    "Full-table minimum errors and module/input deletion optima are diagnostics, never the support-only router or the training objective."
+  ],
+  "proper_objective": "Minimize sum of ordinary observed-label squared errors (equivalently errors for deterministic gates), selecting each training task's unknown program under one shared frozen bank. No usage-count or ablation-gap bonus.",
+  "scope": "Functional reuse across three separately observed input bits; not perception, latent-variable discovery, causal identification, or recovery of a physical ontology.",
+  "single_gate_reused_for_up_to_two_calls_control": {
+    "best_single_gate_banks": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "error_rate": 0.25,
+    "minimum_errors_across_both_full_training_tables": 4
+  },
+  "source_sha256": "0c86b206c00507dd1e85b362a9cecf1a6f25aacec0b90b73e59a15421f1d22bd",
+  "training_task_diagnostics": [
+    {
+      "a_canonical_program_for_posthoc_audit_only": "g8(g6(input[0],input[1]),input[2])",
+      "best_error_after_removing_module_and_rerouting": {
+        "AND": 0.25,
+        "XOR": 0.25
+      },
+      "best_error_omitting_each_input": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "io_truth_table": "00010100",
+      "minimum_calls": 2
+    },
+    {
+      "a_canonical_program_for_posthoc_audit_only": "g6(g8(input[0],input[1]),input[2])",
+      "best_error_after_removing_module_and_rerouting": {
+        "AND": 0.25,
+        "XOR": 0.25
+      },
+      "best_error_omitting_each_input": [
+        0.25,
+        0.25,
+        0.5
+      ],
+      "io_truth_table": "01010110",
+      "minimum_calls": 2
+    }
+  ],
+  "trivial_solution_audits": {
+    "all_training_and_selected_heldout_functions_need_two_calls_and_three_observed_inputs": true,
+    "banks_with_constant_gate_fitting_both_training_tasks": 0,
+    "banks_with_projection_gate_fitting_both_training_tasks": 0,
+    "duplicate_entry_banks_fitting_both_training_tasks": 0,
+    "global_encoder_firewall_failure_control": {
+      "construction": "An unrestricted global task-blind encoder can store the two training outputs as two code slots; each task then selects its answer slot with zero mechanism calls.",
+      "training_errors_with_that_answer_bank": 0,
+      "why_excluded_here": "Each encoder sees only one observed bit and emits one bit, with no access to another record. Every training target has strictly positive optimal error when any observed input is omitted."
+    },
+    "zero_call_constant_target_minimum_calls": [
+      0,
+      0
+    ],
+    "zero_call_input_copy_target_minimum_calls": [
+      0,
+      0,
+      0
+    ]
+  }
+}

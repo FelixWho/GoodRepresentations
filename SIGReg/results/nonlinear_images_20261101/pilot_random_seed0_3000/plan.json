@@ -1,0 +1,35 @@
+{
+  "config": {
+    "d": 32,
+    "batch": 32,
+    "rho_strong": 0.6,
+    "rho_weak": 0.2,
+    "layout_seed": 20261101,
+    "swap_layout": false,
+    "steps": 3000,
+    "slices": 64,
+    "lam": 0.05,
+    "lr": 0.001,
+    "min_lr_ratio": 0.01,
+    "refresh_every": 100,
+    "reference_size": 1024
+  },
+  "method": "random",
+  "seed": 0,
+  "warmstart": null,
+  "include_mlp": false,
+  "skip_probes": true,
+  "source_hashes": {
+    "nonlinear_images.py": "6b73e62a1dac8757cd4653e9eb5595de98fb83967660ec431418651de0004b5e",
+    "sigreg_full_matrix.py": "9e55797a1dd08de03719dc1c3e2df3e346b3a4fe819e7a2734cf82557953cbd0",
+    "objective.py": "154e1c1c8a5b34ada9c94c5133bb8943bf6cba9b4bd3d6cdecec084fee09006f",
+    "image_probes.py": "bc4294278ee2fd0e2e7b6a5d562831b1f1dbc27d535209931d58a382133422a0"
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "torch": "2.15.0"
+  },
+  "device": "cpu",
+  "threads": 1
+}

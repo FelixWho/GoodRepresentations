@@ -11,8 +11,8 @@ help:
 	  'make test       Run the numerical and estimator tests.' \
 	  'make check-docs Check Markdown math syntax and GitHub-blocked macros.' \
 	  'make smoke      Train two small models and plot them in a fresh local directory.' \
-	  'make figures    Regenerate all saved figures and summaries; no training.' \
-	  'make report     Regenerate figures and the main empirical report; no training.' \
+	  'make figures    Regenerate original linear figures and summaries; no training.' \
+	  'make report     Regenerate original linear figures and report; no training.' \
 	  'make audit      Recompute theorem constants into results/local/audit.json.' \
 	  'Override the interpreter with PYTHON=python, or smoke output with RUN_DIR=path.'
 

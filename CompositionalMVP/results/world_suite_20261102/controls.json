@@ -1,0 +1,758 @@
+{
+  "linear_cross_0": {
+    "train": {
+      "persistence_nmse": 0.24811861682561515,
+      "direct_linear_nmse": 0.06794504307202727
+    },
+    "val": {
+      "persistence_nmse": 0.2487220511358215,
+      "direct_linear_nmse": 0.0684680406480884
+    },
+    "id": {
+      "persistence_nmse": 0.24421915931305968,
+      "direct_linear_nmse": 0.06556636526710259
+    },
+    "ood": {
+      "persistence_nmse": 0.06970374037631559,
+      "direct_linear_nmse": 0.023080583374447825
+    }
+  },
+  "linear_cross_1": {
+    "train": {
+      "persistence_nmse": 0.2641743563533094,
+      "direct_linear_nmse": 0.06756755236959751
+    },
+    "val": {
+      "persistence_nmse": 0.24614554750265885,
+      "direct_linear_nmse": 0.06998598536239431
+    },
+    "id": {
+      "persistence_nmse": 0.27074851414201123,
+      "direct_linear_nmse": 0.06800691755474428
+    },
+    "ood": {
+      "persistence_nmse": 0.06934398926378509,
+      "direct_linear_nmse": 0.02296951735160708
+    }
+  },
+  "linear_cross_2": {
+    "train": {
+      "persistence_nmse": 0.24645996171220638,
+      "direct_linear_nmse": 0.06303005174194903
+    },
+    "val": {
+      "persistence_nmse": 0.2587431197321684,
+      "direct_linear_nmse": 0.06752350639188308
+    },
+    "id": {
+      "persistence_nmse": 0.25671489612369813,
+      "direct_linear_nmse": 0.06216574177734397
+    },
+    "ood": {
+      "persistence_nmse": 0.06613880614949082,
+      "direct_linear_nmse": 0.022631593990789435
+    }
+  },
+  "linear_fourier_0": {
+    "train": {
+      "persistence_nmse": 0.5651003896823763,
+      "direct_linear_nmse": 0.23259911225156182
+    },
+    "val": {
+      "persistence_nmse": 0.5604854644106402,
+      "direct_linear_nmse": 0.23461847220007706
+    },
+    "id": {
+      "persistence_nmse": 0.5578645033848084,
+      "direct_linear_nmse": 0.24006484462753697
+    },
+    "ood": {
+      "persistence_nmse": 0.13432050164228862,
+      "direct_linear_nmse": 0.2911329731867383
+    }
+  },
+  "linear_fourier_1": {
+    "train": {
+      "persistence_nmse": 0.45760218455412105,
+      "direct_linear_nmse": 0.186495887014142
+    },
+    "val": {
+      "persistence_nmse": 0.44737284723150433,
+      "direct_linear_nmse": 0.19073280944096077
+    },
+    "id": {
+      "persistence_nmse": 0.46037600018067565,
+      "direct_linear_nmse": 0.1885500487699863
+    },
+    "ood": {
+      "persistence_nmse": 0.12109287324546601,
+      "direct_linear_nmse": 0.2979183491588045
+    }
+  },
+  "linear_fourier_2": {
+    "train": {
+      "persistence_nmse": 0.48040523625630344,
+      "direct_linear_nmse": 0.17873092522139375
+    },
+    "val": {
+      "persistence_nmse": 0.48242604118870996,
+      "direct_linear_nmse": 0.17637771415559
+    },
+    "id": {
+      "persistence_nmse": 0.4981410831620978,
+      "direct_linear_nmse": 0.18002978622682111
+    },
+    "ood": {
+      "persistence_nmse": 0.2030580516729991,
+      "direct_linear_nmse": 0.3699313884351242
+    }
+  },
+  "springs_cross_0": {
+    "train": {
+      "persistence_nmse": 0.1046058813311406,
+      "direct_linear_nmse": 0.018687649209075372
+    },
+    "val": {
+      "persistence_nmse": 0.10423003603367122,
+      "direct_linear_nmse": 0.018456714274176615
+    },
+    "id": {
+      "persistence_nmse": 0.1045231303278749,
+      "direct_linear_nmse": 0.018151082027967412
+    },
+    "ood": {
+      "persistence_nmse": 0.02634974561271113,
+      "direct_linear_nmse": 0.02080100696886806
+    }
+  },
+  "springs_cross_1": {
+    "train": {
+      "persistence_nmse": 0.1044257361520234,
+      "direct_linear_nmse": 0.018412533695314696
+    },
+    "val": {
+      "persistence_nmse": 0.10942546766823537,
+      "direct_linear_nmse": 0.01848725546836618
+    },
+    "id": {
+      "persistence_nmse": 0.10505839625488868,
+      "direct_linear_nmse": 0.017565509788832458
+    },
+    "ood": {
+      "persistence_nmse": 0.0275666742961759,
+      "direct_linear_nmse": 0.01976163217191259
+    }
+  },
+  "springs_cross_2": {
+    "train": {
+      "persistence_nmse": 0.10435185275492834,
+      "direct_linear_nmse": 0.018517157587077088
+    },
+    "val": {
+      "persistence_nmse": 0.10343473626413889,
+      "direct_linear_nmse": 0.01828334966435868
+    },
+    "id": {
+      "persistence_nmse": 0.10263188916612462,
+      "direct_linear_nmse": 0.018803811047847622
+    },
+    "ood": {
+      "persistence_nmse": 0.027467819492758686,
+      "direct_linear_nmse": 0.019078203591303383
+    }
+  },
+  "springs_fourier_0": {
+    "train": {
+      "persistence_nmse": 0.16378822917081107,
+      "direct_linear_nmse": 0.10001064801373764
+    },
+    "val": {
+      "persistence_nmse": 0.16605517746132084,
+      "direct_linear_nmse": 0.10124508478100146
+    },
+    "id": {
+      "persistence_nmse": 0.16156637404038587,
+      "direct_linear_nmse": 0.10231622941346931
+    },
+    "ood": {
+      "persistence_nmse": 0.07733023602066763,
+      "direct_linear_nmse": 0.09421623395687434
+    }
+  },
+  "springs_fourier_1": {
+    "train": {
+      "persistence_nmse": 0.1770276061519339,
+      "direct_linear_nmse": 0.11697588128875729
+    },
+    "val": {
+      "persistence_nmse": 0.1802546358791971,
+      "direct_linear_nmse": 0.11612288164036794
+    },
+    "id": {
+      "persistence_nmse": 0.17642597724508632,
+      "direct_linear_nmse": 0.11750512054645107
+    },
+    "ood": {
+      "persistence_nmse": 0.06876092152357652,
+      "direct_linear_nmse": 0.09322142382119648
+    }
+  },
+  "springs_fourier_2": {
+    "train": {
+      "persistence_nmse": 0.19202596938089594,
+      "direct_linear_nmse": 0.12085424469574567
+    },
+    "val": {
+      "persistence_nmse": 0.17865167268432783,
+      "direct_linear_nmse": 0.11420593506594452
+    },
+    "id": {
+      "persistence_nmse": 0.18793586736254483,
+      "direct_linear_nmse": 0.11974644302592671
+    },
+    "ood": {
+      "persistence_nmse": 0.06309908270696046,
+      "direct_linear_nmse": 0.10589484317783797
+    }
+  },
+  "food_chain_cross_0": {
+    "train": {
+      "persistence_nmse": 0.11640506581006263,
+      "direct_linear_nmse": 0.012329282738305367
+    },
+    "val": {
+      "persistence_nmse": 0.11996989130729832,
+      "direct_linear_nmse": 0.012781875943929247
+    },
+    "id": {
+      "persistence_nmse": 0.10787315863324738,
+      "direct_linear_nmse": 0.011776374824286017
+    },
+    "ood": {
+      "persistence_nmse": 0.11243559305046337,
+      "direct_linear_nmse": 0.010161744608657349
+    }
+  },
+  "food_chain_cross_1": {
+    "train": {
+      "persistence_nmse": 0.12084198542373185,
+      "direct_linear_nmse": 0.0119319582414824
+    },
+    "val": {
+      "persistence_nmse": 0.1284547844622834,
+      "direct_linear_nmse": 0.01260345265219679
+    },
+    "id": {
+      "persistence_nmse": 0.12265643495562951,
+      "direct_linear_nmse": 0.011379689065958966
+    },
+    "ood": {
+      "persistence_nmse": 0.11134766104546424,
+      "direct_linear_nmse": 0.009423242204944778
+    }
+  },
+  "food_chain_cross_2": {
+    "train": {
+      "persistence_nmse": 0.11576940934155218,
+      "direct_linear_nmse": 0.01122327841684335
+    },
+    "val": {
+      "persistence_nmse": 0.11518950054937539,
+      "direct_linear_nmse": 0.011886530242951063
+    },
+    "id": {
+      "persistence_nmse": 0.11293086271914815,
+      "direct_linear_nmse": 0.011005489988824104
+    },
+    "ood": {
+      "persistence_nmse": 0.10750075475103849,
+      "direct_linear_nmse": 0.01087516648458964
+    }
+  },
+  "food_chain_fourier_0": {
+    "train": {
+      "persistence_nmse": 0.415498728360793,
+      "direct_linear_nmse": 0.11512342584944754
+    },
+    "val": {
+      "persistence_nmse": 0.425395564565369,
+      "direct_linear_nmse": 0.11424957929023015
+    },
+    "id": {
+      "persistence_nmse": 0.381608214795785,
+      "direct_linear_nmse": 0.11460153517531507
+    },
+    "ood": {
+      "persistence_nmse": 0.25582302479055846,
+      "direct_linear_nmse": 0.10454339920282295
+    }
+  },
+  "food_chain_fourier_1": {
+    "train": {
+      "persistence_nmse": 0.3340057106850308,
+      "direct_linear_nmse": 0.10203873600258419
+    },
+    "val": {
+      "persistence_nmse": 0.3661616765351453,
+      "direct_linear_nmse": 0.1068671214289353
+    },
+    "id": {
+      "persistence_nmse": 0.33275661538469203,
+      "direct_linear_nmse": 0.10489287652361624
+    },
+    "ood": {
+      "persistence_nmse": 0.2675901488026865,
+      "direct_linear_nmse": 0.1527949820649832
+    }
+  },
+  "food_chain_fourier_2": {
+    "train": {
+      "persistence_nmse": 0.22622025757910108,
+      "direct_linear_nmse": 0.08989166728149746
+    },
+    "val": {
+      "persistence_nmse": 0.21906429935907534,
+      "direct_linear_nmse": 0.08872058754836251
+    },
+    "id": {
+      "persistence_nmse": 0.22039023308939135,
+      "direct_linear_nmse": 0.08891571430987416
+    },
+    "ood": {
+      "persistence_nmse": 0.26366541382537617,
+      "direct_linear_nmse": 0.24886795412634605
+    }
+  },
+  "cubic_springs_cross_0": {
+    "train": {
+      "persistence_nmse": 0.23862359924468157,
+      "direct_linear_nmse": 0.05333854565332282
+    },
+    "val": {
+      "persistence_nmse": 0.23514043647679914,
+      "direct_linear_nmse": 0.05198148713410915
+    },
+    "id": {
+      "persistence_nmse": 0.2391301693480436,
+      "direct_linear_nmse": 0.053147672043587925
+    },
+    "ood": {
+      "persistence_nmse": 0.08149685759294614,
+      "direct_linear_nmse": 0.07065661938920635
+    }
+  },
+  "cubic_springs_cross_1": {
+    "train": {
+      "persistence_nmse": 0.23641226907662158,
+      "direct_linear_nmse": 0.05191338874717706
+    },
+    "val": {
+      "persistence_nmse": 0.24962430327629606,
+      "direct_linear_nmse": 0.051621033309281826
+    },
+    "id": {
+      "persistence_nmse": 0.2360468880017181,
+      "direct_linear_nmse": 0.04928919874428019
+    },
+    "ood": {
+      "persistence_nmse": 0.08445780739311302,
+      "direct_linear_nmse": 0.06593734391742882
+    }
+  },
+  "cubic_springs_cross_2": {
+    "train": {
+      "persistence_nmse": 0.23885240783691516,
+      "direct_linear_nmse": 0.05343681693718633
+    },
+    "val": {
+      "persistence_nmse": 0.23862879085521857,
+      "direct_linear_nmse": 0.05300223376397448
+    },
+    "id": {
+      "persistence_nmse": 0.24189606596549418,
+      "direct_linear_nmse": 0.054829131211545
+    },
+    "ood": {
+      "persistence_nmse": 0.08289287127806645,
+      "direct_linear_nmse": 0.06501361472544465
+    }
+  },
+  "cubic_springs_fourier_0": {
+    "train": {
+      "persistence_nmse": 0.35388367414812333,
+      "direct_linear_nmse": 0.20890141483503957
+    },
+    "val": {
+      "persistence_nmse": 0.36636506797988255,
+      "direct_linear_nmse": 0.2118603400494954
+    },
+    "id": {
+      "persistence_nmse": 0.3591964378671146,
+      "direct_linear_nmse": 0.2153806218592567
+    },
+    "ood": {
+      "persistence_nmse": 0.24558711117853962,
+      "direct_linear_nmse": 0.19765568152614968
+    }
+  },
+  "cubic_springs_fourier_1": {
+    "train": {
+      "persistence_nmse": 0.3394104636371543,
+      "direct_linear_nmse": 0.20907783868098045
+    },
+    "val": {
+      "persistence_nmse": 0.34397051804812423,
+      "direct_linear_nmse": 0.20861439408011906
+    },
+    "id": {
+      "persistence_nmse": 0.3322096835416193,
+      "direct_linear_nmse": 0.21040556403937868
+    },
+    "ood": {
+      "persistence_nmse": 0.1375307389493622,
+      "direct_linear_nmse": 0.1696834494972812
+    }
+  },
+  "cubic_springs_fourier_2": {
+    "train": {
+      "persistence_nmse": 0.3895883129805701,
+      "direct_linear_nmse": 0.23389107578631718
+    },
+    "val": {
+      "persistence_nmse": 0.37300420647657967,
+      "direct_linear_nmse": 0.22759110155007586
+    },
+    "id": {
+      "persistence_nmse": 0.3884132260466279,
+      "direct_linear_nmse": 0.23419352853924763
+    },
+    "ood": {
+      "persistence_nmse": 0.15740093795855276,
+      "direct_linear_nmse": 0.2089332911835619
+    }
+  },
+  "pendulums_cross_0": {
+    "train": {
+      "persistence_nmse": 0.811441028580277,
+      "direct_linear_nmse": 0.11447426205710308
+    },
+    "val": {
+      "persistence_nmse": 0.7977321202361134,
+      "direct_linear_nmse": 0.11300592006041746
+    },
+    "id": {
+      "persistence_nmse": 0.7795178140360117,
+      "direct_linear_nmse": 0.11270975710751928
+    },
+    "ood": {
+      "persistence_nmse": 0.3638375389489896,
+      "direct_linear_nmse": 0.17980433847077154
+    }
+  },
+  "pendulums_cross_1": {
+    "train": {
+      "persistence_nmse": 0.8097443939471413,
+      "direct_linear_nmse": 0.11050035677315423
+    },
+    "val": {
+      "persistence_nmse": 0.8120397360089224,
+      "direct_linear_nmse": 0.11012754064571267
+    },
+    "id": {
+      "persistence_nmse": 0.7908588678534003,
+      "direct_linear_nmse": 0.10631144532045791
+    },
+    "ood": {
+      "persistence_nmse": 0.37101440324631507,
+      "direct_linear_nmse": 0.1688139524551218
+    }
+  },
+  "pendulums_cross_2": {
+    "train": {
+      "persistence_nmse": 0.7915252072428761,
+      "direct_linear_nmse": 0.11367445771539633
+    },
+    "val": {
+      "persistence_nmse": 0.7946599433284317,
+      "direct_linear_nmse": 0.11465380504629745
+    },
+    "id": {
+      "persistence_nmse": 0.8123797078380102,
+      "direct_linear_nmse": 0.1151726939131838
+    },
+    "ood": {
+      "persistence_nmse": 0.3678996093890603,
+      "direct_linear_nmse": 0.16997263238059926
+    }
+  },
+  "pendulums_fourier_0": {
+    "train": {
+      "persistence_nmse": 1.1155880979911008,
+      "direct_linear_nmse": 0.44308858530948797
+    },
+    "val": {
+      "persistence_nmse": 1.1156061698924227,
+      "direct_linear_nmse": 0.4425314213678115
+    },
+    "id": {
+      "persistence_nmse": 1.109848139182372,
+      "direct_linear_nmse": 0.4431060833764419
+    },
+    "ood": {
+      "persistence_nmse": 1.406168988621684,
+      "direct_linear_nmse": 0.6605718793760307
+    }
+  },
+  "pendulums_fourier_1": {
+    "train": {
+      "persistence_nmse": 1.1293801855742587,
+      "direct_linear_nmse": 0.4622014243902269
+    },
+    "val": {
+      "persistence_nmse": 1.123961274369806,
+      "direct_linear_nmse": 0.4583639616864763
+    },
+    "id": {
+      "persistence_nmse": 1.1082505095307076,
+      "direct_linear_nmse": 0.4674618107245149
+    },
+    "ood": {
+      "persistence_nmse": 0.5110509371834209,
+      "direct_linear_nmse": 0.4786855508228001
+    }
+  },
+  "pendulums_fourier_2": {
+    "train": {
+      "persistence_nmse": 1.0710782670147527,
+      "direct_linear_nmse": 0.4576728161489872
+    },
+    "val": {
+      "persistence_nmse": 1.0637814354338153,
+      "direct_linear_nmse": 0.45432126934292294
+    },
+    "id": {
+      "persistence_nmse": 1.0768117719408572,
+      "direct_linear_nmse": 0.4621007550820544
+    },
+    "ood": {
+      "persistence_nmse": 0.6574974902065397,
+      "direct_linear_nmse": 0.5295147555732495
+    }
+  },
+  "collisions_cross_0": {
+    "train": {
+      "persistence_nmse": 0.8695003872779455,
+      "direct_linear_nmse": 0.45496573869959867
+    },
+    "val": {
+      "persistence_nmse": 0.8745257128345768,
+      "direct_linear_nmse": 0.43703650436479397
+    },
+    "id": {
+      "persistence_nmse": 0.8031681959613453,
+      "direct_linear_nmse": 0.4269868609143242
+    },
+    "ood": {
+      "persistence_nmse": 0.348024759064927,
+      "direct_linear_nmse": 0.3144441349726149
+    }
+  },
+  "collisions_cross_1": {
+    "train": {
+      "persistence_nmse": 0.8672075199719443,
+      "direct_linear_nmse": 0.44762072444388457
+    },
+    "val": {
+      "persistence_nmse": 0.8740022714843078,
+      "direct_linear_nmse": 0.463557047550932
+    },
+    "id": {
+      "persistence_nmse": 0.8656038620339152,
+      "direct_linear_nmse": 0.4530550010296716
+    },
+    "ood": {
+      "persistence_nmse": 0.34059361306209124,
+      "direct_linear_nmse": 0.3035894866491672
+    }
+  },
+  "collisions_cross_2": {
+    "train": {
+      "persistence_nmse": 0.8526033019533562,
+      "direct_linear_nmse": 0.43974948683102305
+    },
+    "val": {
+      "persistence_nmse": 0.894363661148608,
+      "direct_linear_nmse": 0.4518320395396506
+    },
+    "id": {
+      "persistence_nmse": 0.9084093442735931,
+      "direct_linear_nmse": 0.47393894329779424
+    },
+    "ood": {
+      "persistence_nmse": 0.37472202939838184,
+      "direct_linear_nmse": 0.3183821493374173
+    }
+  },
+  "collisions_fourier_0": {
+    "train": {
+      "persistence_nmse": 0.7097569316425473,
+      "direct_linear_nmse": 0.4735762217525701
+    },
+    "val": {
+      "persistence_nmse": 0.7137233880353566,
+      "direct_linear_nmse": 0.4694471266602363
+    },
+    "id": {
+      "persistence_nmse": 0.6875631606950021,
+      "direct_linear_nmse": 0.46930783871309617
+    },
+    "ood": {
+      "persistence_nmse": 0.34832168994443424,
+      "direct_linear_nmse": 0.3360235863776005
+    }
+  },
+  "collisions_fourier_1": {
+    "train": {
+      "persistence_nmse": 0.7901599311693829,
+      "direct_linear_nmse": 0.46181064763642343
+    },
+    "val": {
+      "persistence_nmse": 0.771563519793226,
+      "direct_linear_nmse": 0.468842242784048
+    },
+    "id": {
+      "persistence_nmse": 0.7998283789473546,
+      "direct_linear_nmse": 0.4827497732055358
+    },
+    "ood": {
+      "persistence_nmse": 0.392669088883773,
+      "direct_linear_nmse": 0.4397869459676779
+    }
+  },
+  "collisions_fourier_2": {
+    "train": {
+      "persistence_nmse": 0.6652515643685436,
+      "direct_linear_nmse": 0.4338869792559787
+    },
+    "val": {
+      "persistence_nmse": 0.6537446086237433,
+      "direct_linear_nmse": 0.43803757779991725
+    },
+    "id": {
+      "persistence_nmse": 0.6902096617127144,
+      "direct_linear_nmse": 0.45086055037676015
+    },
+    "ood": {
+      "persistence_nmse": 0.47814991701678217,
+      "direct_linear_nmse": 0.45806684093703076
+    }
+  },
+  "lorenz_cross_0": {
+    "train": {
+      "persistence_nmse": 25.189800524028794,
+      "direct_linear_nmse": 0.4008890359846684
+    },
+    "val": {
+      "persistence_nmse": 25.453619294066776,
+      "direct_linear_nmse": 0.4141182286052532
+    },
+    "id": {
+      "persistence_nmse": 24.714579814345612,
+      "direct_linear_nmse": 0.4186708253765666
+    },
+    "ood": {
+      "persistence_nmse": 2.128760420462774,
+      "direct_linear_nmse": 0.87308975628591
+    }
+  },
+  "lorenz_cross_1": {
+    "train": {
+      "persistence_nmse": 26.110093994875665,
+      "direct_linear_nmse": 0.39724005676774804
+    },
+    "val": {
+      "persistence_nmse": 23.884558986693392,
+      "direct_linear_nmse": 0.4269742633880288
+    },
+    "id": {
+      "persistence_nmse": 26.777135249999382,
+      "direct_linear_nmse": 0.38493620795782163
+    },
+    "ood": {
+      "persistence_nmse": 2.2192545315129353,
+      "direct_linear_nmse": 0.857534836810911
+    }
+  },
+  "lorenz_cross_2": {
+    "train": {
+      "persistence_nmse": 25.398780229893422,
+      "direct_linear_nmse": 0.39674098068679403
+    },
+    "val": {
+      "persistence_nmse": 26.015720773491676,
+      "direct_linear_nmse": 0.3981195148417496
+    },
+    "id": {
+      "persistence_nmse": 25.95404480858649,
+      "direct_linear_nmse": 0.3782401176778834
+    },
+    "ood": {
+      "persistence_nmse": 2.044073841559722,
+      "direct_linear_nmse": 0.9172860590421937
+    }
+  },
+  "lorenz_fourier_0": {
+    "train": {
+      "persistence_nmse": 24.065643920383426,
+      "direct_linear_nmse": 0.5502772389514234
+    },
+    "val": {
+      "persistence_nmse": 24.42155197530866,
+      "direct_linear_nmse": 0.5542968485249485
+    },
+    "id": {
+      "persistence_nmse": 23.306305663283165,
+      "direct_linear_nmse": 0.567801608315533
+    },
+    "ood": {
+      "persistence_nmse": 1.7793492936663395,
+      "direct_linear_nmse": 0.9148722313388646
+    }
+  },
+  "lorenz_fourier_1": {
+    "train": {
+      "persistence_nmse": 16.87811496097253,
+      "direct_linear_nmse": 0.5186698258069109
+    },
+    "val": {
+      "persistence_nmse": 15.664510000597161,
+      "direct_linear_nmse": 0.5197060656362112
+    },
+    "id": {
+      "persistence_nmse": 16.565984943798018,
+      "direct_linear_nmse": 0.5193107773158506
+    },
+    "ood": {
+      "persistence_nmse": 2.5900772694238956,
+      "direct_linear_nmse": 0.9549673283260333
+    }
+  },
+  "lorenz_fourier_2": {
+    "train": {
+      "persistence_nmse": 14.087000718296403,
+      "direct_linear_nmse": 0.5482393448999745
+    },
+    "val": {
+      "persistence_nmse": 14.304705107280357,
+      "direct_linear_nmse": 0.5378745242587588
+    },
+    "id": {
+      "persistence_nmse": 15.058855551496146,
+      "direct_linear_nmse": 0.5422050501908766
+    },
+    "ood": {
+      "persistence_nmse": 2.0686465548382476,
+      "direct_linear_nmse": 0.9190699940089108
+    }
+  }
+}

@@ -1,0 +1,574 @@
+{
+  "status": "all numerical checks passed",
+  "warning": "Numerical checks support the algebra; they are not a proof or a finite-particle/discrete-training guarantee.",
+  "created_utc": "2026-11-02T10:25:30.620273+00:00",
+  "source_sha256": "9d0f826f1c1fe6ad8fa6eb9d2b03e3913e1604ec5745382a01b4c1b082d1ab99",
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "platform": "macOS-14.6-arm64-arm-64bit-Mach-O"
+  },
+  "threads": 1,
+  "metric_definitions": {
+    "variance_floor": "Minimum eigenvalue of encoder covariance; squared representation units.",
+    "gram_error_frobenius": "Frobenius norm of W^T W - A^{-1}; not a prediction MSE.",
+    "lyapunov": "Dimensionless F+H for the normalized matrix ODE, or the stated scalar Lyapunov.",
+    "derivative_scaled_error": "Absolute central-difference discrepancy divided by max(1, absolute derivative values).",
+    "equilibrium_error": "Maximum of |a*s-1| and |q/a-1|; dimensionless."
+  },
+  "matrix_derivative_checks": [
+    {
+      "seed": 2026110200,
+      "dimension": 2,
+      "kappa": 38.07550476068802,
+      "finite_difference_step": 8.197310368522553e-07,
+      "analytic_derivative": -54.74897470840896,
+      "central_difference_derivative": -54.74897469412212,
+      "absolute_error": 1.4286840155364189e-08,
+      "scaled_error": 2.609517389404163e-10,
+      "covariance_precision_commutator_frobenius": 0.20750667650112695
+    },
+    {
+      "seed": 2026110201,
+      "dimension": 3,
+      "kappa": 28.07473335240839,
+      "finite_difference_step": 5.722297151850583e-07,
+      "analytic_derivative": -136.84083268929842,
+      "central_difference_derivative": -136.84083268474873,
+      "absolute_error": 4.549690402200213e-09,
+      "scaled_error": 3.324804674735087e-11,
+      "covariance_precision_commutator_frobenius": 0.7301750340555352
+    },
+    {
+      "seed": 2026110202,
+      "dimension": 4,
+      "kappa": 10.156067415612757,
+      "finite_difference_step": 3.512950687334207e-06,
+      "analytic_derivative": -16.356618029353903,
+      "central_difference_derivative": -16.356618029546357,
+      "absolute_error": 1.9245405269430194e-10,
+      "scaled_error": 1.1766127468811445e-11,
+      "covariance_precision_commutator_frobenius": 0.6275244379644771
+    },
+    {
+      "seed": 2026110203,
+      "dimension": 5,
+      "kappa": 23.369423224270328,
+      "finite_difference_step": 8.945642358680745e-07,
+      "analytic_derivative": -96.49267395512834,
+      "central_difference_derivative": -96.49267394185763,
+      "absolute_error": 1.3270707199808385e-08,
+      "scaled_error": 1.3753072286067662e-10,
+      "covariance_precision_commutator_frobenius": 0.5450081300791882
+    },
+    {
+      "seed": 2026110204,
+      "dimension": 2,
+      "kappa": 9.62118632963093,
+      "finite_difference_step": 2.3902526024847527e-06,
+      "analytic_derivative": -17.893475024962665,
+      "central_difference_derivative": -17.893475022300503,
+      "absolute_error": 2.662162046362937e-09,
+      "scaled_error": 1.4877836991691287e-10,
+      "covariance_precision_commutator_frobenius": 0.014098184737267046
+    },
+    {
+      "seed": 2026110205,
+      "dimension": 3,
+      "kappa": 8.522561552284635,
+      "finite_difference_step": 3.4836138248185952e-06,
+      "analytic_derivative": -16.061741759521,
+      "central_difference_derivative": -16.061741756702673,
+      "absolute_error": 2.8183251288282918e-09,
+      "scaled_error": 1.7546821328749475e-10,
+      "covariance_precision_commutator_frobenius": 0.07154937654531483
+    },
+    {
+      "seed": 2026110206,
+      "dimension": 4,
+      "kappa": 39.713980028004585,
+      "finite_difference_step": 7.73528093670296e-07,
+      "analytic_derivative": -55.76820986336098,
+      "central_difference_derivative": -55.76820987387296,
+      "absolute_error": 1.051198239565565e-08,
+      "scaled_error": 1.8849416933822804e-10,
+      "covariance_precision_commutator_frobenius": 0.10446034253279558
+    },
+    {
+      "seed": 2026110207,
+      "dimension": 5,
+      "kappa": 19.712693754917513,
+      "finite_difference_step": 2.8198498290838003e-06,
+      "analytic_derivative": -20.13695484618017,
+      "central_difference_derivative": -20.13695485693863,
+      "absolute_error": 1.0758459012549793e-08,
+      "scaled_error": 5.342644450952191e-10,
+      "covariance_precision_commutator_frobenius": 0.4341734820546383
+    },
+    {
+      "seed": 2026110208,
+      "dimension": 2,
+      "kappa": 14.41021208033461,
+      "finite_difference_step": 1.998826507618764e-06,
+      "analytic_derivative": -17.164288867917804,
+      "central_difference_derivative": -17.164288865749523,
+      "absolute_error": 2.1682815543044853e-09,
+      "scaled_error": 1.2632516097752665e-10,
+      "covariance_precision_commutator_frobenius": 0.22795445419095245
+    },
+    {
+      "seed": 2026110209,
+      "dimension": 3,
+      "kappa": 35.77146575388062,
+      "finite_difference_step": 1.3040646928628225e-06,
+      "analytic_derivative": -26.123434882735786,
+      "central_difference_derivative": -26.123434896924525,
+      "absolute_error": 1.418873907255147e-08,
+      "scaled_error": 5.431421682690698e-10,
+      "covariance_precision_commutator_frobenius": 0.27025696466458604
+    },
+    {
+      "seed": 2026110210,
+      "dimension": 4,
+      "kappa": 12.343354118859352,
+      "finite_difference_step": 2.865398310658015e-06,
+      "analytic_derivative": -16.284253508555114,
+      "central_difference_derivative": -16.284253505409513,
+      "absolute_error": 3.145601112919394e-09,
+      "scaled_error": 1.931682721143353e-10,
+      "covariance_precision_commutator_frobenius": 0.08033638920576584
+    },
+    {
+      "seed": 2026110211,
+      "dimension": 5,
+      "kappa": 24.1435905051486,
+      "finite_difference_step": 1.470832178691214e-06,
+      "analytic_derivative": -52.66654413952803,
+      "central_difference_derivative": -52.66654413620468,
+      "absolute_error": 3.3233504836971406e-09,
+      "scaled_error": 6.310173826656785e-11,
+      "covariance_precision_commutator_frobenius": 0.9176699985563013
+    },
+    {
+      "seed": 2026110212,
+      "dimension": 2,
+      "kappa": 11.885999549841548,
+      "finite_difference_step": 1.8721251296439448e-06,
+      "analytic_derivative": -27.752345493217952,
+      "central_difference_derivative": -27.752345489264563,
+      "absolute_error": 3.9533887274956214e-09,
+      "scaled_error": 1.4245241824557643e-10,
+      "covariance_precision_commutator_frobenius": 0.15211440613656413
+    },
+    {
+      "seed": 2026110213,
+      "dimension": 3,
+      "kappa": 21.8250601421553,
+      "finite_difference_step": 2.957279792786266e-06,
+      "analytic_derivative": -11.639690214381822,
+      "central_difference_derivative": -11.639690227740452,
+      "absolute_error": 1.335862975793134e-08,
+      "scaled_error": 1.1476791475166754e-09,
+      "covariance_precision_commutator_frobenius": 0.14171002155487786
+    },
+    {
+      "seed": 2026110214,
+      "dimension": 4,
+      "kappa": 6.2843294524035835,
+      "finite_difference_step": 4.492504629380446e-06,
+      "analytic_derivative": -21.922326705185405,
+      "central_difference_derivative": -21.92232670293305,
+      "absolute_error": 2.252356523513299e-09,
+      "scaled_error": 1.0274258539265986e-10,
+      "covariance_precision_commutator_frobenius": 0.8619772998774189
+    },
+    {
+      "seed": 2026110215,
+      "dimension": 5,
+      "kappa": 37.96780397744347,
+      "finite_difference_step": 9.523457706090038e-07,
+      "analytic_derivative": -81.6757618849093,
+      "central_difference_derivative": -81.67576186458112,
+      "absolute_error": 2.0328187133600295e-08,
+      "scaled_error": 2.488888583891643e-10,
+      "covariance_precision_commutator_frobenius": 0.29047826602950055
+    },
+    {
+      "seed": 2026110216,
+      "dimension": 2,
+      "kappa": 35.459277498529204,
+      "finite_difference_step": 6.092288602779429e-07,
+      "analytic_derivative": -82.42795291883591,
+      "central_difference_derivative": -82.42795290548057,
+      "absolute_error": 1.3355347050492128e-08,
+      "scaled_error": 1.6202449020713517e-10,
+      "covariance_precision_commutator_frobenius": 0.06820394558642284
+    },
+    {
+      "seed": 2026110217,
+      "dimension": 3,
+      "kappa": 14.160116900384786,
+      "finite_difference_step": 1.4554003576777824e-06,
+      "analytic_derivative": -42.18639240315292,
+      "central_difference_derivative": -42.1863923991905,
+      "absolute_error": 3.962419725667132e-09,
+      "scaled_error": 9.392648908682198e-11,
+      "covariance_precision_commutator_frobenius": 0.5532326488597928
+    },
+    {
+      "seed": 2026110218,
+      "dimension": 4,
+      "kappa": 31.639226301653224,
+      "finite_difference_step": 9.006169163498131e-07,
+      "analytic_derivative": -66.38607167764714,
+      "central_difference_derivative": -66.38607165925262,
+      "absolute_error": 1.839451613250276e-08,
+      "scaled_error": 2.77083967580151e-10,
+      "covariance_precision_commutator_frobenius": 0.10325718146640268
+    },
+    {
+      "seed": 2026110219,
+      "dimension": 5,
+      "kappa": 21.455894650214507,
+      "finite_difference_step": 2.2452030286050544e-06,
+      "analytic_derivative": -21.023620680925212,
+      "central_difference_derivative": -21.023620683658844,
+      "absolute_error": 2.7336319874393666e-09,
+      "scaled_error": 1.300266984727399e-10,
+      "covariance_precision_commutator_frobenius": 0.479836482091457
+    }
+  ],
+  "scalar_ode_checks": [
+    {
+      "name": "small_variance",
+      "a": 1.4,
+      "kappa": 3.0,
+      "s0": 0.08,
+      "q0": 1.0,
+      "horizon": 100.0,
+      "solver": "Radau",
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "lyapunov_definition": "phi(a*s) + (q-a)^2/kappa; phi(x)=x-1-log(x)",
+      "analytic_lyapunov_derivative": "-2*s*(q-a)^2",
+      "initial_lyapunov": 1.354589741020376,
+      "certified_variance_floor": 0.06780888959625538,
+      "observed_minimum_variance": 0.07563500787535904,
+      "maximum_sampled_lyapunov_increase": 2.6451235979874736e-23,
+      "final_s": 0.7142857142857143,
+      "final_q": 1.4000000000000001,
+      "final_normalized_equilibrium_error": 2.220446049250313e-16,
+      "evaluations": 8885
+    },
+    {
+      "name": "large_variance",
+      "a": 2.3,
+      "kappa": 12.0,
+      "s0": 3.0,
+      "q0": 0.1,
+      "horizon": 100.0,
+      "solver": "Radau",
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "lyapunov_definition": "phi(a*s) + (q-a)^2/kappa; phi(x)=x-1-log(x)",
+      "analytic_lyapunov_derivative": "-2*s*(q-a)^2",
+      "initial_lyapunov": 4.371811921730119,
+      "certified_variance_floor": 0.002019872184309623,
+      "observed_minimum_variance": 0.3957949448798774,
+      "maximum_sampled_lyapunov_increase": 4.3492523369010636e-23,
+      "final_s": 0.43478260869565216,
+      "final_q": 2.3,
+      "final_normalized_equilibrium_error": 1.1102230246251565e-16,
+      "evaluations": 6991
+    },
+    {
+      "name": "zero_initial_sampler_variance",
+      "a": 1.7,
+      "kappa": 4.0,
+      "s0": 0.05,
+      "q0": 0.0,
+      "horizon": 100.0,
+      "solver": "Radau",
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "lyapunov_definition": "phi(a*s) + (q-a)^2/kappa; phi(x)=x-1-log(x)",
+      "analytic_lyapunov_derivative": "-2*s*(q-a)^2",
+      "initial_lyapunov": 2.272604022491821,
+      "certified_variance_floor": 0.022298580136458208,
+      "observed_minimum_variance": 0.023976504367437132,
+      "maximum_sampled_lyapunov_increase": 9.718273133065613e-23,
+      "final_s": 0.5882352941176471,
+      "final_q": 1.7000000000000004,
+      "final_normalized_equilibrium_error": 2.220446049250313e-16,
+      "evaluations": 11263
+    }
+  ],
+  "unrestricted_matrix_ode_check": {
+    "A": [
+      [
+        1.1261531441270414,
+        -0.06742879116281451
+      ],
+      [
+        -0.06742879116281451,
+        1.273846855872959
+      ]
+    ],
+    "W0": [
+      [
+        0.9390153454733929,
+        -0.2284374322392899
+      ],
+      [
+        0.31662620571746575,
+        0.830000503756984
+      ]
+    ],
+    "Q0": [
+      [
+        0.9752833731772524,
+        0.04628090416443434
+      ],
+      [
+        0.04628090416443439,
+        1.034716626822748
+      ]
+    ],
+    "initial_lyapunov": 0.058144691444612484,
+    "lower_auxiliary_spectral_bound": 0.3470991894078285,
+    "upper_auxiliary_spectral_bound": 2.116289382889225,
+    "covariance_floor": 0.26699937646756033,
+    "covariance_ceiling": 1.9238994389902042,
+    "sufficient_kappa_strict_threshold": 59.372393142880185,
+    "chosen_kappa": 74.21549142860023,
+    "horizon": 40.0,
+    "solver": "Radau",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "evaluations": 5109,
+    "initial_A_gram_commutator_frobenius": 0.012886462355757638,
+    "maximum_sampled_lyapunov_increase": 6.941975965944904e-29,
+    "observed_minimum_covariance_eigenvalue": 0.7268023415120756,
+    "final_gram_error_frobenius": 2.339755514347753e-16,
+    "sampled_trajectory": [
+      {
+        "time": 0.0,
+        "lyapunov": 0.058144691444612484,
+        "minimum_covariance_eigenvalue": 0.7317642504246796,
+        "minimum_precision_eigenvalue": 0.9500000000000001,
+        "gram_error_frobenius": 0.10235362321103901
+      },
+      {
+        "time": 1.3333333333333333,
+        "lyapunov": 1.2783220447802946e-05,
+        "minimum_covariance_eigenvalue": 0.768150643855372,
+        "minimum_precision_eigenvalue": 1.0954676623494555,
+        "gram_error_frobenius": 0.004438542413055597
+      },
+      {
+        "time": 2.6666666666666665,
+        "lyapunov": 2.395798292600643e-08,
+        "minimum_covariance_eigenvalue": 0.7692029244960815,
+        "minimum_precision_eigenvalue": 1.0997824713809885,
+        "gram_error_frobenius": 0.00019485494535415417
+      },
+      {
+        "time": 4.0,
+        "lyapunov": 4.9035528589571246e-11,
+        "minimum_covariance_eigenvalue": 0.7692300394732238,
+        "minimum_precision_eigenvalue": 1.0999895498697299,
+        "gram_error_frobenius": 8.894361157357653e-06
+      },
+      {
+        "time": 5.333333333333333,
+        "lyapunov": 1.05805328435515e-13,
+        "minimum_covariance_eigenvalue": 0.7692307500892216,
+        "minimum_precision_eigenvalue": 1.0999994980021444,
+        "gram_error_frobenius": 4.152700663952764e-07
+      },
+      {
+        "time": 6.666666666666667,
+        "lyapunov": 2.3520111056112165e-16,
+        "minimum_covariance_eigenvalue": 0.7692307687287084,
+        "minimum_precision_eigenvalue": 1.0999999758864554,
+        "gram_error_frobenius": 1.9635261074354842e-08
+      },
+      {
+        "time": 8.0,
+        "lyapunov": 5.301599360005051e-19,
+        "minimum_covariance_eigenvalue": 0.7692307692176372,
+        "minimum_precision_eigenvalue": 1.0999999988432732,
+        "gram_error_frobenius": 9.337054954045238e-10
+      },
+      {
+        "time": 9.333333333333334,
+        "lyapunov": 1.190113010421311e-21,
+        "minimum_covariance_eigenvalue": 0.7692307692304301,
+        "minimum_precision_eigenvalue": 1.0999999999448788,
+        "gram_error_frobenius": 4.4277743813809293e-11
+      },
+      {
+        "time": 10.666666666666666,
+        "lyapunov": 2.138141317893127e-24,
+        "minimum_covariance_eigenvalue": 0.7692307692307624,
+        "minimum_precision_eigenvalue": 1.0999999999976549,
+        "gram_error_frobenius": 1.8777713776681215e-12
+      },
+      {
+        "time": 12.0,
+        "lyapunov": 1.7741111979871233e-26,
+        "minimum_covariance_eigenvalue": 0.7692307692307684,
+        "minimum_precision_eigenvalue": 1.099999999999786,
+        "gram_error_frobenius": 1.7147356161038615e-13
+      },
+      {
+        "time": 13.333333333333334,
+        "lyapunov": 6.509335063237755e-28,
+        "minimum_covariance_eigenvalue": 0.7692307692307693,
+        "minimum_precision_eigenvalue": 1.100000000000041,
+        "gram_error_frobenius": 3.274990693972012e-14
+      },
+      {
+        "time": 14.666666666666666,
+        "lyapunov": 3.0336632186405535e-28,
+        "minimum_covariance_eigenvalue": 0.7692307692307689,
+        "minimum_precision_eigenvalue": 1.0999999999999728,
+        "gram_error_frobenius": 2.243386036402771e-14
+      },
+      {
+        "time": 16.0,
+        "lyapunov": 3.3354025148875905e-29,
+        "minimum_covariance_eigenvalue": 0.7692307692307689,
+        "minimum_precision_eigenvalue": 1.0999999999999914,
+        "gram_error_frobenius": 7.253335028252119e-15
+      },
+      {
+        "time": 17.333333333333332,
+        "lyapunov": 6.656013887802287e-31,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.1000000000000008,
+        "gram_error_frobenius": 7.633098692049962e-16
+      },
+      {
+        "time": 18.666666666666668,
+        "lyapunov": 1.1142660286246792e-29,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.1000000000000052,
+        "gram_error_frobenius": 4.314480135512801e-15
+      },
+      {
+        "time": 20.0,
+        "lyapunov": 1.5111616715640007e-29,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.1000000000000059,
+        "gram_error_frobenius": 4.934841630999667e-15
+      },
+      {
+        "time": 21.333333333333332,
+        "lyapunov": 7.395570986446986e-30,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.100000000000004,
+        "gram_error_frobenius": 3.2089889957583654e-15
+      },
+      {
+        "time": 22.666666666666668,
+        "lyapunov": 8.135128085091684e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307689,
+        "minimum_precision_eigenvalue": 1.100000000000001,
+        "gram_error_frobenius": 8.513375278475198e-16
+      },
+      {
+        "time": 24.0,
+        "lyapunov": 1.3065508742723008e-30,
+        "minimum_covariance_eigenvalue": 0.7692307692307688,
+        "minimum_precision_eigenvalue": 1.0999999999999983,
+        "gram_error_frobenius": 1.531170359415043e-15
+      },
+      {
+        "time": 25.333333333333332,
+        "lyapunov": 4.535950205020818e-30,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.099999999999997,
+        "gram_error_frobenius": 2.634523577771004e-15
+      },
+      {
+        "time": 26.666666666666668,
+        "lyapunov": 1.1339875512552045e-30,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.0999999999999988,
+        "gram_error_frobenius": 1.2731499477457112e-15
+      },
+      {
+        "time": 28.0,
+        "lyapunov": 3.944304526105059e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.0999999999999996,
+        "gram_error_frobenius": 3.998753976337507e-16
+      },
+      {
+        "time": 29.333333333333332,
+        "lyapunov": 2.465190328815662e-32,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.1,
+        "gram_error_frobenius": 1.138063217752167e-16
+      },
+      {
+        "time": 30.666666666666668,
+        "lyapunov": 3.2047474274603605e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307693,
+        "minimum_precision_eigenvalue": 1.1000000000000005,
+        "gram_error_frobenius": 3.4338762476989256e-16
+      },
+      {
+        "time": 32.0,
+        "lyapunov": 2.2186712959340957e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.1000000000000005,
+        "gram_error_frobenius": 5.577506918571668e-16
+      },
+      {
+        "time": 33.333333333333336,
+        "lyapunov": 2.2186712959340957e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.1000000000000005,
+        "gram_error_frobenius": 5.577506918571668e-16
+      },
+      {
+        "time": 34.666666666666664,
+        "lyapunov": 2.2186712959340957e-31,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.1000000000000005,
+        "gram_error_frobenius": 4.441434166503682e-16
+      },
+      {
+        "time": 36.0,
+        "lyapunov": 9.860761315262648e-32,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.1000000000000005,
+        "gram_error_frobenius": 2.2473876566261383e-16
+      },
+      {
+        "time": 37.333333333333336,
+        "lyapunov": 1.232595164407831e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307692,
+        "minimum_precision_eigenvalue": 1.1,
+        "gram_error_frobenius": 2.6376925378252274e-16
+      },
+      {
+        "time": 38.666666666666664,
+        "lyapunov": 1.9721522630525295e-31,
+        "minimum_covariance_eigenvalue": 0.769230769230769,
+        "minimum_precision_eigenvalue": 1.0999999999999999,
+        "gram_error_frobenius": 1.423741994347138e-16
+      },
+      {
+        "time": 40.0,
+        "lyapunov": 2.465190328815662e-31,
+        "minimum_covariance_eigenvalue": 0.7692307692307693,
+        "minimum_precision_eigenvalue": 1.0999999999999999,
+        "gram_error_frobenius": 2.339755514347753e-16
+      }
+    ]
+  }
+}

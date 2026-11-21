@@ -1,0 +1,124 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\begin{center}
+{\Large\bfseries A better SIGReg score can leave the X intact}\\[3pt]
+Two short results for LeJEPA's Epps--Pulley toy experiment
+\end{center}
+
+\textbf{The experiment.}
+Let \(X=(G,\varepsilon G,G_3,\ldots,G_d)\), with independent standard
+Gaussians and an independent uniform sign \(\varepsilon\).
+The repository initializes \(Y=X+\mu\), where \(\mu=(1,1,0,\ldots,0)\).
+Subtracting the known shift gives \(X\): its coordinates are individually
+Gaussian and \(\operatorname{Cov}(X)=I_d\), but
+\[
+ \boxed{X_1^2=X_2^2\ \text{exactly},\qquad
+        \operatorname{Corr}(X_1^2,X_2^2)=1.}
+\]
+
+\textbf{The implemented score.}
+For \(n\) i.i.d.\ vectors and a uniform unit direction \(a\), independent of
+the data, the Epps--Pulley score is
+\[
+ \widehat L_n(a)=n\sum_\ell w_\ell
+       |\widehat\varphi_a(t_\ell)-q_\ell|^2,\qquad
+ \widehat\varphi_a(t)=\frac1n\sum_{i=1}^n e^{it a^\top X^{(i)}},
+ \quad q_\ell=e^{-t_\ell^2/2}.
+\]
+The code averages this over \(m\) directions.
+With \(\varphi_P(b)=\E_{X\sim P}e^{ib^\top X}\), write
+\[
+ R_d(P)=\E_a\sum_\ell w_\ell
+       |\varphi_P(t_\ell a)-q_\ell|^2,\qquad
+ \mathcal E_n(P)=\E_{a,\mathrm{data}}\widehat L_n(a).
+\]
+Here \(R_d\) is the population discrepancy; \(\mathcal E_n\) includes
+finite-batch sampling variation. Averaging more directions does not change
+either expectation.
+
+\textbf{Theorem 1. The intact X has population discrepancy
+\(\boldsymbol{R_d(P_X)=\Theta(d^{-4})}\).}
+
+\textit{Proof.}
+With \(h=a_1a_2\), conditioning on \(\varepsilon\) gives
+\[
+ \varphi_{P_X}(ta)=e^{-t^2/2}\cosh(t^2h).
+\]
+For each nonzero grid frequency, \(\cosh(t^2h)-1\) is comparable to \(h^2\):
+use \(z^2/2\le\cosh z-1\le z^2\cosh(z)/2\) and \(|h|\le1/2\).
+Squaring and using
+\(\E_a h^4=9/[d(d+2)(d+4)(d+6)]\) proves the claim. \(\square\)
+
+\textbf{Theorem 2. Removing the mean can sharply improve the score
+without changing the X.}
+Let \(L_2=\sum_\ell w_\ell q_\ell^2t_\ell^2>0\). Then
+\[
+ R_d(P_Y)-R_d(P_X)=\frac{2L_2}{d}+O(d^{-2}),\qquad
+ \frac{R_d(P_Y)}{R_d(P_X)}=\Theta(d^3),
+\]
+and the expected implemented loss obeys the exact identity
+\[
+ \boxed{\mathcal E_n(P_Y)-\mathcal E_n(P_X)
+       =n\,[R_d(P_Y)-R_d(P_X)].}
+\]
+\textit{Proof.}
+Put \(v=a^\top\mu\). Translation multiplies the characteristic function by
+\(e^{itv}\), hence
+\[
+ R_d(P_Y)-R_d(P_X)
+ =2\E_a\sum_\ell w_\ell q_\ell^2\cosh(t_\ell^2h)
+            [1-\cos(t_\ell v)].
+\]
+Taylor expansion, \(\E v^2=2/d\), \(\E v^4=12/[d(d+2)]\), and
+\(\E h^2=1/[d(d+2)]\) give the first claim; Theorem 1 gives the ratio.
+Finally, for population and empirical characteristic functions \(p,\widehat p\),
+\(\E[n|\widehat p-q|^2]=n|p-q|^2+1-|p|^2\).
+Translation preserves \(|p|\), so the sampling term cancels. \(\square\)
+
+\begin{center}
+\textbf{At \(d=1024,\ n=1000\): subtracting the known shift only}\\[3pt]
+\begin{tabular}{lrr}
+\toprule
+Distribution & Population discrepancy \(R_d\) & Expected score \(\mathcal E_n\)\\
+\midrule
+Shifted X, \(Y\) & \(9.42\times10^{-4}\) & \(1.9941895\)\\
+Centered X, \(X\) & \(3.79\times10^{-12}\) & \(1.0524637\)\\
+True Gaussian & \(0\) & \(1.0524642\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{The actual expected score falls by 47\%, while the X stays intact.}
+The population discrepancy falls by a factor of \(2.49\times10^8\).
+Correcting the mean is real progress; the remaining X nevertheless reaches
+almost the Gaussian expected score. At the repository's original \(n=100\)
+(same \(d=1024\)), the expected score falls by 8.2\%; the population ratio is
+unchanged. These expectations do not determine Adam/SGD trajectories or
+establish equal score distributions.
+
+{\footnotesize
+Default quadrature: \(t_\ell=3\ell/16\), \(\ell=0,\ldots,16\);
+\(w_\ell=(3/8)q_\ell\), halved at both endpoints. Numbers are numerical
+quadrature of the exact expectations. The results also persist for a smooth
+X: replace \(X_2\) by
+\(\rho\varepsilon G+\sqrt{1-\rho^2}H\), for independent standard normal
+\(H\) and fixed \(0<\rho<1\);
+the squared-coordinate correlation is then \(\rho^2\).
+Scope: the SIGReg term, not the full representation-learning objective.
+
+Code, commit \texttt{c293d29}:
+\href{https://github.com/galilai-group/lejepa/blob/c293d291ca87cd4fddee9d3fffe4e914c7272052/lejepa/univariate/epps_pulley.py}{EppsPulley},
+\href{https://github.com/galilai-group/lejepa/blob/c293d291ca87cd4fddee9d3fffe4e914c7272052/lejepa/multivariate/slicing.py}{random slicing},
+\href{https://github.com/galilai-group/lejepa/blob/c293d291ca87cd4fddee9d3fffe4e914c7272052/figures/nonparametric_example.py}{X initialization}.
+}
+\end{document}

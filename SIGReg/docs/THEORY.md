@@ -1,11 +1,34 @@
 # Theory and research status
 
-The mathematical result concerns global minimizers of the expected
+**Current contribution:** [precision sampling](../PRECISION_SAMPLING.md) focuses
+on the loss of spectral anti-collapse protection after random compression.
+It supplies a sharp unrestricted-linear collapse theorem and a concrete
+persistent-direction algorithm, with population convergence proofs for diagonal
+encoders and, under a sufficient sampler-speed condition, unrestricted matrices.
+The document distinguishes these results from established logdet and
+Gaussian-sampling methods and from unproved finite-particle neural-network claims.
+
+**Direct nonlinear extension:** [the nonlinear SIGReg theorem](../theory/NONLINEAR_SIGREG_COLLAPSE.md)
+proves that conditional averaging over weaker factors improves the actual
+expected finite-batch objective under an explicit inequality. It supplies
+nonconstant global optima that omit those factors over a centered Lipschitz
+function class, and a near-optimum prediction-risk bound with representation
+noise. Its weight condition differs from the original linear dimension/batch
+condition; it does not certify arbitrary fixed CNN architectures.
+
+The original mathematical result concerns global minimizers of the expected
 alignment–SIGReg objective over **all** linear encoder matrices. The
 [formal theorem and proof](../theory/main.tex) gives a sufficient condition
 under which every minimizer annihilates the less-correlated input group, while
 a matched spectral objective has only full-rank minimizers in an overlapping
 regime. This is a written proof audit, not proof-assistant verification.
+
+**Nonlinear update, 2 November 2026:** the
+[research directions](../THEORY_RESEARCH_DIRECTIONS.md) add separate
+Gaussian-preserving folding and Hermite-feature counterexamples, quantitative
+downstream-risk bounds, and candidate remedies. Their assumptions and proof
+drafts are explicit; they do not extend the original theorem to arbitrary
+neural networks or establish the novelty of a new training algorithm.
 
 Read the [model guide](MODEL.md) first for the data-generating process and loss.
 The [empirical report](../EMPIRICAL_REPORT.md) describes finite training runs;
@@ -91,13 +114,18 @@ checked against the [official minimal implementation](https://github.com/galilai
 interpretation and integrated directions. [Shared Gaussianization](https://arxiv.org/html/2610.10299v1)
 treats finite-batch bias and local alignment-price criteria.
 [Ziyin et al.](https://arxiv.org/html/2210.00638v2) study spectral selection in
-linear self-supervised learning landscapes. VISReg and λ-JEPA were reviewed at
-abstract level only. These comparisons do not establish novelty.
+linear self-supervised learning landscapes. The original review covered VISReg
+and λ-JEPA at abstract level only; the November 2 update reads the relevant
+VISReg sections and expands the comparison to feature suppression, sufficient
+dimension reduction, and nonlinear redundancy removal. These comparisons do
+not establish novelty.
 
-The remaining research questions are whether the unrestricted optimum admits a
-sharp phase boundary, when equal within-group eigenvalues are optimal, and
-whether selective suppression persists in nonlinear encoders on controlled
-images. The current theorem and restricted asymptotic result concern objective
+The [nonlinear/downstream study](../NONLINEAR_AND_DOWNSTREAM.md) now supplies
+controlled-image CNN evidence and measured downstream prediction costs.
+It does not prove global optimality or complete information loss in those CNNs.
+The remaining theoretical questions include a sharp unrestricted phase boundary,
+equal within-group eigenvalues, and practical nonlinear optimization guarantees.
+The original theorem and restricted asymptotic result concern objective
 preferences; they do not depend on poor optimization or missed directions.
 
 ## Reading and compiling the proof

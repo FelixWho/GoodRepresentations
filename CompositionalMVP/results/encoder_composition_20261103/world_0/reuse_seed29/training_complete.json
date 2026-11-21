@@ -1,0 +1,37 @@
+{
+  "condition": "reuse",
+  "seed": 29,
+  "steps": 4250,
+  "model_digest": "28b3146ad86d645a3b676ae355349b9980022aa3a10cfc6786f2c8bf8f964ce6",
+  "examples": 1104000,
+  "cnn_forward_calls": 4250,
+  "table_forward_layout_calls": 33000,
+  "elapsed_seconds": 861.2247425410023,
+  "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+  "identity": {
+    "config": {
+      "warm_steps": 1000,
+      "main_steps": 3000,
+      "final_steps": 250,
+      "batch": 64,
+      "lr": 0.001,
+      "inner_steps": 4,
+      "inner_lr": 0.1,
+      "gradient_clip": 5.0
+    },
+    "condition": "reuse",
+    "seed": 29,
+    "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+    "source_sha256": "e73783dafe0268f1aa592f783a9ea3deb82b0935aff7ae16b88c7bdf284e6bb0",
+    "implementation": {
+      "composition_core.py": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+      "composition_train.py": "875f6508ce37d0691fc416bcf14b8e28dfd876c07f18bebbcca795e117825eec"
+    },
+    "torch_version": "2.15.0"
+  },
+  "final_sha256": "5965416ad66d22a941cd69927acb660c8f680bc017d3dd8c4c357983d4ff6894",
+  "outer_backward_calls": 4250,
+  "inner_gradient_calls": 12000,
+  "diagnostic_outer_backward_calls": 6,
+  "diagnostic_inner_gradient_calls": 24
+}

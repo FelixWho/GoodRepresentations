@@ -1,12 +1,35 @@
 # What the reported numbers measure
 
-The experiments report **representation variance, variance ratios, spectral
-spread, and custom training objectives**. They do not report a test-set MAE,
-classification accuracy, or reconstruction MSE. The alignment component of
-the objective is a scaled MSE between the two views' representations.
+The original linear experiments report **representation variance, variance
+ratios, spectral spread, and custom training objectives**. The alignment component
+is a scaled MSE between the two views' representations. The November 2026
+[downstream studies](../NONLINEAR_AND_DOWNSTREAM.md) additionally report actual
+held-out factor-prediction MSE. These are different quantities.
 
 [Main results](../EMPIRICAL_REPORT.md) · [Model](MODEL.md) ·
 [Saved files](../results/README.md)
+
+## Downstream prediction metrics
+
+| Metric | Meaning and reference |
+|---|---|
+| Shared-factor test MSE | Mean squared prediction error over held-out objects and the named latent-factor group. Lower is better; always predicting zero has expected MSE 1. Exact view coordinates give Bayes MSE 0.4/0.8 for stronger/weaker factors, or 0.4/0.4 in the equal-correlation control. |
+| Observed-coordinate test MSE | Error predicting the noisy coordinates rendered into an image. The renderer is invertible, so the ideal reference is 0; predicting zero has expected MSE 1. This is not pixel reconstruction MSE. |
+| Population Bayes MSE with representation noise | Analytically optimal shared-factor error for saved linear encoders after specified independent Gaussian noise. It is a robustness scenario, not noise observed during training. |
+| Noise standard deviation / representation RMS | Dimensionless noise strength, sometimes plotted as a percentage. Noise is added before any feature preprocessing. |
+| Fraction of available shared variance recovered | $(1-\mathrm{MSE})/\rho$ for the named factor group. This measures a specified predictor relative to the original-coordinate reference; it is not mutual information and is not clipped to zero or one. |
+
+Raw probes use one global scale; standardized probes rescale each coordinate;
+whitened probes rescale covariance directions. Every transform is fitted only
+on the probe-fitting set. Ridge penalties and MLP checkpoints use validation
+labels; test labels only measure final error. Fitting-label counts exclude the
+separately reported validation labels. Reports state which seed variation or
+paired confidence interval each table or figure displays.
+
+The image study's covariance is estimated on thousands of independent images,
+not on the small training batch. Full covariance rank does not prove that a
+nonlinear encoder retains all input factors. The common-weight objective is
+always labeled separately from downstream MSE.
 
 ## Read the headline numbers
 

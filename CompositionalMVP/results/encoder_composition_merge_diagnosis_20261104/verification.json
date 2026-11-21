@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "frozen_runs": 27,
+  "exact_warmup_replays": 9,
+  "original_warmup_trace_points_reproduced": 90,
+  "original_first_main_gradient_audits_reproduced": 9,
+  "original_accepted_source_hashes_unchanged": true,
+  "final_checkpoint_hashes_unchanged": 27,
+  "scale_cases": 1296,
+  "noisy_source_leaf_observations": 277056,
+  "all_noisy_source_codes_match_unaugmented": true,
+  "candidate_source_ce_median": 1.8028504848480225,
+  "candidate_information_ce_floor_median": 1.2791770251175931,
+  "candidate_optimistic_accuracy_cap_median": 0.4079286482327102,
+  "candidate_scale_gradient_ratios": {
+    "1.0": {
+      "median": 1.0,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    "0.5": {
+      "median": 1543.8652051079266,
+      "minimum": 1.7112207689841943,
+      "maximum": 8223.973413162468
+    },
+    "0.25": {
+      "median": 52325.96817664476,
+      "minimum": 1.1720243542630586,
+      "maximum": 382565.86836317554
+    },
+    "0.1": {
+      "median": 123259.74628369515,
+      "minimum": 0.5007731418387672,
+      "maximum": 886277.9102257635
+    },
+    "2.0": {
+      "median": 2.502028997281184e-07,
+      "minimum": 1.8777918725382246e-08,
+      "maximum": 0.10913192136375816
+    },
+    "4.0": {
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0005915713846478012
+    }
+  },
+  "warmup_used_codes": [
+    4,
+    3,
+    3,
+    5,
+    2,
+    4,
+    4,
+    3,
+    4
+  ],
+  "warmup_final_codes_equal": 8,
+  "warmup_confidence_median": 0.9999299049377441,
+  "warmup_source_accuracy_median": 0.20351398922502995,
+  "diagnostic_source_sha256": {
+    "diagnose_composition_merges.py": "c09cc1cf1504e0906422610fb5bb0ede8be44afcef07f605e6b537fa1a538977",
+    "verify_composition_merge_diagnosis.py": "cd3cf99c756d46e87ef758e174650333669bcfb7983875f12f64af2aab0bb3de"
+  }
+}

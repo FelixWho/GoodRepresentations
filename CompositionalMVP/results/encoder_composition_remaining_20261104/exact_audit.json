@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "world": 0,
+      "passed": true,
+      "model_digest": "03dd1d23a269c13d48d817b285b5082411ea3776dd7b2bcefa04c4fc9ad537fb",
+      "states_checked": 717158,
+      "whole_images_reencoded": 60,
+      "donor_cases_checked": 25088,
+      "metrics": {
+        "source_leaf_best_mapping": 1.0,
+        "source_leaf_ids_used": 7,
+        "source_fitted_leaf_mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "target_leaf_best_mapping": 1.0,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "source_root": 1.0,
+        "small_compound": 1.0,
+        "larger_compound": 1.0,
+        "global_leaf": 1.0,
+        "min_body_rows": 49,
+        "donor_parent": 1.0,
+        "donor_root": 1.0,
+        "pass_all": true,
+        "gates": {
+          "semantics": true,
+          "tables": true,
+          "donors": true,
+          "necessity": true,
+          "root_naming": true,
+          "actual_repeated_use": true
+        }
+      },
+      "artifact_hashes": {
+        "fit.json": "997de6d1fcc6b6a472c28730ed16bd5aa4ed8562429aa6989af98612fe4c6a8d",
+        "model.pt": "f67c9a423e2b64d57e29d3a2f75d296cb5e02e4516a853895190dd171ddd21b6",
+        "grading.json": "915102a62bde0673810d38d1cfb3c57a55289e04d749f41ced51f6c0a7382ead",
+        "frozen_predictions.npz": "161716d8017bb5902a48c3b520e6234a411189a0cc3b82e5ca3d7fa339212744",
+        "donor_replay.npz": "b78e81132748ada43b41638b475e82175a761248809b82ac7a7a2c20df4c6e0e"
+      }
+    },
+    {
+      "world": 1,
+      "passed": true,
+      "model_digest": "7ec2f14b7761ab0419370f40b8fe7cc26d68cd70482b04d57e420ee5bb05297e",
+      "states_checked": 717158,
+      "whole_images_reencoded": 60,
+      "donor_cases_checked": 25088,
+      "metrics": {
+        "source_leaf_best_mapping": 1.0,
+        "source_leaf_ids_used": 7,
+        "source_fitted_leaf_mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "target_leaf_best_mapping": 1.0,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "source_root": 1.0,
+        "small_compound": 1.0,
+        "larger_compound": 1.0,
+        "global_leaf": 1.0,
+        "min_body_rows": 49,
+        "donor_parent": 1.0,
+        "donor_root": 1.0,
+        "pass_all": true,
+        "gates": {
+          "semantics": true,
+          "tables": true,
+          "donors": true,
+          "necessity": true,
+          "root_naming": true,
+          "actual_repeated_use": true
+        }
+      },
+      "artifact_hashes": {
+        "fit.json": "c795328a96fa0fc415bf6ea31beb3a42a6fe6b313b28d3efe9a585b005a3f5e7",
+        "model.pt": "08810f18f4fc3a2e156c8bc5a2a306e5d8d19e46d2999e8b12c1df6f5f3021c4",
+        "grading.json": "c7a2e1ceb66c395cff11e3ff1585a31e81eed3960cac58446b95c562bfac0c53",
+        "frozen_predictions.npz": "711d02c1dbc3ae610429bf27d3ac5553a35dbd6475a9dbdbfeb43bf5e837a26a",
+        "donor_replay.npz": "25f33e971fce13426500d938b0603f8e04a832a1dd55795c1d42a4b406c4136a"
+      }
+    },
+    {
+      "world": 2,
+      "passed": true,
+      "model_digest": "d4ba298f785e86512472dc457ddd1555d495c401951634bd157b07cbb3816f79",
+      "states_checked": 717158,
+      "whole_images_reencoded": 60,
+      "donor_cases_checked": 25088,
+      "metrics": {
+        "source_leaf_best_mapping": 1.0,
+        "source_leaf_ids_used": 7,
+        "source_fitted_leaf_mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "target_leaf_best_mapping": 1.0,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "source_root": 1.0,
+        "small_compound": 1.0,
+        "larger_compound": 1.0,
+        "global_leaf": 1.0,
+        "min_body_rows": 49,
+        "donor_parent": 1.0,
+        "donor_root": 1.0,
+        "pass_all": true,
+        "gates": {
+          "semantics": true,
+          "tables": true,
+          "donors": true,
+          "necessity": true,
+          "root_naming": true,
+          "actual_repeated_use": true
+        }
+      },
+      "artifact_hashes": {
+        "fit.json": "b5506063f9a194de4a560b6f49ae0b352f3110fdfcb0098ae87893661294a220",
+        "model.pt": "2359ed02e280cec00d0a1e8082d21d6d6157f57b8efdc66cff1660c8df12cb5c",
+        "grading.json": "20a3ca22cf7835febe78aa362993328ffd6a001139df3bc63b7507ca47fdc712",
+        "frozen_predictions.npz": "19fa18e5e5b9e0e591b5f6d59913711e995e22acb1b82dc1dc85aa8a6ab28b9c",
+        "donor_replay.npz": "28a299ed8bd366a5cb1997d4961bd18313b1f8b62485a6fcb990e2abd982762e"
+      }
+    }
+  ],
+  "note": "Primary-agent replay using the existing independently written truth checker; no new independent-agent review."
+}

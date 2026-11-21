@@ -1,0 +1,5 @@
+{
+  "amendment_sha256": "a340df80828fd2b72aa798ca6efcc4b908b0383e364551b209150cc1e49e8a93",
+  "checkpoint_sha256": "9288c4734652df0b01d3b970416cbe31365ce4e55f186cb0a1c889cb3b8a0ace",
+  "forward_code_equivalence_checked_on_every_grading_call": true
+}

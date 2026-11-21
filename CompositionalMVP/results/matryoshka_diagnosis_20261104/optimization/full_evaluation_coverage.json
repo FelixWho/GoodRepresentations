@@ -1,0 +1,111 @@
+{
+  "source_sha256": "980625956e77ac4e33eb603aeae711510c053874f51d94263b47a4696a833d19",
+  "evaluation_spec": {
+    "version": 1,
+    "widths": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "primary_width": 64,
+    "noise_repeats": 16,
+    "donor_contexts": 8,
+    "families_per_stratum": 256,
+    "source_probe_fit": 4096,
+    "source_assignment": 2048,
+    "source_compound_fit": 4096,
+    "direct_probe_splits": "first8 primitive probes use primitive_fit4096; seven compound probes use compound_fit4096; assignment selection is not applicable",
+    "ridge": 0.001,
+    "probe_l1_bound": 10.0,
+    "probe_bias_bound": 5.0,
+    "probe_solver": "projected gradient with FISTA; stop projected-gradient infinity norm <1e-8; max200000; recompute final residual before unchanged1e-7 acceptance",
+    "bootstrap_samples": 2000,
+    "bootstrap_unit": "whole independent configuration family, including all renders, contexts and noise repeats",
+    "noise_seeds": [
+      1746688964,
+      4254731213,
+      126160712,
+      4144840356,
+      1810662344,
+      1035274933,
+      516885420,
+      3642197054,
+      2786414270,
+      3141336707,
+      4247519607,
+      2042868839,
+      2922081410,
+      2822947667,
+      530417557,
+      4282524133
+    ],
+    "noise_policy": "NumPy default_rng(stable_seed(port-noise,noise_seeds[repeat],key)); draw full last width64 then take prefix; each key includes assay, source family/chunk and node where applicable",
+    "encoding_batch_size": 128,
+    "assessment_family_chunk_size": 32,
+    "native_values": "mean of individual noisy-run squared errors",
+    "consumed_values": "square error after averaging 16 paired sibling-response contrasts; individual-run error also reported",
+    "mixed_differences": "average 16 paired mixed differences before squared error",
+    "mapping_candidates": 256,
+    "mapping_selection": "sum raw-unit primitive MSE on disjoint source assignment set; lexicographic tie break",
+    "native_quartets": "sign flips preserve all magnitudes and heldout membership",
+    "donor_independence": "each primitive/node donor gets independent whole-observation nonmatching factors and nuisance; same donor metadata across sign variants",
+    "semantic_units": "source-standardized probes are unstandardized before every response contrast",
+    "secondary_budgets": "8/16/32 native primitive, compound and reconstruction curves with independent source-only calibration; no composition-pass claim",
+    "primary_native_diagnostics": "width64 eta.05 frozen primary probes, reconstruction MSE and train-mean constant-prediction MSE on every test stratum",
+    "noise_shifts": "eta0,.025,.1 native diagnostics with primary64 source probes frozen; no refitting or full-transfer claim"
+  },
+  "cases": [
+    {
+      "seed": 0,
+      "arm": "continue",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_0/continue/final.pt",
+      "sha256": "70f4a5af34d25292f413a1c96bac97f9f6142bc8f128cbd74be5fef15a8ec4c5"
+    },
+    {
+      "seed": 0,
+      "arm": "smaller_lr",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_0/smaller_lr/final.pt",
+      "sha256": "d59ff449d1fe212cbc34bb0874650bedb3a9a121dd0c1e5d05736a36002da511"
+    },
+    {
+      "seed": 0,
+      "arm": "reset_optimizer",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_0/reset_optimizer/final.pt",
+      "sha256": "0229afdb9f7435707bfe7fe2d8e75877c23d6cdb8cec856bc58e603687bc684a"
+    },
+    {
+      "seed": 0,
+      "arm": "desaturate_reset",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_0/desaturate_reset/final.pt",
+      "sha256": "18740f7229e1c9e41d262b7e7ce1bcc81a813b99d240e0a355ae47c80173da06"
+    },
+    {
+      "seed": 1,
+      "arm": "continue",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_1/continue/final.pt",
+      "sha256": "e3af537a43313cd5d38c11523dc7ec4b333373732a5d0aa518147732abd24356"
+    },
+    {
+      "seed": 1,
+      "arm": "smaller_lr",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_1/smaller_lr/final.pt",
+      "sha256": "57af2862f58de31975de0b6dbc842ff3ce67512e85e861376bd38aa48bfb795e"
+    },
+    {
+      "seed": 1,
+      "arm": "reset_optimizer",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_1/reset_optimizer/final.pt",
+      "sha256": "cd2efbe69994686632664afa8a2a4ad5905301690e973306b81f4797ab5054f3"
+    },
+    {
+      "seed": 1,
+      "arm": "desaturate_reset",
+      "checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_diagnosis_20261104/optimization/seed_1/desaturate_reset/final.pt",
+      "sha256": "59a4ccdb4bcd493fb2415ecda40ad419652888d3ed9d6b6cb4b5fca3f0079dba"
+    }
+  ],
+  "coverage_expansion": "Evaluate all eight fixed continuation arms, regardless of reconstruction loss. This expands the earlier source-loss-triggered coverage because useful composition could improve even with worse reconstruction. No new weights, training, thresholds, fitting rules, or outcome-based selection.",
+  "main_campaign_manifest_sha256": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+  "optimization_protocol_sha256": "9643d93590588ad45621855567b4b9a8dc4c1f566a75887a36304a17913defec"
+}

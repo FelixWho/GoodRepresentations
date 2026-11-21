@@ -1,0 +1,17 @@
+{
+  "pass_all": false,
+  "model_digest": "b00f4980749538b25264a0a056cc6d7d1add86db5226e399d6a46f4234824f7d",
+  "seconds": 25.262870958002168,
+  "identity": {
+    "grader_sha256": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+    "core_sha256": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+    "world_sha256": "032d17fbc8755b688a2cc8e1c8ff4e9cfccdb13a3a57373f334e5ac156b1a632",
+    "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+    "checkpoint_sha256": "0e475edf74967861909c6333753aa4eb866e2f3e5a7bef2d535abe6d211b8ea1"
+  },
+  "outputs": {
+    "grading.json": "27f521caf4a8939c47b457bf3b94544842a157736870c608068e11b22f02a180",
+    "frozen_predictions.npz": "5254f9ab5d9ad7d695fb1b01a1c327d57d3464f2dd62b57df808e2e5070ed89b",
+    "donor_replay.npz": "b9a194f2c85fb7eeebe53175d662c03f4bd18be95b72e9eb951d56f69778b78e"
+  }
+}

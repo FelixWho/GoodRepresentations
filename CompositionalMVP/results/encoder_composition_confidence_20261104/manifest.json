@@ -1,0 +1,69 @@
+{
+  "original": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_20261103",
+  "jobs": [
+    {
+      "world": 0,
+      "seed": 17
+    },
+    {
+      "world": 0,
+      "seed": 29
+    },
+    {
+      "world": 0,
+      "seed": 43
+    },
+    {
+      "world": 1,
+      "seed": 17
+    },
+    {
+      "world": 1,
+      "seed": 29
+    },
+    {
+      "world": 1,
+      "seed": 43
+    },
+    {
+      "world": 2,
+      "seed": 17
+    },
+    {
+      "world": 2,
+      "seed": 29
+    },
+    {
+      "world": 2,
+      "seed": 43
+    }
+  ],
+  "condition": "reuse",
+  "radius": 2.0,
+  "config": {
+    "warm_steps": 1000,
+    "main_steps": 3000,
+    "final_steps": 250,
+    "batch": 64,
+    "lr": 0.001,
+    "inner_steps": 4,
+    "inner_lr": 0.1,
+    "gradient_clip": 5.0
+  },
+  "workers": 4,
+  "amendment_sha256": "a340df80828fd2b72aa798ca6efcc4b908b0383e364551b209150cc1e49e8a93",
+  "original_implementation": {
+    "composition_world.py": "84fd0996d8d91609548027225b6509384a87ef98abb3515c26059fc87aba7b50",
+    "composition_core.py": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+    "composition_train.py": "875f6508ce37d0691fc416bcf14b8e28dfd876c07f18bebbcca795e117825eec",
+    "composition_grade.py": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+    "composition_experiment.py": "c2cf12295dad6299d0e2d9909fef027a3ee338381814339d1fba4422d33c558a"
+  },
+  "source_data": [
+    "e73783dafe0268f1aa592f783a9ea3deb82b0935aff7ae16b88c7bdf284e6bb0",
+    "10d6085a5a713787b4dde1a569b737716155b7bee76168bb43ce8358711227d6",
+    "412b6a203c101d4952d79c92ae38f25a2a7baddb11381cb398d896a6a5806612"
+  ],
+  "objective": "Unchanged original equally weighted ordinary and reuse loss; leaf score parameterization only.",
+  "protocol_sha256": "d40f1b9fc07b634cb9ff9747d141d9ec0b20bd24771a02d49e78ffc55b0c66a0"
+}

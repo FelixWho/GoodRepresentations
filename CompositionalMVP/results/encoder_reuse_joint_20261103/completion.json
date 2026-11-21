@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "learner_hashes_unchanged": true,
+  "source_fits": 45,
+  "encodings": 54,
+  "common_readouts": 162,
+  "actual_evaluations": 18,
+  "oracle_diagnostics": 9,
+  "no_runtime_failures": true,
+  "report_sha256": "c5569d58c5e51c9dfef5cd3a0a0f1ac6de37f497b1762f5ccacddcd546bc0cba",
+  "figure_sha256": "92aa07751e7028cfd47ab8b3f6114f2b06b4079dfbd9a4d40509dd0ea72dcf75",
+  "postrun_audit_sha256": "f4b6f979f04da84270b8933a09e03229b86a19be9e6814f72575114ca319855b"
+}

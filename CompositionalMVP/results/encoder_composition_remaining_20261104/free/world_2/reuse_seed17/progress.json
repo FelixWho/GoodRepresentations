@@ -1,0 +1,17 @@
+{
+  "step": 4250,
+  "phase": "final",
+  "phase_step": 249,
+  "loss": 1.763183355331421,
+  "ordinary": 1.763183355331421,
+  "reuse": null,
+  "gradient_norm": 0.056033905595541,
+  "elapsed_seconds": 56.48452087500482,
+  "examples": 1104000,
+  "cnn_forward_calls": 4250,
+  "table_forward_layout_calls": 33000,
+  "outer_backward_calls": 4250,
+  "inner_gradient_calls": 12000,
+  "diagnostic_outer_backward_calls": 6,
+  "diagnostic_inner_gradient_calls": 24
+}

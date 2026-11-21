@@ -1,0 +1,150 @@
+{
+  "created_utc": "2026-11-04T22:10:38.293336+00:00",
+  "campaign": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2",
+  "campaign_manifest_sha256": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+  "spec": {
+    "version": 1,
+    "device": "cpu",
+    "threads": 2,
+    "evaluation_observations": 1024,
+    "probe_fit_observations": 1024,
+    "noise_repeats": 4,
+    "batch_size": 64,
+    "bootstrap_repeats": 2000,
+    "gradient_batches": 8,
+    "gradient_batch_size": 32,
+    "splits": [
+      "diagnosis_fit_v1",
+      "diagnosis_eval_v1"
+    ],
+    "data_seed": 20261104,
+    "scope": "Posthoc diagnosis on independent source-distribution observations, not additional primary composition passes.",
+    "mutations": "None to original checkpoints, data, loss, optimizer, runner, or evaluator. Activation substitutions and an exact additive-to-rank8 witness run on disposable copies.",
+    "copy_checks": [
+      "centered pairwise coordinate cosine",
+      "linear CKA",
+      "same-image mean broadcast",
+      "each individual port broadcast",
+      "within-image port permutation",
+      "independent-image port replacement"
+    ],
+    "optimization_checks": [
+      "logged objective trajectories",
+      "tanh saturation and derivative attenuation",
+      "prefix-gradient agreement",
+      "same-class additive witness at unchanged nested loss"
+    ],
+    "interpretation": "High similarity alone is not copying. Require functional interchangeability and compare source variation, collapse and random controls. Saturation alone is not proof of causality. A feasible lower-loss same-class witness establishes suboptimal fitting, not a complete account of the optimizer dynamics."
+  },
+  "runs": [
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/nested/seed_0",
+      "checkpoint_sha256": "36cf06dd503bf498c761a126ece40af029cbbf6ea7576ead10844d80ffd1347b",
+      "evaluation_sha256": "827c00ca9159f5ae28f75faec0ea700d22b015a7401b62f3b933b1fe768a5dc9",
+      "log_sha256": "f962222b40f8231e69567adb71429d1d0318de815a618a385fabc165a9701d6a"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 1,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/nested/seed_1",
+      "checkpoint_sha256": "beb21a42694140abe8133b598a0f739c3adb87e747356b3414ff6ddb346dcd8f",
+      "evaluation_sha256": "9410106bf009333535196da1af684c68d4a1ce4b4fa411f95bdba2793e7f6649",
+      "log_sha256": "afd7baab433e1a8fb800f4c26353273747bf59c9a631ceada339346aba0aa2d8"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/full/seed_0",
+      "checkpoint_sha256": "2207e6d620acd9a4ec0572c228bffebd332ae8883f3fdf400410d04cadbada7e",
+      "evaluation_sha256": "e0a2107b9e2282a582632a015ca3d834f80cea968fba572dbe9a7c92567c5b9f",
+      "log_sha256": "db70b4bdfa307401739b7d29ce0bb67605fad3697fe6edb66f6aca216561e42e"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 1,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/full/seed_1",
+      "checkpoint_sha256": "033876468f1a1dbe985e8d9e8964fa5ff3c1d5e40ea8f51c8610036d2bbe22f1",
+      "evaluation_sha256": "2ada91288dbd542b1e12b533fa8d3b912aaab52949c92615b7dd664852cbe12c",
+      "log_sha256": "32d6e0300465ebf4e74e36d016e3382bd9c68a2db5fda1d7eb48dc7b4778a042"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/full_compute/seed_0",
+      "checkpoint_sha256": "f64abb3e989fad8f3994fb6d726143609fdc4dddf656a7b49f365e930f6e1734",
+      "evaluation_sha256": "dd5b9d6c8ff26bae5ed393d828623cab4549f0b50fc58bf0b48250068513d20e",
+      "log_sha256": "a0e39ad1c4aec29b93bb7d3c8cad4857171e33a5b100eac314340f46e86b5fe6"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 1,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/full_compute/seed_1",
+      "checkpoint_sha256": "cb76c06bac16a2a4b0363ee8ead1b127a45b26dd69870a7364b3a7d245318632",
+      "evaluation_sha256": "fec8d05049572564c72c45286a3bd37670cd41b1f6e386f608f2cf30905126f4",
+      "log_sha256": "e45325ad8ae7f03c50b449a76bcd07d9b30d7f7a7dc81d3ee3bea4494fc13e1f"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/additive/seed_0",
+      "checkpoint_sha256": "6e2b240d8b5e29694d029cd4aa72fd330309278004970585d51180e8f9110859",
+      "evaluation_sha256": "0781c18f47d76968e72ccb930c98ac62dd70ff6731584d962e0456d45f7cc47a",
+      "log_sha256": "8d1eea265a3f07b8ab1c68299797d60e8052333e31e3124d30e48a7a4d1f2a60"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/untied_width/seed_0",
+      "checkpoint_sha256": "01207d853571e4a7e62926237ef390893a542628990f61fb750203a4e95c0e99",
+      "evaluation_sha256": "6e06d4796efcff131708b60b1f60690b685315c434bd021c51cd791b4341f8e9",
+      "log_sha256": "5eced970fc8ef8d18141ad83b5385ce4f0726e8c2f605071cb0c8b32047b5f41"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/untied_params/seed_0",
+      "checkpoint_sha256": "6b55200858f4e654190c805a8239192397311430c647d451d4892bb8ace0dad0",
+      "evaluation_sha256": "c74dfd0123aad3c3b7f79df2dd071752bd44060ebb3f7381695651dbd3451e20",
+      "log_sha256": "8bbdb0073e0d743ba644fa2b85b1eadd2d3613e96250aeedc0ef54b0124f58bd"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/direct/seed_0",
+      "checkpoint_sha256": "026ab402a0abead7c36203be28375fecec37359b364b4b9e47059fa6c38017ec",
+      "evaluation_sha256": "88fe2b2c1e02eee199fdd9a2daf077e2710c0d99a5cb63e43638ecc5d2c4e777",
+      "log_sha256": "1c5a97a8041770217d5ad5c739371661df533be8e31253396743754f7ee8d55e"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/one_child/seed_0",
+      "checkpoint_sha256": "7d6f371af250645f7267a3deccf17fd5c97f7887865d93577f5e674987acc494",
+      "evaluation_sha256": "0bccbdea5e7081f3ff5204b44723ed8be1011b1a52f97123dc0e5ca1e923cd7d",
+      "log_sha256": "a22c0f49d0c557ac18b186320d52411d58b580dacebdd1f15477f3edfe054ab4"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/random/seed_0",
+      "checkpoint_sha256": "955d0bcdfbd63ea311fe4effc0ab96ba39bb69068785f0c7a39251321375675c",
+      "evaluation_sha256": "e426c46bad428a3d9dcdc577f5041b968341026479d5b311623e7e5e4a2d5c64",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "diagnostic_source_sha256": "2f16197d8a8c65c7491c874d8a1ada72e6456138375e73256464871d77eadd0a"
+}

@@ -1,0 +1,41 @@
+{
+  "budget": 50000,
+  "completed_utc": "2026-11-05T08:06:27.153934+00:00",
+  "condition": "untied_width",
+  "family": "objects_image",
+  "final_sha256": "88baf614273b5c933a8a1f16f37bb3bdeb21468de91638c767c84fbc8f19d06e",
+  "full_only_parent": null,
+  "manifest_sha256": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+  "norms": {
+    "cells": [
+      {
+        "combined_row_l1_max": 1.000000238418579,
+        "parameter_count": 38016,
+        "product_row_l1_max": 1.0000001192092896
+      },
+      {
+        "combined_row_l1_max": 1.000000238418579,
+        "parameter_count": 38016,
+        "product_row_l1_max": 1.000000238418579
+      },
+      {
+        "combined_row_l1_max": 1.0000001192092896,
+        "parameter_count": 38016,
+        "product_row_l1_max": 1.000000238418579
+      },
+      {
+        "combined_row_l1_max": 1.000000238418579,
+        "parameter_count": 38016,
+        "product_row_l1_max": 1.000000238418579
+      }
+    ],
+    "head_bias_abs_max": 0.3612692058086395,
+    "head_row_l1_max": 10.00000286102295,
+    "parameter_count": 2713088,
+    "reader_hidden": 512
+  },
+  "objective": "nested",
+  "seed": 0,
+  "step": 50000,
+  "training_seconds": 1141.0550814169983
+}

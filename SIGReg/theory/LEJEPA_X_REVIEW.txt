@@ -1,0 +1,20 @@
+Agent review record - 2026-11-05
+
+Round 1 (review_round1): validity passed; impact and simplicity required revision.
+Replaced the tiny finite-batch score reversal as the second classroom theorem
+with the exact mean-translation control. Removed the A/B/C constant inventory.
+
+Round 2 (review_round2): all criteria passed subject to precision edits.
+Defined characteristic functions and smoothing noise, excluded the zero frequency
+from the comparison argument, distinguished genuine mean correction from removal
+of X dependence, and included the original n=100 case alongside our n=1000 case.
+
+Round 3 (review_round3): impact, simplicity, validity all passed; good to go.
+Reviewer inspected the final one-page render and independently reproduced the
+translation calculation with 128 Beta nodes and 768 angular points.
+Expected score: 1.9941894977 -> 1.0524636995 (47.223486% reduction).
+Exact translation identity numerical residual: 1.1e-16.
+
+Checks: check_sketching_limits.py passes, including direct integration of the
+finite-batch shifted loss and convergence under higher quadrature order.
+These are agent reviews and numerical cross-checks, not external peer review.

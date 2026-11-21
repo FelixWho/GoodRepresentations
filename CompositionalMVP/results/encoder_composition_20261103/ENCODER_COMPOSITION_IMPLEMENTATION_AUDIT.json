@@ -1,0 +1,202 @@
+{
+  "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+  "files": {
+    "composition_world.py": "84fd0996d8d91609548027225b6509384a87ef98abb3515c26059fc87aba7b50",
+    "composition_core.py": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+    "composition_train.py": "875f6508ce37d0691fc416bcf14b8e28dfd876c07f18bebbcca795e117825eec",
+    "composition_grade.py": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+    "composition_experiment.py": "c2cf12295dad6299d0e2d9909fef027a3ee338381814339d1fba4422d33c558a"
+  },
+  "unit_tests": {
+    "command": "../.venv/bin/python -m unittest -v test_composition_audit_independent",
+    "passed": 19,
+    "seconds": 11.342
+  },
+  "actual_batch64_reuse_only_adam": {
+    "active": {
+      "loss": 1.9561386108398438,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.0990956500172615,
+          "grad_is_none": false,
+          "update_norm": 0.022768525406718254
+        },
+        "conv1.weight": {
+          "gradient_norm": 0.0002606517227832228,
+          "grad_is_none": false,
+          "update_norm": 0.011567456647753716
+        },
+        "conv1.bias": {
+          "gradient_norm": 0.00019887019880115986,
+          "grad_is_none": false,
+          "update_norm": 0.003995903301984072
+        },
+        "conv2.weight": {
+          "gradient_norm": 0.0008417631033807993,
+          "grad_is_none": false,
+          "update_norm": 0.04626091197133064
+        },
+        "conv2.bias": {
+          "gradient_norm": 0.00020227207278367132,
+          "grad_is_none": false,
+          "update_norm": 0.0039986600168049335
+        },
+        "output.weight": {
+          "gradient_norm": 0.0038804460782557726,
+          "grad_is_none": false,
+          "update_norm": 0.11679266393184662
+        },
+        "output.bias": {
+          "gradient_norm": 0.00017730197578202933,
+          "grad_is_none": false,
+          "update_norm": 0.002644606865942478
+        }
+      }
+    },
+    "blocked": {
+      "loss": 1.9561386108398438,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.0990956500172615,
+          "grad_is_none": false,
+          "update_norm": 0.022768525406718254
+        },
+        "conv1.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv1.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  },
+  "support_only_visual_gradient_norms": {
+    "conv1.weight": 8.64540743350517e-06,
+    "conv1.bias": 5.790539944428019e-06,
+    "conv2.weight": 3.707973883138038e-05,
+    "conv2.bias": 9.1018300736323e-06,
+    "output.weight": 0.0001319037692155689,
+    "output.bias": 6.47979913992458e-06
+  },
+  "body_gradient_norms": [
+    0.09893619269132614,
+    0.005619526840746403
+  ],
+  "references": [
+    {
+      "world": 0,
+      "identity": {
+        "grader_sha256": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+        "core_sha256": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+        "world_sha256": "5034c58105aa927d808c6ef83c760088b436aa6c170613f6fca58164a7e24db2",
+        "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3"
+      },
+      "reference_verdicts": {
+        "symbolic": true,
+        "leaf_only": false,
+        "root_cache": false,
+        "random": false,
+        "projection": false,
+        "depth_gauge": false,
+        "global_recode": true
+      }
+    },
+    {
+      "world": 1,
+      "identity": {
+        "grader_sha256": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+        "core_sha256": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+        "world_sha256": "e97700ef887ac0c2925a861ad76f40da672e03ad00264410f4533eb77e82d541",
+        "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3"
+      },
+      "reference_verdicts": {
+        "symbolic": true,
+        "leaf_only": false,
+        "root_cache": false,
+        "random": false,
+        "projection": false,
+        "depth_gauge": false,
+        "global_recode": true
+      }
+    },
+    {
+      "world": 2,
+      "identity": {
+        "grader_sha256": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+        "core_sha256": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+        "world_sha256": "032d17fbc8755b688a2cc8e1c8ff4e9cfccdb13a3a57373f334e5ac156b1a632",
+        "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3"
+      },
+      "reference_verdicts": {
+        "symbolic": true,
+        "leaf_only": false,
+        "root_cache": false,
+        "random": false,
+        "projection": false,
+        "depth_gauge": false,
+        "global_recode": true
+      }
+    }
+  ],
+  "independent_reference_replay": {
+    "worlds": [
+      {
+        "world": "results/encoder_composition_20261103/world_0",
+        "triples_replayed": 25088,
+        "cells": 3136,
+        "sensitive_root_triples": 11104,
+        "sampled_lexicographic_receivers_and_donors": 64,
+        "passed": true
+      },
+      {
+        "world": "results/encoder_composition_20261103/world_1",
+        "triples_replayed": 25088,
+        "cells": 3136,
+        "sensitive_root_triples": 11344,
+        "sampled_lexicographic_receivers_and_donors": 64,
+        "passed": true
+      },
+      {
+        "world": "results/encoder_composition_20261103/world_2",
+        "triples_replayed": 25088,
+        "cells": 3136,
+        "sensitive_root_triples": 10976,
+        "sampled_lexicographic_receivers_and_donors": 64,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "unresolved_blockers": [],
+  "accepted": true,
+  "verdict": "ACCEPTED: no unresolved blocking issues",
+  "auditor_agent": "/root/composition_implementation_auditor",
+  "scientific_learner_campaign_run_by_auditor": false,
+  "audit_report_sha256": "462469edeeec6143d894a9850e24367b0ab6fdaadecb018daebc8c2d4097fc29",
+  "independent_tests_sha256": "e245ff30553f1eda36a7c6e28cbc10748420284fe102cca5c48b6cb282632616",
+  "independent_replay_sha256": "67cdbafa7d78a833918dac802cf0e971134bf3ca12edd582775b5565a7d4e994"
+}

@@ -222,6 +222,21 @@ __marimo__/
 # Local research runs; the documented reference results remain versionable.
 SIGReg/results/local/
 
+# Regenerable experiment data, checkpoints, and prediction caches.
+# Previously tracked small SIGReg reference arrays remain versioned.
+# Test fixtures outside results/ remain versionable.
+.venv*/
+CompositionalMVP/results/**/*.npy
+CompositionalMVP/results/**/*.npz
+CompositionalMVP/results/**/*.pt
+CompositionalMVP/results/**/*.pth
+CompositionalMVP/results/**/*.ckpt
+SIGReg/results/**/*.npy
+SIGReg/results/**/*.npz
+SIGReg/results/**/*.pt
+SIGReg/results/**/*.pth
+SIGReg/results/**/*.ckpt
+
 # LaTeX build products and desktop metadata.
 *.aux
 *.fdb_latexmk

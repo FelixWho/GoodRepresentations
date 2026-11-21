@@ -1,0 +1,534 @@
+{
+  "source_sha256": "9fa117516f7091ef65178d2567a736aec3b220c317fb860ee1f12c8580e1221f",
+  "description": "Post-run common cross-product linear probe, fitted on student training data only",
+  "runs": [
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.831840356782042,
+        "id": 0.844309973535598,
+        "heldout": -1.7395407134687249
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.6652659573589765,
+        "id": 0.6758738623723592,
+        "heldout": -3.3276637531605466
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.6504907451443382,
+        "id": 0.6422836402802453,
+        "heldout": -5.28096713152662
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.8052414058457255,
+        "id": 0.7974116563266855,
+        "heldout": -0.4726513441935192
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.9206059626391382,
+        "id": 0.9174467724545242,
+        "heldout": 0.35306649561565506
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.957961117847447,
+        "id": 0.9583670222596445,
+        "heldout": 0.26209410298640623
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.9418431251629116,
+        "id": 0.9343615185323324,
+        "heldout": 0.061566678553861776
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.9881682950701054,
+        "id": 0.9880725261877182,
+        "heldout": 0.5364175000668979
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.557920924651863,
+        "id": 0.5625715190122518,
+        "heldout": -15.42945830661051
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.8187529008539688,
+        "id": 0.8077587379916419,
+        "heldout": -0.5999908557034928
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.7291381158089147,
+        "id": 0.7244484191713405,
+        "heldout": -7.078377034203232
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.5362603678583745,
+        "id": 0.5773404003176174,
+        "heldout": -14.119993033762544
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.8818264016971724,
+        "id": 0.8870016018655666,
+        "heldout": -2.3672383583622896
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.9641468016733917,
+        "id": 0.9649555275396148,
+        "heldout": -0.4564988394710654
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.9488408759401965,
+        "id": 0.9496049076203925,
+        "heldout": -1.3761050536264912
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.9212748097186187,
+        "id": 0.9266593239601767,
+        "heldout": -0.5995089749542932
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.7591668219049315,
+        "id": 0.7690398858221701,
+        "heldout": -13.35282001109584
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.5588766123786841,
+        "id": 0.5678780259567654,
+        "heldout": -11.992180283604045
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.7041006793171266,
+        "id": 0.713306245984728,
+        "heldout": -6.2308195077760375
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.7249749544156985,
+        "id": 0.7344823520465749,
+        "heldout": -5.369478855415632
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.9884937853075045,
+        "id": 0.9891390336643929,
+        "heldout": -0.6398527705602008
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.9880217047330832,
+        "id": 0.9882838348456783,
+        "heldout": -0.11922469556615067
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.9442819918618436,
+        "id": 0.9476280751821116,
+        "heldout": 0.34298474094470766
+      }
+    },
+    {
+      "observation": "linear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.993581574735102,
+        "id": 0.9943757531934498,
+        "heldout": 0.9002757858424374
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.18327138375352103,
+        "id": 0.16664779315612677,
+        "heldout": -5.804822388640415
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.3347475011502984,
+        "id": 0.366414502578709,
+        "heldout": -1.6512045747334803
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.3237688478116285,
+        "id": 0.36177068225249354,
+        "heldout": -2.592239341264165
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 3,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.4478765566636298,
+        "id": 0.45093617132519714,
+        "heldout": -12.044263309095863
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.34367208528646787,
+        "id": 0.39738383210112027,
+        "heldout": -3.6328678248939745
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.7009896209230488,
+        "id": 0.6923803335288312,
+        "heldout": -3.958895517156358
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.5955983122744117,
+        "id": 0.5732031515562976,
+        "heldout": -3.835355668613281
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 0,
+      "primitives": 5,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.9356629298283531,
+        "id": 0.9351842097216507,
+        "heldout": -0.2501697059653538
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.31821559457936943,
+        "id": 0.28955558596046216,
+        "heldout": -4.6691318023049835
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.4837614046881833,
+        "id": 0.5329950801052301,
+        "heldout": -8.92573419399678
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.5136788039829522,
+        "id": 0.5435907298733886,
+        "heldout": -5.265639422751344
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 3,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.3725943611572431,
+        "id": 0.3978152002514983,
+        "heldout": -11.911014828823843
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.6163768049245304,
+        "id": 0.6116151512692258,
+        "heldout": -1.391654419230333
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.6226529771137093,
+        "id": 0.667019744500498,
+        "heldout": -14.57054136244281
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.7210639966983923,
+        "id": 0.74080068880699,
+        "heldout": -6.712986618185077
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 1,
+      "primitives": 5,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.7518518672195719,
+        "id": 0.7551095553753805,
+        "heldout": -7.2363018111032655
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.28048602825136837,
+        "id": 0.25730041169637907,
+        "heldout": -4.924490110187315
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.3801461752157004,
+        "id": 0.4106668171121628,
+        "heldout": -7.401144294715936
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.34323930512033507,
+        "id": 0.32421561948252675,
+        "heldout": -4.37855981950097
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 3,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.4686230274063916,
+        "id": 0.4616815448424998,
+        "heldout": -4.940076834791673
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "sums",
+      "same_cross_feature_product_r2": {
+        "train": 0.7262235654263505,
+        "id": 0.7554090487803424,
+        "heldout": -1.541100099801874
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "cross",
+      "same_cross_feature_product_r2": {
+        "train": 0.8834285292281747,
+        "id": 0.8921777222099116,
+        "heldout": -1.2367391351732682
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "squares",
+      "same_cross_feature_product_r2": {
+        "train": 0.8403589081380131,
+        "id": 0.8330762164617262,
+        "heldout": -4.747346788232152
+      }
+    },
+    {
+      "observation": "nonlinear",
+      "seed": 2,
+      "primitives": 5,
+      "rule": "neural",
+      "same_cross_feature_product_r2": {
+        "train": 0.902072800366891,
+        "id": 0.9106807531552529,
+        "heldout": -3.219179844463767
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "reason": "Use raw Python string literals for two Markdown math sentences; numerical calculation unchanged",
+  "numerical_results_exactly_identical": true,
+  "old_plan_sha256": "46774b028239075e7c61ac6d877b781c4d15a995c90114b946258afe1c438334",
+  "new_plan_sha256": "02ca37b6223e8532c9cf1b6e9942314b7ea4967fe630aae7c8b89638cb230e7a"
+}

@@ -1,0 +1,32 @@
+{
+  "parent_checkpoint": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_0/reuse_seed17/pre_final.pt",
+  "parent_sha256": "c40b23cd7ea51918f8ce7251bc78f699510e9ad43fe45a0b822c994e857747be",
+  "original_identity": {
+    "config": {
+      "warm_steps": 1000,
+      "main_steps": 3000,
+      "final_steps": 250,
+      "batch": 64,
+      "lr": 0.001,
+      "inner_steps": 4,
+      "inner_lr": 0.1,
+      "gradient_clip": 5.0
+    },
+    "condition": "reuse",
+    "seed": 17,
+    "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+    "source_sha256": "e73783dafe0268f1aa592f783a9ea3deb82b0935aff7ae16b88c7bdf284e6bb0",
+    "implementation": {
+      "composition_core.py": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+      "composition_train.py": "875f6508ce37d0691fc416bcf14b8e28dfd876c07f18bebbcca795e117825eec",
+      "composition_confidence_control_py": "a340df80828fd2b72aa798ca6efcc4b908b0383e364551b209150cc1e49e8a93"
+    },
+    "torch_version": "2.15.0"
+  },
+  "continued_step": 4000,
+  "model_optimizer_rng_preserved": true,
+  "discarded_nontraining_audit_probes": [
+    "1500",
+    "2999"
+  ]
+}

@@ -1,7 +1,8 @@
 # SIGReg code and experiment guide
 
 This directory studies selective dimensional collapse under LeJEPA's
-alignment–SIGReg objective in a linear Gaussian model. Start with the
+alignment–SIGReg objective, first in a linear Gaussian model and then in
+controlled nonlinear image encoders. Start with the
 [repository overview](../README.md) for the question and main finding.
 
 The [metric guide](docs/METRICS.md) explains every plotted/reported quantity,
@@ -12,6 +13,19 @@ defines the mathematics. The
 in the [reproduction guide](docs/REPRODUCING.md); saved outputs are described in
 the [results index](results/README.md).
 
+The [nonlinear and downstream update](NONLINEAR_AND_DOWNSTREAM.md) adds actual
+held-out prediction MSEs, separates conditioning from information loss, and
+links the new reproducible studies.
+
+The [current precision-sampling proposal](PRECISION_SAMPLING.md) develops one
+specific failure and algorithm, with complete proofs and a prior-art audit.
+The earlier [theory review](THEORY_RESEARCH_DIRECTIONS.md) remains background
+on nonlinear redundancy, folding, and their semantic limitations.
+
+The [direct nonlinear SIGReg theorem](theory/NONLINEAR_SIGREG_COLLAPSE.md)
+now establishes selective factor removal over a broad Lipschitz encoder class,
+under a different sufficient condition from the original linear theorem.
+
 ## Code map
 
 ### Objective and training
@@ -21,6 +35,29 @@ the [results index](results/README.md).
 | [objective.py](objective.py) | Model parameters, expected finite-batch Epps–Pulley statistic, beta quadrature, theorem certificates, two-variance optimization, population evaluation |
 | [sigreg_full_matrix.py](sigreg_full_matrix.py) | PyTorch training of every entry of a dense encoder matrix; empirical or analytic-batch losses; random or spectral directions |
 | [test_objective.py](test_objective.py) | Twelve tests of formulas, estimator normalization, gradients, quadrature, theorem constants, asymptotics, and rotations |
+| [figure6.py](figure6.py) | LeJEPA Figure 6: directly optimize an X-shaped sample cloud with six sliced Gaussianity tests |
+
+Run `.venv/bin/python SIGReg/figure6.py` from the repository root. It saves
+`figure6.png`, `samples.npz`, and `metrics.json` under
+`SIGReg/results/local/figure6_paper_d128_n100/`. Defaults match the
+[official figure script](https://github.com/galilai-group/lejepa/blob/main/figures/nonparametric_example.py):
+dimension 128, 10 slices, 1,520 Adam steps, learning rate 0.1, seed 0, and X offset 1.
+Use `--d 1024` for Figure 6's main setting, `--n 500` or `--n 1000` to vary
+sample size, and `--shift 0` for standard Gaussian marginals. The CDF statistics
+use the upstream scaling and tail approximation. Earlier `figure6*` outputs
+without `paper` in the directory name used the initial reconstruction settings.
+
+### Nonlinear images and downstream evaluation
+
+| File | Responsibility |
+|---|---|
+| [linear_downstream.py](linear_downstream.py) | Evaluate saved linear checkpoints with population noise risk and validation-selected downstream probes |
+| [nonlinear_images.py](nonlinear_images.py) | Render paired blob images, train all CNN layers, and save independent evaluation features |
+| [nonlinear_campaign.py](nonlinear_campaign.py), [nonlinear_replication.py](nonlinear_replication.py) | Fixed original image campaign and separately planned extra seed pairs |
+| [image_probes.py](image_probes.py), [image_probe_followup.py](image_probe_followup.py) | Train-only feature transforms, ridge/MLP probes, and the larger-label follow-up |
+| [validate_nonlinear_images.py](validate_nonlinear_images.py) | Invert the image renderer and independently check the empirical score with NumPy |
+| [nonlinear_report.py](nonlinear_report.py) | Validate provenance and regenerate image-study tables and figures |
+| [test_nonlinear_images.py](test_nonlinear_images.py), [test_image_probes.py](test_image_probes.py) | Eight renderer, gradient, preprocessing, and probe checks |
 
 ### Experiment plans and validation
 
@@ -41,6 +78,10 @@ the [results index](results/README.md).
 | [report_campaign.py](report_campaign.py) | Generates `EMPIRICAL_REPORT.md` from complete main and follow-up campaigns plus validation outputs |
 | [plot_results.py](plot_results.py) | Plots individual trainer runs described by `manifest.json`, or restricted sweep CSVs |
 | [theory/main.tex](theory/main.tex) | Formal proof and bibliography |
+| [PRECISION_SAMPLING.md](PRECISION_SAMPLING.md) | Chosen algorithm-and-theory proposal, intuitive explanation, scope, and prior art |
+| [theory/SLICED_BARRIER_PROOF.md](theory/SLICED_BARRIER_PROOF.md), [theory/PRECISION_SAMPLER_PROOF.md](theory/PRECISION_SAMPLER_PROOF.md) | Sharp sliced-loss collapse theorem and coupled sampler convergence proofs |
+| [theory/check_sliced_barrier.py](theory/check_sliced_barrier.py), [theory/check_precision_sampler.py](theory/check_precision_sampler.py) | Reproducible formula and population-dynamics checks; these do not train image encoders |
+| [theory/NONLINEAR_SIGREG_COLLAPSE.md](theory/NONLINEAR_SIGREG_COLLAPSE.md), [theory/check_nonlinear_sigreg.py](theory/check_nonlinear_sigreg.py) | Nonlinear conditional-averaging theorem, interval-certified constants, and an independent finite-batch check |
 | [simple_failure.py](simple_failure.py) | Original exploratory two-variance script; retained for history, superseded by `audit.py` for deterministic benchmarks |
 
 The scripts run directly from the repository root; this is a research codebase,

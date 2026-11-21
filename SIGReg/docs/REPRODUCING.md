@@ -31,9 +31,10 @@ make test
 python -m unittest discover -s SIGReg -p 'test_*.py' -v
 ```
 
-The twelve tests cover derivatives, the finite-batch expectation against
+The twenty tests cover derivatives, the finite-batch expectation against
 empirical samples, quadrature, normalization, spectral gradients, spherical
-sensitivity, theorem constants, restricted asymptotics, and rotation invariance.
+sensitivity, theorem constants, restricted asymptotics, rotation invariance,
+the image renderer, CNN gradients, feature preprocessing, and downstream probes.
 
 For an end-to-end workflow check:
 
@@ -47,13 +48,34 @@ Use `make smoke RUN_DIR=SIGReg/results/local/my-smoke` to choose a name. The
 trainer refuses an output directory that already contains a run manifest.
 A smoke run is too short to reproduce the headline result.
 
-## Regenerate the saved report without training
+## Nonlinear images and downstream evaluation
+
+The [nonlinear/downstream update](../NONLINEAR_AND_DOWNSTREAM.md#reproduce-or-inspect-the-evidence)
+gives commands for the new studies. The image campaign has 24 runs in its
+original plan and 10 additional replication runs. Each saved run includes
+source snapshots, encoder checkpoints, and independent evaluation features.
+The linear downstream study reads the 20 existing main-setting checkpoints
+without retraining the encoders.
+
+To rebuild just the nonlinear image report and figure from saved results:
+
+```bash
+python SIGReg/nonlinear_report.py
+```
+
+The larger-probe [report](../results/nonlinear_images_20261101/large_probe_followup/REPORT.md),
+[warm-start extension](../results/nonlinear_images_20261101/large_probe_followup/EXTENSION_REPORT.md),
+and [transfer diagnostic](../results/nonlinear_images_20261101/large_probe_followup/TRANSFER_REPORT.md)
+each give their own reproduction command. These follow-ups fit or evaluate
+downstream decoders on frozen CNNs.
+
+## Regenerate the original linear report without training
 
 ```bash
 make report
 ```
 
-This regenerates campaign summaries, all seven saved figure pairs (PNG/PDF),
+This regenerates the original linear campaign summaries, seven figure pairs (PNG/PDF),
 and `SIGReg/EMPIRICAL_REPORT.md` from saved results. It includes the earlier
 training diagnostics and restricted sweep. It does not retrain or rerun the
 independent validation. `make figures` regenerates those summaries and figures

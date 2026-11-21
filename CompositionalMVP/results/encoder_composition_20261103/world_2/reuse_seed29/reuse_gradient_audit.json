@@ -1,0 +1,248 @@
+{
+  "0": {
+    "active": {
+      "loss": 1.9301981925964355,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.12693995237350464,
+          "grad_is_none": false,
+          "update_norm": 0.025313692167401314
+        },
+        "conv1.weight": {
+          "gradient_norm": 6.219281658559339e-07,
+          "grad_is_none": false,
+          "update_norm": 0.008233757689595222
+        },
+        "conv1.bias": {
+          "gradient_norm": 3.6538776271299866e-07,
+          "grad_is_none": false,
+          "update_norm": 0.003175961086526513
+        },
+        "conv2.weight": {
+          "gradient_norm": 2.233118493677466e-06,
+          "grad_is_none": false,
+          "update_norm": 0.026338672265410423
+        },
+        "conv2.bias": {
+          "gradient_norm": 3.587224739476369e-07,
+          "grad_is_none": false,
+          "update_norm": 0.0032876445911824703
+        },
+        "output.weight": {
+          "gradient_norm": 2.483551043042098e-06,
+          "grad_is_none": false,
+          "update_norm": 0.039190612733364105
+        },
+        "output.bias": {
+          "gradient_norm": 6.159295651286811e-08,
+          "grad_is_none": false,
+          "update_norm": 0.0012102526379749179
+        }
+      }
+    },
+    "blocked": {
+      "loss": 1.9301981925964355,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.12693995237350464,
+          "grad_is_none": false,
+          "update_norm": 0.025313692167401314
+        },
+        "conv1.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv1.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  },
+  "1500": {
+    "active": {
+      "loss": 2.018730401992798,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.11511090397834778,
+          "grad_is_none": false,
+          "update_norm": 0.02130839414894581
+        },
+        "conv1.weight": {
+          "gradient_norm": 5.710824098059675e-07,
+          "grad_is_none": false,
+          "update_norm": 0.008100277744233608
+        },
+        "conv1.bias": {
+          "gradient_norm": 3.32985223394644e-07,
+          "grad_is_none": false,
+          "update_norm": 0.003009493462741375
+        },
+        "conv2.weight": {
+          "gradient_norm": 1.4762997579964576e-06,
+          "grad_is_none": false,
+          "update_norm": 0.023264029994606972
+        },
+        "conv2.bias": {
+          "gradient_norm": 2.537664158808184e-07,
+          "grad_is_none": false,
+          "update_norm": 0.002923018066212535
+        },
+        "output.weight": {
+          "gradient_norm": 1.8091557194566121e-06,
+          "grad_is_none": false,
+          "update_norm": 0.038116179406642914
+        },
+        "output.bias": {
+          "gradient_norm": 5.404323388802368e-08,
+          "grad_is_none": false,
+          "update_norm": 0.0012685880064964294
+        }
+      }
+    },
+    "blocked": {
+      "loss": 2.018730401992798,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.11511090397834778,
+          "grad_is_none": false,
+          "update_norm": 0.02130839414894581
+        },
+        "conv1.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv1.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  },
+  "2999": {
+    "active": {
+      "loss": 1.9315245151519775,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.12320222705602646,
+          "grad_is_none": false,
+          "update_norm": 0.019404098391532898
+        },
+        "conv1.weight": {
+          "gradient_norm": 4.1556955920896144e-07,
+          "grad_is_none": false,
+          "update_norm": 0.007371562998741865
+        },
+        "conv1.bias": {
+          "gradient_norm": 3.425114130095608e-07,
+          "grad_is_none": false,
+          "update_norm": 0.0030272877775132656
+        },
+        "conv2.weight": {
+          "gradient_norm": 1.4692571994601167e-06,
+          "grad_is_none": false,
+          "update_norm": 0.022314084693789482
+        },
+        "conv2.bias": {
+          "gradient_norm": 2.665902343323978e-07,
+          "grad_is_none": false,
+          "update_norm": 0.00314988917671144
+        },
+        "output.weight": {
+          "gradient_norm": 1.5579458931824774e-06,
+          "grad_is_none": false,
+          "update_norm": 0.03466614708304405
+        },
+        "output.bias": {
+          "gradient_norm": 7.981689265079694e-08,
+          "grad_is_none": false,
+          "update_norm": 0.0012149992398917675
+        }
+      }
+    },
+    "blocked": {
+      "loss": 1.9315245151519775,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.12320222705602646,
+          "grad_is_none": false,
+          "update_norm": 0.019404098391532898
+        },
+        "conv1.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv1.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "conv2.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.weight": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        },
+        "output.bias": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  }
+}

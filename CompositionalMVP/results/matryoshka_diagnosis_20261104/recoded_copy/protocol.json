@@ -1,0 +1,69 @@
+{
+  "source_sha256": "7fee929e6f253d7600234f319c0e816b62dced65e4c94616fda4f04214d923e3",
+  "ridge": 0.001,
+  "fit_n": 1024,
+  "eval_n": 1024,
+  "fit_split": "diagnosis_fit_v1",
+  "eval_split": "diagnosis_eval_v1",
+  "seed": 20261104,
+  "scope": "Unlabelled linear information overlap, not semantic recovery or a primary composition test.",
+  "maps": "One centered ridge regression per source port predicts all16 clean codes. No per-coordinate variance normalization. Predictions clipped to[-1,1] before unchanged independent port noise.",
+  "noise_repeats": 4,
+  "cases": [
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/nested/seed_0",
+      "checkpoint_sha256": "36cf06dd503bf498c761a126ece40af029cbbf6ea7576ead10844d80ffd1347b",
+      "evaluation_sha256": "827c00ca9159f5ae28f75faec0ea700d22b015a7401b62f3b933b1fe768a5dc9",
+      "log_sha256": "f962222b40f8231e69567adb71429d1d0318de815a618a385fabc165a9701d6a"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 1,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/nested/seed_1",
+      "checkpoint_sha256": "beb21a42694140abe8133b598a0f739c3adb87e747356b3414ff6ddb346dcd8f",
+      "evaluation_sha256": "9410106bf009333535196da1af684c68d4a1ce4b4fa411f95bdba2793e7f6649",
+      "log_sha256": "afd7baab433e1a8fb800f4c26353273747bf59c9a631ceada339346aba0aa2d8"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/full/seed_0",
+      "checkpoint_sha256": "2207e6d620acd9a4ec0572c228bffebd332ae8883f3fdf400410d04cadbada7e",
+      "evaluation_sha256": "e0a2107b9e2282a582632a015ca3d834f80cea968fba572dbe9a7c92567c5b9f",
+      "log_sha256": "db70b4bdfa307401739b7d29ce0bb67605fad3697fe6edb66f6aca216561e42e"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 1,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/full/seed_1",
+      "checkpoint_sha256": "033876468f1a1dbe985e8d9e8964fa5ff3c1d5e40ea8f51c8610036d2bbe22f1",
+      "evaluation_sha256": "2ada91288dbd542b1e12b533fa8d3b912aaab52949c92615b7dd664852cbe12c",
+      "log_sha256": "32d6e0300465ebf4e74e36d016e3382bd9c68a2db5fda1d7eb48dc7b4778a042"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/additive/seed_0",
+      "checkpoint_sha256": "6e2b240d8b5e29694d029cd4aa72fd330309278004970585d51180e8f9110859",
+      "evaluation_sha256": "0781c18f47d76968e72ccb930c98ac62dd70ff6731584d962e0456d45f7cc47a",
+      "log_sha256": "8d1eea265a3f07b8ab1c68299797d60e8052333e31e3124d30e48a7a4d1f2a60"
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 0,
+      "folder": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/mixed_image/random/seed_0",
+      "checkpoint_sha256": "955d0bcdfbd63ea311fe4effc0ab96ba39bb69068785f0c7a39251321375675c",
+      "evaluation_sha256": "e426c46bad428a3d9dcdc577f5041b968341026479d5b311623e7e5e4a2d5c64",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limitations": "Failure rejects the fitted affine-recoding explanation; it cannot rule out arbitrary nonlinear redundant codes."
+}

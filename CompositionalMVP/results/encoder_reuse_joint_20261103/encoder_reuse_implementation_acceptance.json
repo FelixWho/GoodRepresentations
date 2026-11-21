@@ -1,0 +1,96 @@
+{
+  "accepted": true,
+  "reviewer": "/root/encoder_implementation_auditor",
+  "proposal_sha256": "071cbd71392650f4dc130318b179945bae8a42e82cda3c24ccbe2a0b8e4a9ef6",
+  "learner_source_sha256": {
+    "encoder_reuse_core.py": "12a3990ed4c434e7d5318a235f6460654c4e3151e57efc5288a3c727cb903c70",
+    "encoder_reuse_data.py": "bc12bfd016b168850ac24bd63a8f193a468b0b43d79f8c5f9237f9934af993c2",
+    "encoder_reuse_experiment.py": "42333cb182ec0d25d2d8adefce3162298c742abcdd4e1d313126a52bf0a7e228",
+    "encoder_reuse_grade.py": "e561cbfe19e76e5b5d24a09931d85993e0db92ed9c514e94facda2b2ce9898ae",
+    "image_dsreg_mvp.py": "6dc774e443c2b79e68ad25ac659429b7cd6655a940c20832b623744f835fa190",
+    "image_dsreg_adapter.py": "93bca47203a6c639abb6f3a1e14dd17d7f725a0a028d51619d26f57bc7bb245a",
+    "image_reuse_engine.py": "745affd04e30408af0427175d10c823c7299285bfc3cb37e962abaab64edcc33",
+    "grade_image_dsreg_mvp.py": "970e7838dbc8c61ecef0d3559fa26b7baf5f72b2eb6022fcded8709e2ee0ac03"
+  },
+  "implementation_notes_sha256": "ab8d8b65ae73278ad314ac7f2e83ee84e1988b621c6583bbb7ca50c8c70bc372",
+  "independent_test_source_sha256": "ab9fc3fcccc571fed3e22dfed49d1f816fcd011aa368cbdd78fd27738637f192",
+  "independent_audit_script_sha256": "2268532f49be5c35ba0fe0004e623c7f8e649af84d1624847804f6d0d50f9c48",
+  "vendor_source_files_verified": 30,
+  "tests_run": 53,
+  "independent_tests": 23,
+  "test_failures": 0,
+  "test_errors": 0,
+  "actual_encoder_gradient_evidence": {
+    "software_fixture_only": true,
+    "actual_runner_loss_function": "source_task_loss",
+    "base_loss_used": false,
+    "source_query_loss": 0.9749259352684021,
+    "route_held_fixed": true,
+    "encoder_parameters": {
+      "body.net.1.weight": {
+        "gradient_norm": 2.471566915512085,
+        "update_norm": 0.07054149359464645,
+        "finite": true
+      },
+      "body.net.1.bias": {
+        "gradient_norm": 0.06363306939601898,
+        "update_norm": 0.0029393548611551523,
+        "finite": true
+      },
+      "body.net.3.weight": {
+        "gradient_norm": 0.9473791718482971,
+        "update_norm": 0.02879934012889862,
+        "finite": true
+      },
+      "body.net.3.bias": {
+        "gradient_norm": 0.15194866061210632,
+        "update_norm": 0.002939376747235656,
+        "finite": true
+      },
+      "body.net.5.weight": {
+        "gradient_norm": 0.9699331521987915,
+        "update_norm": 0.005091112107038498,
+        "finite": true
+      },
+      "body.net.5.bias": {
+        "gradient_norm": 0.2808764576911926,
+        "update_norm": 0.0005196122219786048,
+        "finite": true
+      }
+    },
+    "source_label_change_gradient_difference_norm": 8.147056579589844,
+    "detached_control_has_no_encoder_gradient": true,
+    "detached_control_encoder_unchanged": true,
+    "optimizer_contains_all_encoder_parameters": true
+  },
+  "full_experiments_run_by_reviewer": false,
+  "scope": "Implementation matches reviewed protocol; scientific outcomes remain unmeasured.",
+  "pre_run_operationalization": "Two of three paired seeds per dataset must jointly pass common+actual accuracy and beat all encoder controls in direction; no weaker primary criterion.",
+  "checked_areas": [
+    "private/public data boundary",
+    "exact source/target definitions",
+    "estimated width",
+    "source autograd and optimizer",
+    "blocked and same-outcome controls",
+    "loss units and scaling",
+    "episodes and deterministic routing",
+    "no forward clipping",
+    "post-training bases and DSReg",
+    "common fresh readout and warm-up reference",
+    "actual frozen library",
+    "target-only adaptation",
+    "query-label invariance",
+    "spline/affine/one-call shortcuts",
+    "module/coordinate deletion",
+    "noise gate",
+    "scratch persistence",
+    "shuffle interpretation",
+    "post-freeze oracle gate",
+    "factor grading",
+    "macro and per-run decision gates",
+    "gradient/optimization diagnostics",
+    "provenance",
+    "durable failures and completion markers"
+  ],
+  "created_utc": "2026-11-03T16:49:06Z"
+}

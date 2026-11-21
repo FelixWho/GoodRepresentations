@@ -1,0 +1,98 @@
+{
+  "0": {
+    "active": {
+      "loss": 1.956235408782959,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.11876869201660156,
+          "grad_is_none": false,
+          "update_norm": 0.025115730240941048
+        },
+        "assignment": {
+          "gradient_norm": 0.00039628753438591957,
+          "grad_is_none": false,
+          "update_norm": 0.006993798539042473
+        }
+      }
+    },
+    "blocked": {
+      "loss": 1.956235408782959,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.11876869201660156,
+          "grad_is_none": false,
+          "update_norm": 0.025115730240941048
+        },
+        "assignment": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  },
+  "1500": {
+    "active": {
+      "loss": 1.9347816705703735,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.1278534084558487,
+          "grad_is_none": false,
+          "update_norm": 0.02603849023580551
+        },
+        "assignment": {
+          "gradient_norm": 0.0009159050532616675,
+          "grad_is_none": false,
+          "update_norm": 0.006997803226113319
+        }
+      }
+    },
+    "blocked": {
+      "loss": 1.9347816705703735,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.1278534084558487,
+          "grad_is_none": false,
+          "update_norm": 0.02603849023580551
+        },
+        "assignment": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  },
+  "2999": {
+    "active": {
+      "loss": 1.9211888313293457,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.12779343128204346,
+          "grad_is_none": false,
+          "update_norm": 0.025047844275832176
+        },
+        "assignment": {
+          "gradient_norm": 0.0031512118875980377,
+          "grad_is_none": false,
+          "update_norm": 0.006994336843490601
+        }
+      }
+    },
+    "blocked": {
+      "loss": 1.9211888313293457,
+      "parameters": {
+        "bodies": {
+          "gradient_norm": 0.12779343128204346,
+          "grad_is_none": false,
+          "update_norm": 0.025047844275832176
+        },
+        "assignment": {
+          "gradient_norm": 0.0,
+          "grad_is_none": true,
+          "update_norm": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "budget": 52205,
+  "completed_utc": "2026-11-05T09:29:44.341018+00:00",
+  "condition": "full_compute",
+  "family": "objects_image",
+  "final_sha256": "8fb2d426ba3551b496a409a78a854a7dfc35282e0795e60d418c2e7427a2f7d5",
+  "full_only_parent": {
+    "path": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104_solver_v2/runs/objects_image/full/seed_1/final.pt",
+    "sha256": "5b926f47c39b9f5db7630ed742700b2a19a82664feb194f9c69be21892261b88"
+  },
+  "manifest_sha256": "1b1a8f4ae6f24813090978ce7c71b63e2b332e6d8a6684a33b8db6b3c1f9cf8c",
+  "norms": {
+    "cells": [
+      {
+        "combined_row_l1_max": 1.000000238418579,
+        "parameter_count": 38016,
+        "product_row_l1_max": 1.000000238418579
+      }
+    ],
+    "head_bias_abs_max": 0.22490859031677246,
+    "head_row_l1_max": 10.000001907348633,
+    "parameter_count": 2599040,
+    "reader_hidden": 512
+  },
+  "objective": "full",
+  "seed": 1,
+  "step": 52205,
+  "training_seconds": 896.5422601250175
+}

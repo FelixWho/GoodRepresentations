@@ -1,0 +1,8 @@
+{
+  "updated_utc": "2026-11-04T19:18:00.511756+00:00",
+  "runner_alive": false,
+  "observed_final_checkpoint_files": 1,
+  "observed_evaluation_files": 0,
+  "expected_runs": 180,
+  "note": "File counts are progress only. Published report and independent verification validate the evidence."
+}

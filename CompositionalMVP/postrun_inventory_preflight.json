@@ -1,0 +1,1462 @@
+{
+  "manifest_sha256": "7716a086b1ddb4dae2ae7aacad3410cbd66c94c1dd0b32673029c4bf94a07828",
+  "verifier_sha256": "ad83ad60c0b250e063ccd48a10a94524a316a26a8289935049fe74ec05ddffcb",
+  "inventory_only": true,
+  "gpu_used": false,
+  "models_instantiated": false,
+  "expected_runs": 180,
+  "verified_runs": 0,
+  "training_completion_records_valid": 0,
+  "training_checkpoints_verified": 0,
+  "partial_checkpoints_present": 1,
+  "timing_profile_verified": false,
+  "evidence_complete": false,
+  "complete": false,
+  "issues": [],
+  "runs": [
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": true
+    },
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "nested",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 0,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 1,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 2,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 3,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "full_compute",
+      "seed": 4,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "additive",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_width",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "untied_params",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "direct",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "one_child",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 0,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 1,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 2,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 3,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "mixed_image",
+      "condition": "random",
+      "seed": 4,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "nested",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "nested",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "nested",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "nested",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "nested",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full_compute",
+      "seed": 0,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full_compute",
+      "seed": 1,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full_compute",
+      "seed": 2,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full_compute",
+      "seed": 3,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "full_compute",
+      "seed": 4,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "additive",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "additive",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "additive",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "additive",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "additive",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_width",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_width",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_width",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_width",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_width",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_params",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_params",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_params",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_params",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "untied_params",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "direct",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "direct",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "direct",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "direct",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "direct",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "one_child",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "one_child",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "one_child",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "one_child",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "one_child",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "random",
+      "seed": 0,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "random",
+      "seed": 1,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "random",
+      "seed": 2,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "random",
+      "seed": 3,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "objects_image",
+      "condition": "random",
+      "seed": 4,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "nested",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "nested",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "nested",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "nested",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "nested",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full_compute",
+      "seed": 0,
+      "budget": 50334,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full_compute",
+      "seed": 1,
+      "budget": 50334,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full_compute",
+      "seed": 2,
+      "budget": 50334,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full_compute",
+      "seed": 3,
+      "budget": 50334,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "full_compute",
+      "seed": 4,
+      "budget": 50334,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "additive",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "additive",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "additive",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "additive",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "additive",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_width",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_width",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_width",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_width",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_width",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_params",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_params",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_params",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_params",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "untied_params",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "direct",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "direct",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "direct",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "direct",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "direct",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "one_child",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "one_child",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "one_child",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "one_child",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "one_child",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "random",
+      "seed": 0,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "random",
+      "seed": 1,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "random",
+      "seed": 2,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "random",
+      "seed": 3,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "nonlinear_vector",
+      "condition": "random",
+      "seed": 4,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "nested",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "nested",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "nested",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "nested",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "nested",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full_compute",
+      "seed": 0,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full_compute",
+      "seed": 1,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full_compute",
+      "seed": 2,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full_compute",
+      "seed": 3,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "full_compute",
+      "seed": 4,
+      "budget": 52205,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "additive",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "additive",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "additive",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "additive",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "additive",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_width",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_width",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_width",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_width",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_width",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_params",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_params",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_params",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_params",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "untied_params",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "direct",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "direct",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "direct",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "direct",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "direct",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "one_child",
+      "seed": 0,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "one_child",
+      "seed": 1,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "one_child",
+      "seed": 2,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "one_child",
+      "seed": 3,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "one_child",
+      "seed": 4,
+      "budget": 50000,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "random",
+      "seed": 0,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "random",
+      "seed": 1,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "random",
+      "seed": 2,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "random",
+      "seed": 3,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    },
+    {
+      "family": "additive_image",
+      "condition": "random",
+      "seed": 4,
+      "budget": 0,
+      "state": "pending",
+      "partial_checkpoint_present": false
+    }
+  ],
+  "paired_comparisons": {},
+  "composition_claim_scope": "At least four of five verified seed passes per claimed family; improvement alone does not establish composition.",
+  "published_report_verified": false,
+  "elapsed_seconds": 0.009650945663452148
+}

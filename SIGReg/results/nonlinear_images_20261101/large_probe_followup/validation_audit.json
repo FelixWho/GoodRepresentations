@@ -1,0 +1,167 @@
+{
+  "status": "passed",
+  "script_sha256": "f5ed16f3892ef16493983c1e1640e863fa536f2e8541b16fc24fb84553aa9d7a",
+  "inputs_verified": 66,
+  "frozen_encoders": 12,
+  "probe_fits_verified": 72,
+  "transferred_decoders_verified": 12,
+  "shared_data_generating_config": {
+    "d": 32,
+    "rho_strong": 0.6,
+    "rho_weak": 0.2,
+    "layout_seed": 20261101,
+    "swap_layout": false
+  },
+  "main_and_extension_plan_hashes_unchanged": true,
+  "frozen_source_and_snapshot_hashes_match": true,
+  "saved_mlp_selection_uses_minimum_validation_mse": true,
+  "all_group_mse_values_reconstruct_from_per_factor_mse": true,
+  "transferred_x_mse_reconstructs_original_saved_mse": true,
+  "report_only_escaping_fix_exactly_preserved_numerical_results": true,
+  "mlp_selected_epochs": [
+    {
+      "method": "random",
+      "seed": 1,
+      "target": "shared",
+      "epoch": 35
+    },
+    {
+      "method": "random",
+      "seed": 1,
+      "target": "view",
+      "epoch": 200
+    },
+    {
+      "method": "random",
+      "seed": 2,
+      "target": "shared",
+      "epoch": 65
+    },
+    {
+      "method": "random",
+      "seed": 2,
+      "target": "view",
+      "epoch": 200
+    },
+    {
+      "method": "random",
+      "seed": 3,
+      "target": "shared",
+      "epoch": 35
+    },
+    {
+      "method": "random",
+      "seed": 3,
+      "target": "view",
+      "epoch": 195
+    },
+    {
+      "method": "reference",
+      "seed": 1,
+      "target": "shared",
+      "epoch": 70
+    },
+    {
+      "method": "reference",
+      "seed": 1,
+      "target": "view",
+      "epoch": 195
+    },
+    {
+      "method": "reference",
+      "seed": 2,
+      "target": "shared",
+      "epoch": 105
+    },
+    {
+      "method": "reference",
+      "seed": 2,
+      "target": "view",
+      "epoch": 200
+    },
+    {
+      "method": "reference",
+      "seed": 3,
+      "target": "shared",
+      "epoch": 75
+    },
+    {
+      "method": "reference",
+      "seed": 3,
+      "target": "view",
+      "epoch": 200
+    },
+    {
+      "method": "supervised",
+      "seed": 1,
+      "target": "shared",
+      "epoch": 30
+    },
+    {
+      "method": "supervised",
+      "seed": 1,
+      "target": "view",
+      "epoch": 195
+    },
+    {
+      "method": "supervised",
+      "seed": 2,
+      "target": "shared",
+      "epoch": 35
+    },
+    {
+      "method": "supervised",
+      "seed": 2,
+      "target": "view",
+      "epoch": 200
+    },
+    {
+      "method": "supervised",
+      "seed": 3,
+      "target": "shared",
+      "epoch": 30
+    },
+    {
+      "method": "supervised",
+      "seed": 3,
+      "target": "view",
+      "epoch": 200
+    },
+    {
+      "method": "warm_random",
+      "seed": 1,
+      "target": "shared",
+      "epoch": 20
+    },
+    {
+      "method": "warm_random",
+      "seed": 1,
+      "target": "view",
+      "epoch": 195
+    },
+    {
+      "method": "warm_random",
+      "seed": 2,
+      "target": "shared",
+      "epoch": 25
+    },
+    {
+      "method": "warm_random",
+      "seed": 2,
+      "target": "view",
+      "epoch": 175
+    },
+    {
+      "method": "warm_random",
+      "seed": 3,
+      "target": "shared",
+      "epoch": 25
+    },
+    {
+      "method": "warm_random",
+      "seed": 3,
+      "target": "view",
+      "epoch": 185
+    }
+  ]
+}

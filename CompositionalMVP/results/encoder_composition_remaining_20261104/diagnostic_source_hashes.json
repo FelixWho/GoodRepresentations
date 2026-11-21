@@ -1,0 +1,11 @@
+{
+  "audit_composition_budget.py": "a260354908d695469b067caaa5265a268ca13e39a5cda2ec560530b65d211614",
+  "audit_composition_postrun.py": "e4d418624b05b6126c0ea3a7e656e929a309a5061a059392e027e1a37eefaae9",
+  "summarize_remaining_diagnosis.py": "46ac2b9508e871068fd38bcd1dbaa1c645e641f2d94a977c56a10ab368f15774",
+  "compare_composition_confidence.py": "a3b6fbd3e1f8d855082e4f314cc800f709f4ce87396a6f5eaabf7ca230bdbaa2",
+  "solve_composition_source.py": "81def5d5d9a4e485f72bd22fd521d4e60aca6cce22d8bf2dc88a51b405bbb2f6",
+  "grade_composition_exact.py": "a8fa82072094159288313c0abb8040b42f527ec27319dc496a606f56b73e54e6",
+  "check_composition_identifiability.py": "d4f570ff5afc77d1f40cdfd2c3493d98fb09861daa691824367b466617ceaa00",
+  "probe_composition_discrete_moves.py": "b31f47dead1fb69b408f29f7d757da300f60784f8837695788124b1c3e0068cd",
+  "finalize_remaining_diagnosis.py": "4e1a3057022f169ea5209c0f0aa1461e232f158099d47b3a1afca95451205564"
+}

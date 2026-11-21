@@ -1,0 +1,14 @@
+{
+  "image_shape": [
+    1,
+    24,
+    24
+  ],
+  "source_tasks": 6,
+  "target_tasks": 2,
+  "paired_parent_coefficient": 0.9,
+  "learner_inputs": "images,pair membership,opaque task IDs,outcomes",
+  "latent_values_supplied": false,
+  "latent_count_supplied": false,
+  "formula_supplied": false
+}

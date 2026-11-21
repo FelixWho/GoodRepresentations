@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}
+{\Large\bfseries Gaussian-looking projections can hide a bad match}\\[5pt]
+{\normalsize A smooth counterexample in high dimensions}
+\end{center}
+
+\textbf{The example.}
+Let all \(\varepsilon_i\sim\mathrm{Unif}\{-1,1\}\) and
+\(G_i\sim\mathcal N(0,1)\) be independent, and set
+\[
+ X_i=\sqrt r\,\varepsilon_i+\sigma G_i,\qquad
+ \sigma=\tfrac14,\quad r=1-\sigma^2=\tfrac{15}{16}.
+\]
+Write \(P_d=\mathcal L(X_1,\ldots,X_d)\) and
+\(\gamma_d=\mathcal N(0,I_d)\). The data have a smooth positive density,
+mean zero, covariance \(I_d\), and sub-Gaussian tails.
+
+\textbf{The result.}
+For a uniform random unit vector \(a\), independent of \(X\),
+\[
+ \boxed{\quad
+ \E_a\,d_K\!\left(\mathcal L(a^\top X),\mathcal N(0,1)\right)
+       \le C\sqrt{\frac{3}{d+2}}\longrightarrow0,
+ \qquad
+ \operatorname{TV}(P_d,\gamma_d)\longrightarrow1.
+ \quad}
+\]
+Here \(d_K\) is the maximum CDF gap and \(C\) is universal. Typical random
+projections approach Gaussian while the full distributions become almost
+perfectly distinguishable.
+
+\begin{center}
+\includegraphics[width=\linewidth]{output/pdf/gaussian_projections.png}
+\end{center}
+\vspace{-8pt}
+{\footnotesize Illustration: \(d=1024\), 40,000 vectors per law, one random
+unit direction (seed 7). Left: exact densities. Center/right: histograms;
+the center's dashed curve is the standard Gaussian density.}
+
+\textbf{Proof in two steps.}
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\item \textit{Projection: averaging hides the non-Gaussianity.}
+Berry--Esseen, Gaussian convolution, Cauchy--Schwarz, and spherical moments give
+\[
+ \E_a d_K\!\left(\mathcal L(a^\top X),\mathcal N(0,1)\right)
+ \le C\E_a\sum_i|a_i|^3
+ \le C\sqrt{\E_a\sum_i a_i^4}
+ = C\sqrt{\frac{3}{d+2}}.
+\]
+\item \textit{Joint law: the fourth moments still separate the data.}
+The law of large numbers gives
+\[
+ \frac1d\sum_i X_i^4\longrightarrow 3-2r^2\approx1.242
+ \quad\text{under }P_d,
+ \qquad
+ \frac1d\sum_i X_i^4\longrightarrow3
+ \quad\text{under }\gamma_d.
+\]
+A threshold between these constants has both testing errors tending to zero,
+so total variation tends to one.
+\end{enumerate}
+
+\textbf{Takeaway.}
+Gaussian-looking projections can arise from averaging while the joint
+distribution remains wrong. A small projection discrepancy alone cannot
+certify a good match uniformly in dimension. This does not make every matching
+algorithm fail.
+
+{\footnotesize
+Background: classical Berry--Esseen; stronger random-projection bounds:
+Klartag and Sodin,
+\href{https://arxiv.org/abs/1002.3970}{\textit{Variations on the Berry--Esseen theorem}}
+(2010).
+}
+\end{document}

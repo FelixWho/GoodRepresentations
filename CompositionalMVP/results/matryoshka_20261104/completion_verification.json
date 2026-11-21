@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-04T19:16:30.457080+00:00",
+  "runner_pid": 63983,
+  "monitor_pid": 64765,
+  "expected_runs": 180,
+  "watched_sha256": {
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/matryoshka_20261104/manifest.json": "7716a086b1ddb4dae2ae7aacad3410cbd66c94c1dd0b32673029c4bf94a07828",
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/matryoshka_report.py": "634efd82b7ba885f60f867a381412406f208bdbac3970e0be433b27ccb08bfec",
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/verify_matryoshka_outputs.py": "ad83ad60c0b250e063ccd48a10a94524a316a26a8289935049fe74ec05ddffcb",
+    "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/matryoshka_completion_monitor.py": "98b56d215609c28939d41921ab21a4a79688b51e8f86282c1846f5111e799ef7"
+  },
+  "verification_output": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/matryoshka_postrun_verification_20261104.json",
+  "scope": "Observe file completion, regenerate the frozen report, run independent verification. No training changes or automatic restarts.",
+  "updated_utc": "2026-11-04T19:18:00.511756+00:00",
+  "runner_alive": false,
+  "observed_final_checkpoint_files": 1,
+  "observed_evaluation_files": 0,
+  "note": "File counts are progress only. Published report and independent verification validate the evidence.",
+  "completed_utc": "2026-11-04T19:18:02.965754+00:00",
+  "status": "incomplete_or_failed",
+  "verification_exit_code": 2,
+  "published_summary_complete": false
+}

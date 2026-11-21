@@ -1,0 +1,904 @@
+{
+  "condition": "ordinary",
+  "seed": 17,
+  "config": {
+    "warm_steps": 1000,
+    "main_steps": 3000,
+    "final_steps": 250,
+    "batch": 64,
+    "lr": 0.001,
+    "inner_steps": 4,
+    "inner_lr": 0.1,
+    "gradient_clip": 5.0
+  },
+  "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+  "identity": {
+    "config": {
+      "warm_steps": 1000,
+      "main_steps": 3000,
+      "final_steps": 250,
+      "batch": 64,
+      "lr": 0.001,
+      "inner_steps": 4,
+      "inner_lr": 0.1,
+      "gradient_clip": 5.0
+    },
+    "condition": "ordinary",
+    "seed": 17,
+    "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+    "source_sha256": "e73783dafe0268f1aa592f783a9ea3deb82b0935aff7ae16b88c7bdf284e6bb0",
+    "implementation": {
+      "composition_core.py": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+      "composition_train.py": "875f6508ce37d0691fc416bcf14b8e28dfd876c07f18bebbcca795e117825eec"
+    },
+    "torch_version": "2.15.0"
+  },
+  "initial_digest": "c78ed1b4e10be2cee0b444491a4869c1aa5ab29f2a06750da9656f54ea3d8a07",
+  "parser": {
+    "templates": [
+      [
+        1,
+        [
+          0,
+          0,
+          2048,
+          2048,
+          2048,
+          0
+        ]
+      ],
+      [
+        1,
+        [
+          0,
+          2048,
+          2048,
+          2048,
+          0,
+          0
+        ]
+      ],
+      [
+        2,
+        [
+          0,
+          0,
+          2048,
+          2048,
+          0,
+          2048,
+          2048,
+          2048,
+          0,
+          2048,
+          0,
+          0
+        ]
+      ],
+      [
+        2,
+        [
+          0,
+          0,
+          2048,
+          2048,
+          2048,
+          0,
+          2048,
+          2048,
+          2048,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        2,
+        [
+          0,
+          0,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          2048,
+          0,
+          0
+        ]
+      ]
+    ],
+    "roles": [
+      4,
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  "source_groups": [
+    {
+      "hash": "2870ce8a48e483fa4ed977cce8abd75a9b03635a9b99e1b5406d2d20dcea6f2a",
+      "public_id": 1,
+      "count": 4096,
+      "class_weights": [
+        0.8974583745002747,
+        1.0123578310012817,
+        1.019412636756897,
+        1.0211917161941528,
+        1.00713050365448,
+        0.9917675256729126,
+        1.0677789449691772
+      ],
+      "layout": {
+        "hash": "2870ce8a48e483fa4ed977cce8abd75a9b03635a9b99e1b5406d2d20dcea6f2a",
+        "nodes": [
+          {
+            "span": [
+              28,
+              36
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 3
+          },
+          {
+            "span": [
+              52,
+              60
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 3
+          },
+          {
+            "span": [
+              20,
+              68
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 1,
+            "leaf": -1,
+            "depth": 2
+          },
+          {
+            "span": [
+              84,
+              92
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              100
+            ],
+            "left": 2,
+            "right": 3,
+            "op": 0,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              124,
+              132
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 3,
+            "depth": 2
+          },
+          {
+            "span": [
+              148,
+              156
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 4,
+            "depth": 2
+          },
+          {
+            "span": [
+              116,
+              164
+            ],
+            "left": 5,
+            "right": 6,
+            "op": 0,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              172
+            ],
+            "left": 4,
+            "right": 7,
+            "op": 1,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "415e608889c612b3f4e9c6d25f8d0635c78e6eeb04668f17bfacf0b448a90e58",
+      "public_id": 6,
+      "count": 1024,
+      "class_weights": [
+        0.9142857193946838,
+        1.0229769945144653,
+        0.9752380847930908,
+        1.0158730745315552,
+        0.9951409101486206,
+        1.0524152517318726,
+        1.0374873876571655
+      ],
+      "layout": {
+        "hash": "415e608889c612b3f4e9c6d25f8d0635c78e6eeb04668f17bfacf0b448a90e58",
+        "nodes": [
+          {
+            "span": [
+              20,
+              28
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 2
+          },
+          {
+            "span": [
+              44,
+              52
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              60
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 0,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              84,
+              92
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 2
+          },
+          {
+            "span": [
+              108,
+              116
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 3,
+            "depth": 2
+          },
+          {
+            "span": [
+              76,
+              124
+            ],
+            "left": 3,
+            "right": 4,
+            "op": 0,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              132
+            ],
+            "left": 2,
+            "right": 5,
+            "op": 1,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "649f20bfbb1ec4443a5860dae0fbf761b43e799542ae8b34f25533fc79aaec22",
+      "public_id": 4,
+      "count": 343,
+      "class_weights": [
+        0.5384615659713745,
+        1.1666666269302368,
+        1.1666666269302368,
+        1.1666666269302368,
+        1.1666666269302368,
+        1.1666666269302368,
+        1.1666666269302368
+      ],
+      "layout": {
+        "hash": "649f20bfbb1ec4443a5860dae0fbf761b43e799542ae8b34f25533fc79aaec22",
+        "nodes": [
+          {
+            "span": [
+              20,
+              28
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 2
+          },
+          {
+            "span": [
+              44,
+              52
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              60
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 1,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              76,
+              84
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              92
+            ],
+            "left": 2,
+            "right": 3,
+            "op": 0,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "73da8d365665bc1238bc21c59962bc1af433fae0bb4aff41526d7a522565c185",
+      "public_id": 0,
+      "count": 343,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "layout": {
+        "hash": "73da8d365665bc1238bc21c59962bc1af433fae0bb4aff41526d7a522565c185",
+        "nodes": [
+          {
+            "span": [
+              20,
+              28
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 2
+          },
+          {
+            "span": [
+              44,
+              52
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              60
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 0,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              76,
+              84
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              92
+            ],
+            "left": 2,
+            "right": 3,
+            "op": 1,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "b158ab2543dadc1e4dcdb6810933d5c58bd746b976459b035c9b6eee54a0de9f",
+      "public_id": 2,
+      "count": 4096,
+      "class_weights": [
+        0.5653554201126099,
+        1.2215925455093384,
+        1.0876260995864868,
+        1.1473389863967896,
+        1.1473389863967896,
+        1.1518560647964478,
+        1.1339977979660034
+      ],
+      "layout": {
+        "hash": "b158ab2543dadc1e4dcdb6810933d5c58bd746b976459b035c9b6eee54a0de9f",
+        "nodes": [
+          {
+            "span": [
+              28,
+              36
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 3
+          },
+          {
+            "span": [
+              52,
+              60
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 3
+          },
+          {
+            "span": [
+              20,
+              68
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 0,
+            "leaf": -1,
+            "depth": 2
+          },
+          {
+            "span": [
+              84,
+              92
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              100
+            ],
+            "left": 2,
+            "right": 3,
+            "op": 1,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              124,
+              132
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 3,
+            "depth": 2
+          },
+          {
+            "span": [
+              148,
+              156
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 4,
+            "depth": 2
+          },
+          {
+            "span": [
+              116,
+              164
+            ],
+            "left": 5,
+            "right": 6,
+            "op": 1,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              172
+            ],
+            "left": 4,
+            "right": 7,
+            "op": 0,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "e4955fe636acc0333bcace472e5b104e4ebad42b98f332430a4ac9611054bb99",
+      "public_id": 5,
+      "count": 1024,
+      "class_weights": [
+        1.0756303071975708,
+        0.9687795639038086,
+        0.9687795639038086,
+        1.0301810503005981,
+        1.0677789449691772,
+        0.9437788128852844,
+        0.9624060392379761
+      ],
+      "layout": {
+        "hash": "e4955fe636acc0333bcace472e5b104e4ebad42b98f332430a4ac9611054bb99",
+        "nodes": [
+          {
+            "span": [
+              28,
+              36
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 3
+          },
+          {
+            "span": [
+              52,
+              60
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 3
+          },
+          {
+            "span": [
+              20,
+              68
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 1,
+            "leaf": -1,
+            "depth": 2
+          },
+          {
+            "span": [
+              84,
+              92
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              100
+            ],
+            "left": 2,
+            "right": 3,
+            "op": 0,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              116,
+              124
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 3,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              132
+            ],
+            "left": 4,
+            "right": 5,
+            "op": 1,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "e4ef693404bb3d8322f5cb12ab13ea34f493d7d4a9e6026cf9ea8983843446e1",
+      "public_id": 3,
+      "count": 1024,
+      "class_weights": [
+        0.5262076258659363,
+        1.2503052949905396,
+        1.0835978984832764,
+        1.160997748374939,
+        1.3178893327713013,
+        1.1166847944259644,
+        1.160997748374939
+      ],
+      "layout": {
+        "hash": "e4ef693404bb3d8322f5cb12ab13ea34f493d7d4a9e6026cf9ea8983843446e1",
+        "nodes": [
+          {
+            "span": [
+              28,
+              36
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 3
+          },
+          {
+            "span": [
+              52,
+              60
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 3
+          },
+          {
+            "span": [
+              20,
+              68
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 0,
+            "leaf": -1,
+            "depth": 2
+          },
+          {
+            "span": [
+              84,
+              92
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              100
+            ],
+            "left": 2,
+            "right": 3,
+            "op": 1,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              116,
+              124
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 3,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              132
+            ],
+            "left": 4,
+            "right": 5,
+            "op": 0,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    },
+    {
+      "hash": "f850e459094a833acb69894819e24b6438e23db60bd2c981cf26c4959b0e1c17",
+      "public_id": 7,
+      "count": 1024,
+      "class_weights": [
+        0.5187436938285828,
+        1.1166847944259644,
+        1.1893147230148315,
+        1.2190476655960083,
+        1.294563889503479,
+        1.1166847944259644,
+        1.1797235012054443
+      ],
+      "layout": {
+        "hash": "f850e459094a833acb69894819e24b6438e23db60bd2c981cf26c4959b0e1c17",
+        "nodes": [
+          {
+            "span": [
+              20,
+              28
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 0,
+            "depth": 2
+          },
+          {
+            "span": [
+              44,
+              52
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 1,
+            "depth": 2
+          },
+          {
+            "span": [
+              12,
+              60
+            ],
+            "left": 0,
+            "right": 1,
+            "op": 1,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              84,
+              92
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 2,
+            "depth": 2
+          },
+          {
+            "span": [
+              108,
+              116
+            ],
+            "left": -1,
+            "right": -1,
+            "op": -1,
+            "leaf": 3,
+            "depth": 2
+          },
+          {
+            "span": [
+              76,
+              124
+            ],
+            "left": 3,
+            "right": 4,
+            "op": 1,
+            "leaf": -1,
+            "depth": 1
+          },
+          {
+            "span": [
+              4,
+              132
+            ],
+            "left": 2,
+            "right": 5,
+            "op": 0,
+            "leaf": -1,
+            "depth": 0
+          }
+        ]
+      }
+    }
+  ],
+  "sampling": "64 per homogeneous support/query batch; support layout uniform among seven others; warm64 cycled; final40 per each of8",
+  "augmentation": "fresh independent integer block noise on pixel-derived patches, exact marginal of whole-image noise",
+  "root_naming": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "num_threads": 1,
+  "mkldnn": false
+}

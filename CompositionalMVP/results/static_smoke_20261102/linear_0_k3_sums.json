@@ -1,0 +1,155 @@
+{
+  "observation": "linear",
+  "seed": 0,
+  "primitives": 3,
+  "rule": "sums",
+  "teacher_hash": "152f3ffeb91e529eff06c64b605ff30876a08f239fa94938e2d71bd20b8111c8",
+  "initial_backbone_hash": "f6a06a73f4360aea5e7d4320444fb56f048b944c49436590e079b5e114cb8e81",
+  "scores": {
+    "train": {
+      "reconstruction_mse": 0.8476691583409106,
+      "reconstruction_nmse": 0.8476691583403487,
+      "primitive_consistency": 0.00982398260384798,
+      "objective": 0.8486515566012954,
+      "single_factor_r2": 0.49925026259721,
+      "all_primitive_factor_r2": 0.9773507186402591,
+      "composed_factor_r2": 0.9773507186973193,
+      "primitive_product_r2": 0.41871720720963024,
+      "composed_product_r2": 0.41871721358695124,
+      "nonlinear_redundancy_r2": 0.40946312478868413,
+      "primitive_means": [
+        0.0005084816366434097,
+        -0.0021068539936095476,
+        -0.0011375510366633534
+      ],
+      "primitive_variances": [
+        1.004049301147461,
+        0.9967554807662964,
+        1.0077314376831055
+      ]
+    },
+    "val": {
+      "reconstruction_mse": 0.8725402790034109,
+      "reconstruction_nmse": 0.8526697378533711,
+      "primitive_consistency": 0.009461430832743645,
+      "objective": 0.8734864220866853,
+      "single_factor_r2": 0.4859586768302351,
+      "all_primitive_factor_r2": 0.9767845682030695,
+      "composed_factor_r2": 0.9767845676418112,
+      "primitive_product_r2": 0.43390732158499534,
+      "composed_product_r2": 0.4339073274302173,
+      "nonlinear_redundancy_r2": 0.41596116190326704,
+      "primitive_means": [
+        0.14944440126419067,
+        0.06499946117401123,
+        -0.062102604657411575
+      ],
+      "primitive_variances": [
+        1.0302715301513672,
+        0.8880754113197327,
+        1.0836477279663086
+      ]
+    },
+    "id": {
+      "reconstruction_mse": 0.9237837876432009,
+      "reconstruction_nmse": 0.8652932022398794,
+      "primitive_consistency": 0.00996851921081543,
+      "objective": 0.9247806395642825,
+      "single_factor_r2": 0.4846369367254413,
+      "all_primitive_factor_r2": 0.9776340911374618,
+      "composed_factor_r2": 0.9776340909584368,
+      "primitive_product_r2": 0.46536189952678764,
+      "composed_product_r2": 0.46536190659275256,
+      "nonlinear_redundancy_r2": 0.3910048135640889,
+      "primitive_means": [
+        -0.009874622337520123,
+        -0.019010107964277267,
+        -0.21502259373664856
+      ],
+      "primitive_variances": [
+        1.0471442937850952,
+        0.932411253452301,
+        0.9946229457855225
+      ]
+    },
+    "heldout": {
+      "reconstruction_mse": 0.9577239498843964,
+      "reconstruction_nmse": 0.6665985844196983,
+      "primitive_consistency": 0.017579177394509315,
+      "objective": 0.9594818676238472,
+      "single_factor_r2": -1.4182461964710074,
+      "all_primitive_factor_r2": 0.8529395494911877,
+      "composed_factor_r2": 0.8529395471476909,
+      "primitive_product_r2": -11.950543717292437,
+      "composed_product_r2": -11.950543789811208,
+      "nonlinear_redundancy_r2": -5.0835167903123235,
+      "primitive_means": [
+        -0.4402850270271301,
+        0.417826771736145,
+        1.8685433864593506
+      ],
+      "primitive_variances": [
+        0.5536990165710449,
+        0.18371383845806122,
+        0.27274397015571594
+      ]
+    }
+  },
+  "normalization": {
+    "reference_mean_max": 2.2351741790771484e-08,
+    "reference_variance_max_error": 5.960464477539063e-08,
+    "raw_reference_std_min": 0.3950310945510864,
+    "assignment": [
+      {
+        "coordinate": 0,
+        "factor": 0,
+        "weights": [
+          [
+            -0.1298433955241977
+          ],
+          [
+            -0.4067673056987707
+          ]
+        ]
+      },
+      {
+        "coordinate": 1,
+        "factor": 1,
+        "weights": [
+          [
+            -0.13908223636430617
+          ],
+          [
+            0.5340419605193475
+          ]
+        ]
+      },
+      {
+        "coordinate": 2,
+        "factor": 2,
+        "weights": [
+          [
+            0.02361234330600181
+          ],
+          [
+            0.14581167893434374
+          ]
+        ]
+      }
+    ]
+  },
+  "parameters": 611,
+  "encoder_parameters": 579,
+  "elapsed_seconds": 0.053603290987666696,
+  "history": [
+    {
+      "optimizer_step": 50,
+      "validation_objective": 0.8734863996505737,
+      "validation_fidelity": 0.8725402355194092,
+      "validation_consistency": 0.00946142990142107,
+      "training_fidelity": 0.8087440729141235,
+      "raw_reference_std_min": 0.3950310945510864
+    }
+  ],
+  "task": "same_snapshot_other_view_teacher_reconstruction"
+}

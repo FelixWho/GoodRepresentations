@@ -1,0 +1,2546 @@
+{
+  "complete": true,
+  "paired_runs": 9,
+  "conditions": {
+    "original": {
+      "source_leaf_best_mapping": 0.5714285714285714,
+      "target_leaf_best_mapping": 0.5714285714285714,
+      "source_leaf_ids_used": 4.0,
+      "source_root": 0.24284221402631193,
+      "small_compound": 0.19456028015895527,
+      "larger_compound": 0.18977679536481276,
+      "global_leaf": 0.5714285714285714,
+      "min_body_rows": 8.0,
+      "donor_parent": 0.1447704081632653,
+      "donor_root": 0.14094213530822955,
+      "passing_runs": 0,
+      "perfect_primitive_runs": 0,
+      "gate_pass_counts": {
+        "semantics": 0,
+        "tables": 0,
+        "donors": 0,
+        "necessity": 0,
+        "root_naming": 1,
+        "actual_repeated_use": 9,
+        "detach_correct": 9,
+        "operator_gate": 9,
+        "frozen": 9
+      }
+    },
+    "controlled": {
+      "source_leaf_best_mapping": 0.7142857142857143,
+      "target_leaf_best_mapping": 0.7142857142857143,
+      "source_leaf_ids_used": 5.0,
+      "source_root": 0.30559530901540843,
+      "small_compound": 0.23115712266063745,
+      "larger_compound": 0.2234835958405924,
+      "global_leaf": 0.7142857142857143,
+      "min_body_rows": 9.0,
+      "donor_parent": 0.15790979853479853,
+      "donor_root": 0.1517187900025097,
+      "passing_runs": 0,
+      "perfect_primitive_runs": 0,
+      "gate_pass_counts": {
+        "semantics": 0,
+        "tables": 0,
+        "donors": 0,
+        "necessity": 1,
+        "root_naming": 0,
+        "actual_repeated_use": 9,
+        "detach_correct": 9,
+        "operator_gate": 9,
+        "frozen": 9
+      }
+    }
+  },
+  "paired_differences": {
+    "source_leaf_best_mapping": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.2857142857142857
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.28571428571428575
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": 0.42857142857142855
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": -0.1428571428571429
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.4285714285714286
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 0.1428571428571429
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.1428571428571429
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.28571428571428575
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 0.1428571428571429
+      }
+    ],
+    "target_leaf_best_mapping": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.2857142857142857
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.28571428571428575
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": 0.425151832460733
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": -0.1428571428571429
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.38615531318910534
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 0.1428571428571429
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.1428571428571429
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.28571428571428575
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 0.1428571428571429
+      }
+    ],
+    "source_leaf_ids_used": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 2
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 2
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": 3
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": -1
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 3
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 1
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 1
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 2
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 1
+      }
+    ],
+    "source_root": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.08335034846233852
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.08382635766429741
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": 0.08350263557155133
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": -0.012700881598462
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.10791285959423474
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 0.07620610197136884
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.04086566691217117
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.20015599630178388
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 0.024922002116956
+      }
+    ],
+    "small_compound": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.07220478469633546
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.01682134169965005
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": -0.008087994997965892
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": 0.002234755334081018
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.16929830770250395
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 0.0013248482369878911
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.026669527064767995
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.18202694515947448
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": -0.02373520189323175
+      }
+    ],
+    "larger_compound": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.06152109153404406
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.015004155431450727
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": -0.006948390877219213
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": 0.008668424934003882
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.1635731762095977
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 0.001111100699769857
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.022796711189142727
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.1649710659527886
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": -0.023809023888737985
+      }
+    ],
+    "global_leaf": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.2857142857142857
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.28571428571428575
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": 0.42527950840658874
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": -0.1428571428571429
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.3190514023561005
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": 0.1428571428571429
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.1428571428571429
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.28571428571428575
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 0.1428571428571429
+      }
+    ],
+    "min_body_rows": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 6
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": -5
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": -1
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": -1
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 10
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": -2
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 1
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 12
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 2
+      }
+    ],
+    "donor_parent": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.01505265567765568
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": -0.00914115646258501
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": -0.004840397697540549
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": 0.030824829931972775
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.08823096546310832
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": -0.008642399267399237
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": -0.0038265306122448883
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.16759877027734169
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 0.024193812140240717
+      }
+    ],
+    "donor_root": [
+      {
+        "world": 0,
+        "seed": 17,
+        "difference": 0.017690883907710148
+      },
+      {
+        "world": 0,
+        "seed": 29,
+        "difference": 0.015061191159343401
+      },
+      {
+        "world": 0,
+        "seed": 43,
+        "difference": -0.0017955090594855005
+      },
+      {
+        "world": 1,
+        "seed": 17,
+        "difference": 0.026578831040304896
+      },
+      {
+        "world": 1,
+        "seed": 29,
+        "difference": 0.038433917222026354
+      },
+      {
+        "world": 1,
+        "seed": 43,
+        "difference": -0.024638510788825896
+      },
+      {
+        "world": 2,
+        "seed": 17,
+        "difference": 0.001425638631521009
+      },
+      {
+        "world": 2,
+        "seed": 29,
+        "difference": 0.11921641611277489
+      },
+      {
+        "world": 2,
+        "seed": 43,
+        "difference": 0.006028879095704348
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "world": 0,
+      "seed": 17,
+      "original": {
+        "source_leaf_best_mapping": 0.5714285714285714,
+        "source_leaf_ids_used": 4,
+        "source_fitted_leaf_mapping": [
+          2,
+          4,
+          3,
+          5,
+          0,
+          1,
+          6
+        ],
+        "target_leaf_best_mapping": 0.5714285714285714,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          48082.0,
+          0.0,
+          47477.0,
+          47750.0,
+          0.0,
+          0.0
+        ],
+        "source_root": 0.26498312711550487,
+        "small_compound": 0.16942632800503285,
+        "larger_compound": 0.16891171686092155,
+        "global_leaf": 0.5714285714285714,
+        "min_body_rows": 7,
+        "donor_parent": 0.14285714285714285,
+        "donor_root": 0.13402790609479956,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.8571428571428571,
+        "source_leaf_ids_used": 6,
+        "source_fitted_leaf_mapping": [
+          5,
+          2,
+          4,
+          3,
+          0,
+          1,
+          6
+        ],
+        "target_leaf_best_mapping": 0.8571428571428571,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          0.0,
+          47887.0
+        ],
+        "source_root": 0.3483334755778434,
+        "small_compound": 0.2416311127013683,
+        "larger_compound": 0.2304328083949656,
+        "global_leaf": 0.8571428571428571,
+        "min_body_rows": 13,
+        "donor_parent": 0.15790979853479853,
+        "donor_root": 0.1517187900025097,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 17,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_0/reuse_seed17",
+        "model_digest": "2950d97a6e0f7d3fe6d7d4428d80c2f285cc0da320319bf2378fc571b83dd2c1",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.2416311127013683,
+          "6": 0.23335404007300756,
+          "7": 0.22892073275389388,
+          "8": 0.22902365235799538
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.2040816326530612,
+          "small/S/port0/donorP": 0.19387755102040818,
+          "6/S/port0/donorS": 0.20918367346938774,
+          "6/S/port0/donorP": 0.19132653061224492,
+          "7/S/port0/donorS": 0.2028061224489796,
+          "7/S/port0/donorP": 0.17346938775510204,
+          "8/S/port0/donorS": 0.1798469387755102,
+          "8/S/port0/donorP": 0.17729591836734696,
+          "small/S/port1/donorS": 0.1683673469387755,
+          "small/S/port1/donorP": 0.17091836734693874,
+          "6/S/port1/donorS": 0.18112244897959182,
+          "6/S/port1/donorP": 0.1721938775510204,
+          "7/S/port1/donorS": 0.1556122448979592,
+          "7/S/port1/donorP": 0.14795918367346936,
+          "8/S/port1/donorS": 0.15943877551020408,
+          "8/S/port1/donorP": 0.1479591836734694,
+          "small/P/port0/donorS": 0.11847527472527473,
+          "small/P/port0/donorP": 0.12568681318681318,
+          "6/P/port0/donorS": 0.15705128205128208,
+          "6/P/port0/donorP": 0.15865384615384617,
+          "7/P/port0/donorS": 0.15682234432234435,
+          "7/P/port0/donorP": 0.15705128205128208,
+          "8/P/port0/donorS": 0.15682234432234435,
+          "8/P/port0/donorP": 0.15705128205128208,
+          "small/P/port1/donorS": 0.17834249084249085,
+          "small/P/port1/donorP": 0.15716575091575088,
+          "6/P/port1/donorS": 0.15293040293040297,
+          "6/P/port1/donorP": 0.15098443223443225,
+          "7/P/port1/donorS": 0.1214514652014652,
+          "7/P/port1/donorP": 0.12843406593406592,
+          "8/P/port1/donorS": 0.16632326007326007,
+          "8/P/port1/donorP": 0.13484432234432234
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.14123475370882682,
+          "6/port0": 0.1702597735802785,
+          "7/port0": 0.17110192028366372,
+          "8/port0": 0.13970901170641953,
+          "small/port1": 0.16654515281516513,
+          "6/port1": 0.14135313117396617,
+          "7/port1": 0.16208444883105327,
+          "8/port1": 0.13095712146791388
+        },
+        "initial_digest": "c78ed1b4e10be2cee0b444491a4869c1aa5ab29f2a06750da9656f54ea3d8a07",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 142819292929653814814437430286259048613,
+            "inc": 168421651077735423113470296478247551595
+          },
+          "has_uint32": 1,
+          "uinteger": 1856092230
+        },
+        "seconds": 5.809202249991358
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5910581350326538,
+        "final_prototype_raw_norms": [
+          15.441546440124512,
+          15.367059707641602,
+          13.132905960083008,
+          12.608813285827637,
+          13.505399703979492,
+          13.259475708007812,
+          13.732772827148438
+        ],
+        "final_prototype_effective_peaks": [
+          0.5413337349891663,
+          0.5817604660987854,
+          0.5817257165908813,
+          0.5894776582717896,
+          0.5828819870948792,
+          0.5891210436820984,
+          0.5362452864646912
+        ],
+        "final_prototype_codes": [
+          4,
+          2,
+          5,
+          1,
+          6,
+          3,
+          6
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 9.692405976138525e-06,
+          "1500": 1.838711642820122e-07,
+          "2999": 1.6666432722876995e-07
+        },
+        "controlled": {
+          "0": 0.00045556649280541607,
+          "1500": 0.0015909478845216967,
+          "2999": 0.0055476278273949575
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 0,
+      "seed": 29,
+      "original": {
+        "source_leaf_best_mapping": 0.42857142857142855,
+        "source_leaf_ids_used": 3,
+        "source_fitted_leaf_mapping": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "target_leaf_best_mapping": 0.42857142857142855,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          48082.0,
+          0.0,
+          0.0,
+          47750.0,
+          0.0,
+          0.0
+        ],
+        "source_root": 0.22176895135111102,
+        "small_compound": 0.25377010184092413,
+        "larger_compound": 0.2518662023305532,
+        "global_leaf": 0.42857142857142855,
+        "min_body_rows": 14,
+        "donor_parent": 0.1766581632653061,
+        "donor_root": 0.16231603698582764,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": true,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          0,
+          5,
+          2,
+          6,
+          4,
+          3,
+          1
+        ],
+        "target_leaf_best_mapping": 0.7142857142857143,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          48082.0,
+          0.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          0.0
+        ],
+        "source_root": 0.30559530901540843,
+        "small_compound": 0.2705914435405742,
+        "larger_compound": 0.2668703577620039,
+        "global_leaf": 0.7142857142857143,
+        "min_body_rows": 9,
+        "donor_parent": 0.16751700680272108,
+        "donor_root": 0.17737722814517104,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 29,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_0/reuse_seed29",
+        "model_digest": "6be08fec302579935ce158b41bb60b967ec81744dafb1ec8ad16b8465e93d8f6",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.2705914435405742,
+          "6": 0.26533355926876095,
+          "7": 0.2711841473803234,
+          "8": 0.26409336663692734
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.13903061224489796,
+          "small/S/port0/donorP": 0.15816326530612246,
+          "6/S/port0/donorS": 0.14285714285714285,
+          "6/S/port0/donorP": 0.14285714285714285,
+          "7/S/port0/donorS": 0.15178571428571427,
+          "7/S/port0/donorP": 0.13903061224489796,
+          "8/S/port0/donorS": 0.15561224489795916,
+          "8/S/port0/donorP": 0.14540816326530612,
+          "small/S/port1/donorS": 0.1709183673469388,
+          "small/S/port1/donorP": 0.14285714285714288,
+          "6/S/port1/donorS": 0.15178571428571427,
+          "6/S/port1/donorP": 0.14158163265306123,
+          "7/S/port1/donorS": 0.16071428571428573,
+          "7/S/port1/donorP": 0.1288265306122449,
+          "8/S/port1/donorS": 0.16836734693877548,
+          "8/S/port1/donorP": 0.14285714285714285,
+          "small/P/port0/donorS": 0.22481684981684985,
+          "small/P/port0/donorP": 0.2019230769230769,
+          "6/P/port0/donorS": 0.23923992673992678,
+          "6/P/port0/donorP": 0.2213827838827839,
+          "7/P/port0/donorS": 0.24221611721611722,
+          "7/P/port0/donorP": 0.22435897435897437,
+          "8/P/port0/donorS": 0.23923992673992675,
+          "8/P/port0/donorP": 0.22138278388278385,
+          "small/P/port1/donorS": 0.23923992673992672,
+          "small/P/port1/donorP": 0.23683608058608058,
+          "6/P/port1/donorS": 0.22435897435897437,
+          "6/P/port1/donorP": 0.2332875457875458,
+          "7/P/port1/donorS": 0.201007326007326,
+          "7/P/port1/donorP": 0.18635531135531136,
+          "8/P/port1/donorS": 0.16666666666666666,
+          "8/P/port1/donorP": 0.15934065934065936
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.18501383113209016,
+          "6/port0": 0.26988758316806344,
+          "7/port0": 0.1503539566245158,
+          "8/port0": 0.1697406251582519,
+          "small/port1": 0.19732461657800324,
+          "6/port1": 0.2478365842900681,
+          "7/port1": 0.13425519108084896,
+          "8/port1": 0.12606140326513599
+        },
+        "initial_digest": "5c1b37ca72ca57c48a64bb3bfa633b4b4f600769c0222953cc23de04d1ab0e7f",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 2742247139103827750595703637117919100,
+            "inc": 147356715513044204522326683348894149861
+          },
+          "has_uint32": 0,
+          "uinteger": 1232117661
+        },
+        "seconds": 4.5059424999926705
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5910434722900391,
+        "final_prototype_raw_norms": [
+          9.55104923248291,
+          9.6107816696167,
+          9.06570053100586,
+          8.267851829528809,
+          10.555049896240234,
+          9.360940933227539,
+          9.459121704101562
+        ],
+        "final_prototype_effective_peaks": [
+          0.5909127593040466,
+          0.5887957215309143,
+          0.5876006484031677,
+          0.5790877342224121,
+          0.5726714134216309,
+          0.4703711271286011,
+          0.5557471513748169
+        ],
+        "final_prototype_codes": [
+          0,
+          4,
+          6,
+          5,
+          1,
+          5,
+          1
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 8.645016579409327e-07,
+          "1500": 3.666265562394568e-07,
+          "2999": 2.0350792379177899e-07
+        },
+        "controlled": {
+          "0": 0.0010656626155566631,
+          "1500": 0.0013768319797410231,
+          "2999": 0.004710590865523951
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 0,
+      "seed": 43,
+      "original": {
+        "source_leaf_best_mapping": 0.42857142857142855,
+        "source_leaf_ids_used": 3,
+        "source_fitted_leaf_mapping": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          3,
+          6
+        ],
+        "target_leaf_best_mapping": 0.42857142857142855,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          0.0,
+          0.0,
+          47477.0,
+          47750.0,
+          0.0,
+          0.0
+        ],
+        "source_root": 0.24284221402631193,
+        "small_compound": 0.18458726796819422,
+        "larger_compound": 0.1812154206580192,
+        "global_leaf": 0.42857142857142855,
+        "min_body_rows": 8,
+        "donor_parent": 0.15380527210884354,
+        "donor_root": 0.14940908440446615,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.8571428571428571,
+        "source_leaf_ids_used": 6,
+        "source_fitted_leaf_mapping": [
+          3,
+          4,
+          1,
+          6,
+          0,
+          5,
+          2
+        ],
+        "target_leaf_best_mapping": 0.8537232610321616,
+        "target_leaf_counts": [
+          47780.0,
+          48082.0,
+          48063.0,
+          47477.0,
+          47750.0,
+          47809.0,
+          47887.0
+        ],
+        "target_leaf_correct": [
+          47780.0,
+          48082.0,
+          48063.0,
+          0.0,
+          46607.0,
+          47809.0,
+          47887.0
+        ],
+        "source_root": 0.32634484959786325,
+        "small_compound": 0.17649927297022833,
+        "larger_compound": 0.1742670297808,
+        "global_leaf": 0.8538509369780173,
+        "min_body_rows": 7,
+        "donor_parent": 0.148964874411303,
+        "donor_root": 0.14761357534498065,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 43,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_0/reuse_seed43",
+        "model_digest": "c4dc454306cd56376f7fb055cda26cbbfc64201fc600469b5fea1e852bbe2a97",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.17649927297022833,
+          "6": 0.175960260095562,
+          "7": 0.17194585190257966,
+          "8": 0.17489497734425824
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.14540816326530612,
+          "small/S/port0/donorP": 0.11989795918367348,
+          "6/S/port0/donorS": 0.13137755102040816,
+          "6/S/port0/donorP": 0.12117346938775508,
+          "7/S/port0/donorS": 0.13903061224489793,
+          "7/S/port0/donorP": 0.13903061224489793,
+          "8/S/port0/donorS": 0.12499999999999999,
+          "8/S/port0/donorP": 0.13392857142857145,
+          "small/S/port1/donorS": 0.17729591836734696,
+          "small/S/port1/donorP": 0.1556122448979592,
+          "6/S/port1/donorS": 0.16198979591836735,
+          "6/S/port1/donorP": 0.16071428571428573,
+          "7/S/port1/donorS": 0.14923469387755103,
+          "7/S/port1/donorP": 0.13010204081632654,
+          "8/S/port1/donorS": 0.15433673469387754,
+          "8/S/port1/donorP": 0.13775510204081634,
+          "small/P/port0/donorS": 0.14583333333333331,
+          "small/P/port0/donorP": 0.15911172161172163,
+          "6/P/port0/donorS": 0.14869505494505494,
+          "6/P/port0/donorP": 0.16197344322344323,
+          "7/P/port0/donorS": 0.14423076923076922,
+          "7/P/port0/donorP": 0.15590659340659344,
+          "8/P/port0/donorS": 0.14571886446886448,
+          "8/P/port0/donorP": 0.15739468864468867,
+          "small/P/port1/donorS": 0.15132783882783882,
+          "small/P/port1/donorP": 0.19265109890109886,
+          "6/P/port1/donorS": 0.15224358974358973,
+          "6/P/port1/donorP": 0.152014652014652,
+          "7/P/port1/donorS": 0.14159798534798534,
+          "7/P/port1/donorP": 0.12316849816849816,
+          "8/P/port1/donorS": 0.15922619047619047,
+          "8/P/port1/donorP": 0.21211080586080586
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.147683168505699,
+          "6/port0": 0.08637581168831168,
+          "7/port0": 0.13895384768740032,
+          "8/port0": 0.16433561110548436,
+          "small/port1": 0.16133964557609876,
+          "6/port1": 0.09850898317000675,
+          "7/port1": 0.14754398218426232,
+          "8/port1": 0.15982408074992296
+        },
+        "initial_digest": "0f95d9a8877683d5212381a5d5d8ea5fdca8b684a789b070e5256df9662d8b8f",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 286061499112765791284671453115212411956,
+            "inc": 194264280980168831560172467491589846799
+          },
+          "has_uint32": 1,
+          "uinteger": 777281206
+        },
+        "seconds": 4.171824499993818
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5909802913665771,
+        "final_prototype_raw_norms": [
+          11.960546493530273,
+          11.184757232666016,
+          10.359625816345215,
+          10.294373512268066,
+          11.342395782470703,
+          11.35074234008789,
+          11.064457893371582
+        ],
+        "final_prototype_effective_peaks": [
+          0.5878812670707703,
+          0.26398834586143494,
+          0.5896489024162292,
+          0.5841731429100037,
+          0.5856110453605652,
+          0.5861034989356995,
+          0.5825402140617371
+        ],
+        "final_prototype_codes": [
+          4,
+          1,
+          2,
+          6,
+          3,
+          5,
+          5
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 1.3914816915971717e-06,
+          "1500": 3.5416611153162025e-07,
+          "2999": 1.342689100980233e-07
+        },
+        "controlled": {
+          "0": 0.0005778876238400906,
+          "1500": 0.0012820484962830735,
+          "2999": 0.00317646013607328
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 1,
+      "seed": 17,
+      "original": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          1,
+          2,
+          4,
+          6,
+          0,
+          3,
+          5
+        ],
+        "target_leaf_best_mapping": 0.7142857142857143,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          0.0,
+          47579.0,
+          47940.0,
+          0.0,
+          47677.0,
+          47956.0
+        ],
+        "source_root": 0.31695331247593983,
+        "small_compound": 0.22892236732655644,
+        "larger_compound": 0.21481517090658853,
+        "global_leaf": 0.7142857142857143,
+        "min_body_rows": 10,
+        "donor_parent": 0.1447704081632653,
+        "donor_root": 0.1322882471919542,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.5714285714285714,
+        "source_leaf_ids_used": 4,
+        "source_fitted_leaf_mapping": [
+          1,
+          2,
+          0,
+          3,
+          4,
+          6,
+          5
+        ],
+        "target_leaf_best_mapping": 0.5714285714285714,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          0.0,
+          47579.0,
+          47940.0,
+          0.0,
+          0.0,
+          47956.0
+        ],
+        "source_root": 0.30425243087747783,
+        "small_compound": 0.23115712266063745,
+        "larger_compound": 0.2234835958405924,
+        "global_leaf": 0.5714285714285714,
+        "min_body_rows": 9,
+        "donor_parent": 0.17559523809523808,
+        "donor_root": 0.1588670782322591,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 17,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_1/reuse_seed17",
+        "model_digest": "cd9e72c91eb0acb576ac4548c76d6680db9cfc0f2ca3a322e4bbdead9790e7c8",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.23115712266063745,
+          "6": 0.22690163970723476,
+          "7": 0.22507688305381032,
+          "8": 0.21847226476073214
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.15433673469387754,
+          "small/S/port0/donorP": 0.1683673469387755,
+          "6/S/port0/donorS": 0.1403061224489796,
+          "6/S/port0/donorP": 0.1683673469387755,
+          "7/S/port0/donorS": 0.1403061224489796,
+          "7/S/port0/donorP": 0.15688775510204084,
+          "8/S/port0/donorS": 0.1211734693877551,
+          "8/S/port0/donorP": 0.15306122448979592,
+          "small/S/port1/donorS": 0.13392857142857142,
+          "small/S/port1/donorP": 0.17091836734693877,
+          "6/S/port1/donorS": 0.1441326530612245,
+          "6/S/port1/donorP": 0.16071428571428567,
+          "7/S/port1/donorS": 0.14158163265306123,
+          "7/S/port1/donorP": 0.17857142857142858,
+          "8/S/port1/donorS": 0.1364795918367347,
+          "8/S/port1/donorP": 0.13137755102040816,
+          "small/P/port0/donorS": 0.19196428571428573,
+          "small/P/port0/donorP": 0.19734432234432234,
+          "6/P/port0/donorS": 0.17559523809523808,
+          "6/P/port0/donorP": 0.1978021978021978,
+          "7/P/port0/donorS": 0.1755952380952381,
+          "7/P/port0/donorP": 0.20947802197802196,
+          "8/P/port0/donorS": 0.1755952380952381,
+          "8/P/port0/donorP": 0.20947802197802196,
+          "small/P/port1/donorS": 0.21130952380952378,
+          "small/P/port1/donorP": 0.2122252747252747,
+          "6/P/port1/donorS": 0.20169413919413917,
+          "6/P/port1/donorP": 0.20398351648351645,
+          "7/P/port1/donorS": 0.17559523809523808,
+          "7/P/port1/donorP": 0.1875,
+          "8/P/port1/donorS": 0.1804029304029304,
+          "8/P/port1/donorP": 0.18704212454212454
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.1703093266292024,
+          "6/port0": 0.17677861455587016,
+          "7/port0": 0.14742482983531577,
+          "8/port0": 0.10388845405586478,
+          "small/port1": 0.18541567128523653,
+          "6/port1": 0.17323357198357198,
+          "7/port1": 0.1277636833870744,
+          "8/port1": 0.11855478689333752
+        },
+        "initial_digest": "c78ed1b4e10be2cee0b444491a4869c1aa5ab29f2a06750da9656f54ea3d8a07",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 142819292929653814814437430286259048613,
+            "inc": 168421651077735423113470296478247551595
+          },
+          "has_uint32": 1,
+          "uinteger": 1856092230
+        },
+        "seconds": 4.99986104099662
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.590891420841217,
+        "final_prototype_raw_norms": [
+          14.560393333435059,
+          12.052453994750977,
+          13.909675598144531,
+          13.489191055297852,
+          13.903861999511719,
+          10.504612922668457,
+          12.373607635498047
+        ],
+        "final_prototype_effective_peaks": [
+          0.5896835923194885,
+          0.5847657322883606,
+          0.5854226350784302,
+          0.589968204498291,
+          0.5847275257110596,
+          0.5771132111549377,
+          0.5899050831794739
+        ],
+        "final_prototype_codes": [
+          3,
+          2,
+          1,
+          1,
+          1,
+          5,
+          3
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 4.911581306139455e-05,
+          "1500": 4.975723378253426e-07,
+          "2999": 1.9968956449663936e-07
+        },
+        "controlled": {
+          "0": 0.0007769098484551994,
+          "1500": 0.0038949455559436443,
+          "2999": 0.004790088614203052
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 1,
+      "seed": 29,
+      "original": {
+        "source_leaf_best_mapping": 0.2857142857142857,
+        "source_leaf_ids_used": 2,
+        "source_fitted_leaf_mapping": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ],
+        "target_leaf_best_mapping": 0.2857142857142857,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          47677.0,
+          0.0
+        ],
+        "source_root": 0.1872138163962087,
+        "small_compound": 0.13540892214842123,
+        "larger_compound": 0.13495463572073993,
+        "global_leaf": 0.2857142857142857,
+        "min_body_rows": 6,
+        "donor_parent": 0.1442389455782313,
+        "donor_root": 0.13810374167790032,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          0,
+          1,
+          2,
+          6,
+          4,
+          5,
+          3
+        ],
+        "target_leaf_best_mapping": 0.671869598903391,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          47786.0,
+          0.0,
+          33706.0,
+          47726.0,
+          0.0,
+          47956.0
+        ],
+        "source_root": 0.29512667599044345,
+        "small_compound": 0.3047072298509252,
+        "larger_compound": 0.2985278119303376,
+        "global_leaf": 0.6047656880703862,
+        "min_body_rows": 16,
+        "donor_parent": 0.23246991104133963,
+        "donor_root": 0.17653765889992667,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 29,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_1/reuse_seed29",
+        "model_digest": "81a9e86b9ded61f551f6b8b5f90c8a2dfca1675dc3ef9c591612bbbb0b12d6d5",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 1.1102230246251565e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.3047072298509252,
+          "6": 0.30035956657599966,
+          "7": 0.29852132358122546,
+          "8": 0.2967025456337877
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.15433673469387757,
+          "small/S/port0/donorP": 0.19770408163265302,
+          "6/S/port0/donorS": 0.1683673469387755,
+          "6/S/port0/donorP": 0.22959183673469385,
+          "7/S/port0/donorS": 0.16198979591836735,
+          "7/S/port0/donorP": 0.2474489795918368,
+          "8/S/port0/donorS": 0.16581632653061226,
+          "8/S/port0/donorP": 0.21556122448979595,
+          "small/S/port1/donorS": 0.14923469387755103,
+          "small/S/port1/donorP": 0.22448979591836732,
+          "6/S/port1/donorS": 0.15178571428571427,
+          "6/S/port1/donorP": 0.1977040816326531,
+          "7/S/port1/donorS": 0.12500000000000003,
+          "7/S/port1/donorP": 0.19770408163265302,
+          "8/S/port1/donorS": 0.1415816326530612,
+          "8/S/port1/donorP": 0.17729591836734696,
+          "small/P/port0/donorS": 0.20787545787545786,
+          "small/P/port0/donorP": 0.23534798534798537,
+          "6/P/port0/donorS": 0.2532051282051282,
+          "6/P/port0/donorP": 0.26465201465201466,
+          "7/P/port0/donorS": 0.2690018315018315,
+          "7/P/port0/donorP": 0.28559981684981683,
+          "8/P/port0/donorS": 0.2690018315018315,
+          "8/P/port0/donorP": 0.2900641025641026,
+          "small/P/port1/donorS": 0.2749542124542125,
+          "small/P/port1/donorP": 0.3137591575091575,
+          "6/P/port1/donorS": 0.23923992673992675,
+          "6/P/port1/donorP": 0.26179029304029305,
+          "7/P/port1/donorS": 0.26694139194139194,
+          "7/P/port1/donorP": 0.2916666666666667,
+          "8/P/port1/donorS": 0.23763736263736263,
+          "8/P/port1/donorP": 0.2807921245421245
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.19391390614216703,
+          "6/port0": 0.2682891278520978,
+          "7/port0": 0.14448646125116713,
+          "8/port0": 0.1281517341785199,
+          "small/port1": 0.2329732185516347,
+          "6/port1": 0.25723754772633606,
+          "7/port1": 0.13059299871192034,
+          "8/port1": 0.15916141165768632
+        },
+        "initial_digest": "5c1b37ca72ca57c48a64bb3bfa633b4b4f600769c0222953cc23de04d1ab0e7f",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 2742247139103827750595703637117919100,
+            "inc": 147356715513044204522326683348894149861
+          },
+          "has_uint32": 0,
+          "uinteger": 1232117661
+        },
+        "seconds": 3.5817630420060595
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5909581780433655,
+        "final_prototype_raw_norms": [
+          14.822844505310059,
+          15.260251998901367,
+          10.709953308105469,
+          11.184579849243164,
+          10.328120231628418,
+          9.939480781555176,
+          14.571310997009277
+        ],
+        "final_prototype_effective_peaks": [
+          0.3230181038379669,
+          0.5905411243438721,
+          0.5893723368644714,
+          0.5696706771850586,
+          0.5881826281547546,
+          0.5786706209182739,
+          0.32637596130371094
+        ],
+        "final_prototype_codes": [
+          6,
+          0,
+          4,
+          6,
+          1,
+          3,
+          4
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 4.330982124843452e-06,
+          "1500": 2.730318079520523e-07,
+          "2999": 2.5146652267314153e-07
+        },
+        "controlled": {
+          "0": 0.000591200429600905,
+          "1500": 0.0021001945038468446,
+          "2999": 0.006596540194124498
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 1,
+      "seed": 43,
+      "original": {
+        "source_leaf_best_mapping": 0.5714285714285714,
+        "source_leaf_ids_used": 4,
+        "source_fitted_leaf_mapping": [
+          2,
+          3,
+          1,
+          4,
+          5,
+          6,
+          0
+        ],
+        "target_leaf_best_mapping": 0.5714285714285714,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          0.0,
+          47579.0,
+          47940.0,
+          0.0,
+          0.0,
+          47956.0
+        ],
+        "source_root": 0.2526211732045693,
+        "small_compound": 0.1806456060478913,
+        "larger_compound": 0.17752334444189963,
+        "global_leaf": 0.5714285714285714,
+        "min_body_rows": 8,
+        "donor_parent": 0.14804094714808996,
+        "donor_root": 0.14094213530822955,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          1,
+          4,
+          2,
+          6,
+          5,
+          3,
+          0
+        ],
+        "target_leaf_best_mapping": 0.7142857142857143,
+        "target_leaf_counts": [
+          48184.0,
+          47786.0,
+          47579.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "target_leaf_correct": [
+          48184.0,
+          0.0,
+          0.0,
+          47940.0,
+          47726.0,
+          47677.0,
+          47956.0
+        ],
+        "source_root": 0.3288272751759381,
+        "small_compound": 0.18197045428487918,
+        "larger_compound": 0.17863444514166948,
+        "global_leaf": 0.7142857142857143,
+        "min_body_rows": 6,
+        "donor_parent": 0.13939854788069073,
+        "donor_root": 0.11630362451940365,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 43,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_1/reuse_seed43",
+        "model_digest": "ed0944e2063557b1e944eadaa4f17143521f9b85f3910aa5e3edab870adbc6ea",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 1.1102230246251565e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.18197045428487918,
+          "6": 0.17849815845005126,
+          "7": 0.17927761519320054,
+          "8": 0.17812756178175665
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.15816326530612246,
+          "small/S/port0/donorP": 0.12117346938775508,
+          "6/S/port0/donorS": 0.17857142857142858,
+          "6/S/port0/donorP": 0.11224489795918367,
+          "7/S/port0/donorS": 0.1760204081632653,
+          "7/S/port0/donorP": 0.1173469387755102,
+          "8/S/port0/donorS": 0.16709183673469388,
+          "8/S/port0/donorP": 0.12372448979591837,
+          "small/S/port1/donorS": 0.16581632653061226,
+          "small/S/port1/donorP": 0.12244897959183675,
+          "6/S/port1/donorS": 0.14285714285714285,
+          "6/S/port1/donorP": 0.1479591836734694,
+          "7/S/port1/donorS": 0.14540816326530612,
+          "7/S/port1/donorP": 0.13903061224489796,
+          "8/S/port1/donorS": 0.16071428571428573,
+          "8/S/port1/donorP": 0.11989795918367348,
+          "small/P/port0/donorS": 0.12797619047619047,
+          "small/P/port0/donorP": 0.11984890109890109,
+          "6/P/port0/donorS": 0.14892399267399267,
+          "6/P/port0/donorP": 0.13736263736263737,
+          "7/P/port0/donorS": 0.13679029304029303,
+          "7/P/port0/donorP": 0.12500000000000003,
+          "8/P/port0/donorS": 0.13976648351648352,
+          "8/P/port0/donorP": 0.12351190476190478,
+          "small/P/port1/donorS": 0.1375915750915751,
+          "small/P/port1/donorP": 0.1594551282051282,
+          "6/P/port1/donorS": 0.1409111721611722,
+          "6/P/port1/donorP": 0.13553113553113555,
+          "7/P/port1/donorS": 0.11412545787545789,
+          "7/P/port1/donorP": 0.1608287545787546,
+          "8/P/port1/donorS": 0.14068223443223443,
+          "8/P/port1/donorP": 0.16151556776556775
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.14181572266587794,
+          "6/port0": 0.09748270523767996,
+          "7/port0": 0.12244220151828847,
+          "8/port0": 0.11379539978870336,
+          "small/port1": 0.1498659221213569,
+          "6/port1": 0.10866476549501726,
+          "7/port1": 0.11329923678321847,
+          "8/port1": 0.11881184925010395
+        },
+        "initial_digest": "0f95d9a8877683d5212381a5d5d8ea5fdca8b684a789b070e5256df9662d8b8f",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 286061499112765791284671453115212411956,
+            "inc": 194264280980168831560172467491589846799
+          },
+          "has_uint32": 1,
+          "uinteger": 777281206
+        },
+        "seconds": 4.572403458005283
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5910161733627319,
+        "final_prototype_raw_norms": [
+          8.38648509979248,
+          8.40530014038086,
+          9.081246376037598,
+          9.528887748718262,
+          8.4932222366333,
+          8.194478988647461,
+          8.7235689163208
+        ],
+        "final_prototype_effective_peaks": [
+          0.5856631398200989,
+          0.5816986560821533,
+          0.5803840160369873,
+          0.5787760019302368,
+          0.589783787727356,
+          0.5877114534378052,
+          0.5907323956489563
+        ],
+        "final_prototype_codes": [
+          5,
+          6,
+          1,
+          4,
+          3,
+          3,
+          4
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 9.96221597047243e-05,
+          "1500": 2.200391573582393e-08,
+          "2999": 6.280903978072216e-08
+        },
+        "controlled": {
+          "0": 0.0005287721291500597,
+          "1500": 0.0017768936192038016,
+          "2999": 0.005357244126015013
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 2,
+      "seed": 17,
+      "original": {
+        "source_leaf_best_mapping": 0.5714285714285714,
+        "source_leaf_ids_used": 4,
+        "source_fitted_leaf_mapping": [
+          1,
+          5,
+          2,
+          0,
+          3,
+          6,
+          4
+        ],
+        "target_leaf_best_mapping": 0.5714285714285714,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          47884.0,
+          0.0,
+          0.0,
+          47856.0,
+          47739.0,
+          0.0
+        ],
+        "source_root": 0.23597069849986405,
+        "small_compound": 0.19456028015895527,
+        "larger_compound": 0.18977679536481276,
+        "global_leaf": 0.5714285714285714,
+        "min_body_rows": 8,
+        "donor_parent": 0.1441326530612245,
+        "donor_root": 0.14732161774966396,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          1,
+          2,
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "target_leaf_best_mapping": 0.7142857142857143,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          47884.0,
+          47868.0,
+          0.0,
+          47856.0,
+          0.0,
+          47988.0
+        ],
+        "source_root": 0.2768363654120352,
+        "small_compound": 0.22122980722372326,
+        "larger_compound": 0.2125735065539555,
+        "global_leaf": 0.7142857142857143,
+        "min_body_rows": 9,
+        "donor_parent": 0.1403061224489796,
+        "donor_root": 0.14874725638118497,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 17,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_2/reuse_seed17",
+        "model_digest": "2e71500b1b5f50ba7645c607fdf775a45bfff6e7b8720550c8f279f11877a620",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.22122980722372326,
+          "6": 0.21658510339342812,
+          "7": 0.20896217624321875,
+          "8": 0.21217324002521967
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.13265306122448978,
+          "small/S/port0/donorP": 0.14285714285714285,
+          "6/S/port0/donorS": 0.16836734693877548,
+          "6/S/port0/donorP": 0.14285714285714285,
+          "7/S/port0/donorS": 0.163265306122449,
+          "7/S/port0/donorP": 0.1377551020408163,
+          "8/S/port0/donorS": 0.15178571428571427,
+          "8/S/port0/donorP": 0.15178571428571427,
+          "small/S/port1/donorS": 0.12627551020408165,
+          "small/S/port1/donorP": 0.15561224489795916,
+          "6/S/port1/donorS": 0.11989795918367348,
+          "6/S/port1/donorP": 0.15178571428571427,
+          "7/S/port1/donorS": 0.1364795918367347,
+          "7/S/port1/donorP": 0.16326530612244897,
+          "8/S/port1/donorS": 0.13265306122448978,
+          "8/S/port1/donorP": 0.13775510204081634,
+          "small/P/port0/donorS": 0.1547619047619048,
+          "small/P/port0/donorP": 0.12545787545787546,
+          "6/P/port0/donorS": 0.18246336996336995,
+          "6/P/port0/donorP": 0.12465659340659341,
+          "7/P/port0/donorS": 0.20627289377289376,
+          "7/P/port0/donorP": 0.11721611721611722,
+          "8/P/port0/donorS": 0.20924908424908426,
+          "8/P/port0/donorP": 0.1201923076923077,
+          "small/P/port1/donorS": 0.16460622710622713,
+          "small/P/port1/donorP": 0.10714285714285712,
+          "6/P/port1/donorS": 0.158768315018315,
+          "6/P/port1/donorP": 0.13255494505494506,
+          "7/P/port1/donorS": 0.15865384615384617,
+          "7/P/port1/donorP": 0.11790293040293041,
+          "8/P/port1/donorS": 0.13484432234432234,
+          "8/P/port1/donorP": 0.11126373626373627
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.15367001715216003,
+          "6/port0": 0.13966251219540696,
+          "7/port0": 0.12921180684501538,
+          "8/port0": 0.17469402389579017,
+          "small/port1": 0.14278215165376495,
+          "6/port1": 0.14382449561020988,
+          "7/port1": 0.17000115216626382,
+          "8/port1": 0.17183359882414503
+        },
+        "initial_digest": "c78ed1b4e10be2cee0b444491a4869c1aa5ab29f2a06750da9656f54ea3d8a07",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 142819292929653814814437430286259048613,
+            "inc": 168421651077735423113470296478247551595
+          },
+          "has_uint32": 1,
+          "uinteger": 1856092230
+        },
+        "seconds": 4.556106208998244
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5907572507858276,
+        "final_prototype_raw_norms": [
+          13.836308479309082,
+          12.523428916931152,
+          15.699174880981445,
+          12.8326416015625,
+          14.35438060760498,
+          14.645195007324219,
+          14.660192489624023
+        ],
+        "final_prototype_effective_peaks": [
+          0.574530839920044,
+          0.5770044326782227,
+          0.5752229690551758,
+          0.5394443869590759,
+          0.5417010188102722,
+          0.589148759841919,
+          0.5851383805274963
+        ],
+        "final_prototype_codes": [
+          4,
+          1,
+          6,
+          1,
+          0,
+          3,
+          6
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 5.35708562441945e-05,
+          "1500": 3.0775627467952616e-06,
+          "2999": 7.243235607053081e-07
+        },
+        "controlled": {
+          "0": 0.0005325400169105064,
+          "1500": 0.0018909862064414465,
+          "2999": 0.0045641534939823885
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 2,
+      "seed": 29,
+      "original": {
+        "source_leaf_best_mapping": 0.42857142857142855,
+        "source_leaf_ids_used": 3,
+        "source_fitted_leaf_mapping": [
+          0,
+          3,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "target_leaf_best_mapping": 0.42857142857142855,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          0.0,
+          0.0,
+          47845.0,
+          47856.0,
+          0.0,
+          0.0
+        ],
+        "source_root": 0.23576138025658433,
+        "small_compound": 0.25022851979584726,
+        "larger_compound": 0.24680524324555242,
+        "global_leaf": 0.42857142857142855,
+        "min_body_rows": 10,
+        "donor_parent": 0.1639030612244898,
+        "donor_root": 0.15210643385938605,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          0,
+          1,
+          2,
+          6,
+          4,
+          3,
+          5
+        ],
+        "target_leaf_best_mapping": 0.7142857142857143,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          47884.0,
+          0.0,
+          47845.0,
+          47856.0,
+          0.0,
+          47988.0
+        ],
+        "source_root": 0.4359173765583682,
+        "small_compound": 0.43225546495532174,
+        "larger_compound": 0.411776309198341,
+        "global_leaf": 0.7142857142857143,
+        "min_body_rows": 22,
+        "donor_parent": 0.3315018315018315,
+        "donor_root": 0.27132284997216094,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": true,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 29,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_2/reuse_seed29",
+        "model_digest": "febc0aa156c8741cb9e1013a81fcc586d8b36a134b5f703540093db50c83e145",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.43225546495532174,
+          "6": 0.4173766205017731,
+          "7": 0.41094959158314204,
+          "8": 0.4070027155101078
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.350765306122449,
+          "small/S/port0/donorP": 0.26785714285714285,
+          "6/S/port0/donorS": 0.3520408163265306,
+          "6/S/port0/donorP": 0.2627551020408163,
+          "7/S/port0/donorS": 0.3239795918367347,
+          "7/S/port0/donorP": 0.25637755102040816,
+          "8/S/port0/donorS": 0.3201530612244898,
+          "8/S/port0/donorP": 0.25637755102040816,
+          "small/S/port1/donorS": 0.34183673469387754,
+          "small/S/port1/donorP": 0.2780612244897959,
+          "6/S/port1/donorS": 0.3380102040816326,
+          "6/S/port1/donorP": 0.2614795918367347,
+          "7/S/port1/donorS": 0.2920918367346939,
+          "7/S/port1/donorP": 0.23341836734693877,
+          "8/S/port1/donorS": 0.2576530612244898,
+          "8/S/port1/donorP": 0.21301020408163265,
+          "small/P/port0/donorS": 0.3407738095238096,
+          "small/P/port0/donorP": 0.3154761904761905,
+          "6/P/port0/donorS": 0.3755723443223443,
+          "6/P/port0/donorP": 0.3621794871794872,
+          "7/P/port0/donorS": 0.38301282051282054,
+          "7/P/port0/donorP": 0.36813186813186816,
+          "8/P/port0/donorS": 0.38301282051282054,
+          "8/P/port0/donorP": 0.36813186813186816,
+          "small/P/port1/donorS": 0.39491758241758246,
+          "small/P/port1/donorP": 0.37248168498168505,
+          "6/P/port1/donorS": 0.33985805860805857,
+          "6/P/port1/donorP": 0.32646520146520147,
+          "7/P/port1/donorS": 0.2822802197802198,
+          "7/P/port1/donorP": 0.24130036630036625,
+          "8/P/port1/donorS": 0.36778846153846156,
+          "8/P/port1/donorP": 0.3365384615384615
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.30306874672946105,
+          "6/port0": 0.3328692164012888,
+          "7/port0": 0.18023190568445463,
+          "8/port0": 0.2395769532148608,
+          "small/port1": 0.3296501425503889,
+          "6/port1": 0.3242619483690912,
+          "7/port1": 0.14966224238008546,
+          "8/port1": 0.2008333461589764
+        },
+        "initial_digest": "5c1b37ca72ca57c48a64bb3bfa633b4b4f600769c0222953cc23de04d1ab0e7f",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 2742247139103827750595703637117919100,
+            "inc": 147356715513044204522326683348894149861
+          },
+          "has_uint32": 0,
+          "uinteger": 1232117661
+        },
+        "seconds": 4.252483290998498
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.591084361076355,
+        "final_prototype_raw_norms": [
+          8.916665077209473,
+          9.59654426574707,
+          11.563387870788574,
+          11.025919914245605,
+          10.124855041503906,
+          11.808975219726562,
+          10.834321975708008
+        ],
+        "final_prototype_effective_peaks": [
+          0.573209822177887,
+          0.5598610639572144,
+          0.5809162855148315,
+          0.5674709677696228,
+          0.5901801586151123,
+          0.5906577110290527,
+          0.5820828080177307
+        ],
+        "final_prototype_codes": [
+          4,
+          4,
+          5,
+          5,
+          1,
+          0,
+          3
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 3.4362221052243196e-06,
+          "1500": 2.4406633802001487e-06,
+          "2999": 2.225615721598475e-06
+        },
+        "controlled": {
+          "0": 0.0008703032366434198,
+          "1500": 0.004767680697850312,
+          "2999": 0.008776723125990675
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    },
+    {
+      "world": 2,
+      "seed": 43,
+      "original": {
+        "source_leaf_best_mapping": 0.5714285714285714,
+        "source_leaf_ids_used": 4,
+        "source_fitted_leaf_mapping": [
+          1,
+          4,
+          2,
+          5,
+          0,
+          3,
+          6
+        ],
+        "target_leaf_best_mapping": 0.5714285714285714,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          0.0,
+          0.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          0.0
+        ],
+        "source_root": 0.2717620516556757,
+        "small_compound": 0.21589026825486046,
+        "larger_compound": 0.20987652345616126,
+        "global_leaf": 0.5714285714285714,
+        "min_body_rows": 7,
+        "donor_parent": 0.13024103872318157,
+        "donor_root": 0.13481275161847822,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "controlled": {
+        "source_leaf_best_mapping": 0.7142857142857143,
+        "source_leaf_ids_used": 5,
+        "source_fitted_leaf_mapping": [
+          1,
+          4,
+          5,
+          6,
+          0,
+          3,
+          2
+        ],
+        "target_leaf_best_mapping": 0.7142857142857143,
+        "target_leaf_counts": [
+          47668.0,
+          47884.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          47739.0,
+          47988.0
+        ],
+        "target_leaf_correct": [
+          47668.0,
+          0.0,
+          47868.0,
+          47845.0,
+          47856.0,
+          0.0,
+          47988.0
+        ],
+        "source_root": 0.2966840537726317,
+        "small_compound": 0.1921550663616287,
+        "larger_compound": 0.18606749956742327,
+        "global_leaf": 0.7142857142857143,
+        "min_body_rows": 9,
+        "donor_parent": 0.1544348508634223,
+        "donor_root": 0.14084163071418257,
+        "pass_all": false,
+        "gates": {
+          "semantics": false,
+          "tables": false,
+          "donors": false,
+          "necessity": false,
+          "root_naming": false,
+          "actual_repeated_use": true,
+          "detach_correct": true,
+          "operator_gate": true,
+          "frozen": true
+        }
+      },
+      "audit": {
+        "passed": true,
+        "condition": "reuse",
+        "seed": 43,
+        "run": "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/results/encoder_composition_confidence_20261104/world_2/reuse_seed43",
+        "model_digest": "f4ae163f96ce87c38e3ba4f05ba4501ce5d417a33df99d40d0bcd699609dc7e1",
+        "native_states_recomputed": 717158,
+        "donor_cases_replayed": 25088,
+        "whole_images_reencoded": 60,
+        "semantic_strata": 46,
+        "maximum_candidate_error_difference": 2.220446049250313e-16,
+        "scientific_pass_all": false,
+        "actual_reuse_visual_update_observed": true,
+        "compound_accuracies": {
+          "small": 0.1921550663616287,
+          "6": 0.18778514935095011,
+          "7": 0.18189554657520718,
+          "8": 0.18852180277611258
+        },
+        "donor_parent_accuracies": {
+          "small/S/port0/donorS": 0.13775510204081634,
+          "small/S/port0/donorP": 0.16964285714285715,
+          "6/S/port0/donorS": 0.13775510204081634,
+          "6/S/port0/donorP": 0.16581632653061226,
+          "7/S/port0/donorS": 0.13137755102040816,
+          "7/S/port0/donorP": 0.1645408163265306,
+          "8/S/port0/donorS": 0.1403061224489796,
+          "8/S/port0/donorP": 0.16326530612244897,
+          "small/S/port1/donorS": 0.12244897959183673,
+          "small/S/port1/donorP": 0.15816326530612243,
+          "6/S/port1/donorS": 0.13392857142857142,
+          "6/S/port1/donorP": 0.14668367346938777,
+          "7/S/port1/donorS": 0.11862244897959183,
+          "7/S/port1/donorP": 0.15433673469387754,
+          "8/S/port1/donorS": 0.13392857142857142,
+          "8/S/port1/donorP": 0.15433673469387754,
+          "small/P/port0/donorS": 0.16449175824175824,
+          "small/P/port0/donorP": 0.15899725274725277,
+          "6/P/port0/donorS": 0.17387820512820512,
+          "6/P/port0/donorP": 0.15476190476190474,
+          "7/P/port0/donorS": 0.17673992673992675,
+          "7/P/port0/donorP": 0.13667582417582416,
+          "8/P/port0/donorS": 0.17239010989010992,
+          "8/P/port0/donorP": 0.1324404761904762,
+          "small/P/port1/donorS": 0.16071428571428573,
+          "small/P/port1/donorP": 0.1671245421245421,
+          "6/P/port1/donorS": 0.13976648351648352,
+          "6/P/port1/donorP": 0.1507554945054945,
+          "7/P/port1/donorS": 0.15453296703296707,
+          "7/P/port1/donorP": 0.1510989010989011,
+          "8/P/port1/donorS": 0.18280677655677652,
+          "8/P/port1/donorP": 0.17147435897435898
+        },
+        "donor_root_accuracies": {
+          "small/port0": 0.153062641723356,
+          "6/port0": 0.1287539671585724,
+          "7/port0": 0.1407871700858452,
+          "8/port0": 0.12954070592609024,
+          "small/port1": 0.1436356664681788,
+          "6/port1": 0.14089609134251993,
+          "7/port1": 0.14525954497241175,
+          "8/port1": 0.12538247350222137
+        },
+        "initial_digest": "0f95d9a8877683d5212381a5d5d8ea5fdca8b684a789b070e5256df9662d8b8f",
+        "final_data_rng": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 286061499112765791284671453115212411956,
+            "inc": 194264280980168831560172467491589846799
+          },
+          "has_uint32": 1,
+          "uinteger": 777281206
+        },
+        "seconds": 2.61154058399552
+      },
+      "confidence": {
+        "maximum_recorded_peak": 0.5908823013305664,
+        "final_prototype_raw_norms": [
+          9.242740631103516,
+          9.188112258911133,
+          10.17476749420166,
+          10.337817192077637,
+          9.652332305908203,
+          11.076777458190918,
+          8.35575008392334
+        ],
+        "final_prototype_effective_peaks": [
+          0.5607038736343384,
+          0.5882276296615601,
+          0.5872654914855957,
+          0.5517155528068542,
+          0.5819937586784363,
+          0.5840739607810974,
+          0.5787007808685303
+        ],
+        "final_prototype_codes": [
+          1,
+          6,
+          5,
+          1,
+          3,
+          4,
+          3
+        ]
+      },
+      "reuse_visual_gradient_norms": {
+        "original": {
+          "0": 1.2950723416223696e-06,
+          "1500": 2.6278963041057383e-07,
+          "2999": 8.48155621152729e-08
+        },
+        "controlled": {
+          "0": 0.0006489872016395004,
+          "1500": 0.0016181597468551702,
+          "2999": 0.002628304347017232
+        }
+      },
+      "paired_initialization_data_rng_budget_verified": true
+    }
+  ]
+}

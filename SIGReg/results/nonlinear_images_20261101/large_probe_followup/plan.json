@@ -1,0 +1,111 @@
+{
+  "status": "exploratory follow-up after initial probe results",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "methods": [
+    "random",
+    "reference",
+    "supervised"
+  ],
+  "sizes": {
+    "train": 16384,
+    "val": 4096,
+    "test": 8192
+  },
+  "targets": [
+    "shared",
+    "view"
+  ],
+  "preprocessing": [
+    "raw",
+    "whitened"
+  ],
+  "ridge_alphas": [
+    0.0,
+    1e-10,
+    3.1622776601683795e-10,
+    1e-09,
+    3.1622776601683795e-09,
+    1e-08,
+    3.162277660168379e-08,
+    1e-07,
+    3.162277660168379e-07,
+    1e-06,
+    3.162277660168379e-06,
+    1e-05,
+    3.1622776601683795e-05,
+    0.0001,
+    0.00031622776601683794,
+    0.001,
+    0.0031622776601683794,
+    0.01,
+    0.03162277660168379,
+    0.1,
+    0.31622776601683794,
+    1.0,
+    3.1622776601683795,
+    10.0,
+    31.622776601683793,
+    100.0,
+    316.22776601683796,
+    1000.0
+  ],
+  "mlp": {
+    "hidden": [
+      128,
+      128
+    ],
+    "activation": "SiLU",
+    "epochs": 200,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "min_learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 10,
+    "validation_every": 5,
+    "selection": "overall validation MSE",
+    "targets": [
+      "shared",
+      "view"
+    ]
+  },
+  "data_seed_offset": 961000,
+  "mlp_seed_offset": 971000,
+  "source_hashes": {
+    "image_probe_followup.py": "fc5eb88833ba76050249f377cd37f093f1f6e70615728bf4857501aa114684dc",
+    "nonlinear_images.py": "7987eac0568b86c61ce42cefd7c6f88ed47f2e2444b3502ee984d8a4dc0b97cb",
+    "image_probes.py": "bc4294278ee2fd0e2e7b6a5d562831b1f1dbc27d535209931d58a382133422a0",
+    "sigreg_full_matrix.py": "9e55797a1dd08de03719dc1c3e2df3e346b3a4fe819e7a2734cf82557953cbd0",
+    "objective.py": "154e1c1c8a5b34ada9c94c5133bb8943bf6cba9b4bd3d6cdecec084fee09006f"
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "torch": "2.15.0"
+  },
+  "device": "cpu",
+  "threads": 1,
+  "checkpoints": {
+    "SIGReg/results/nonlinear_images_20261101/random_seed1/final.pt": "9e670e1eb00640d496604c9664a92641b14cbd94e1fe922454a875f165f034c7",
+    "SIGReg/results/nonlinear_images_20261101/random_seed1/plan.json": "b7cc1756a68f37368ea0fafefceaf2151be3d30f1ebb2fc3cfc0cce0ad0881b5",
+    "SIGReg/results/nonlinear_images_20261101/reference_seed1/final.pt": "ee599e0871bd5e700df182f9578b3860528417deebeb4d59b51e3f327189059e",
+    "SIGReg/results/nonlinear_images_20261101/reference_seed1/plan.json": "388e561d4baa45c310e33482535f17921ced65aab2dff417fd38f82ac3c02421",
+    "SIGReg/results/nonlinear_images_20261101/supervised_seed1/final.pt": "f58a59824684932d1cab9ec59531ef21855085105a137413d20d4780db877d9e",
+    "SIGReg/results/nonlinear_images_20261101/supervised_seed1/plan.json": "b4ec61effaa11e8ac3f5014953943eb1e80b9b2c87d5ea0b16cfb6fc156c5beb",
+    "SIGReg/results/nonlinear_images_20261101/random_seed2/final.pt": "602810b0bee5102ab70fe305d79728c4fb8ed5a99192abe807dcb29a7ac8120c",
+    "SIGReg/results/nonlinear_images_20261101/random_seed2/plan.json": "f691bcdd95551b924c01e01c087891551b0bad914ceab3139237d351a6f18bbd",
+    "SIGReg/results/nonlinear_images_20261101/reference_seed2/final.pt": "b3dd50845754d2ec4c6e4d7e74af930ae4dd8b24e1d5c6851c3df0f229421990",
+    "SIGReg/results/nonlinear_images_20261101/reference_seed2/plan.json": "61d21dcfb3a2ba84f601f84ce667e0ec71064983adae574289355a93833f5a59",
+    "SIGReg/results/nonlinear_images_20261101/supervised_seed2/final.pt": "b833040371216a3a6122f65075f596f30dc31899b9f467509356db7b2849c073",
+    "SIGReg/results/nonlinear_images_20261101/supervised_seed2/plan.json": "68991bdbaa29eef4417961128cc4af34b8e1bd383757097072e3eb7e2eed873c",
+    "SIGReg/results/nonlinear_images_20261101/random_seed3/final.pt": "8ba6f06ec57d09539dee74c5c4e4f7d2545caecb542f899213d2abd939276233",
+    "SIGReg/results/nonlinear_images_20261101/random_seed3/plan.json": "06248e865f680198a66997f82495caad1a2b54f3dd30685448ac906bcce693cd",
+    "SIGReg/results/nonlinear_images_20261101/reference_seed3/final.pt": "30df5a1bbb6b0b1dd26dc27d67e5744ecdd8db21866c26943018c3deed91c3ab",
+    "SIGReg/results/nonlinear_images_20261101/reference_seed3/plan.json": "6a0ffc089d74f983aa95efab1bcbbb201f1b2b099551798a7307a1dcff13b6ae",
+    "SIGReg/results/nonlinear_images_20261101/supervised_seed3/final.pt": "9b5bb018e66d24a6c131003a7c984d77a29e528411fbf8094aa96ef947a0c004",
+    "SIGReg/results/nonlinear_images_20261101/supervised_seed3/plan.json": "3ba5b0d2e27dba0844e6994350cddd3b9bd0f1689fed5567306be89e6c87ab74"
+  }
+}

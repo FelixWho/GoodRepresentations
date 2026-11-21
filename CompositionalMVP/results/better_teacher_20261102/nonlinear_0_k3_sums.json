@@ -1,0 +1,307 @@
+{
+  "observation": "nonlinear",
+  "seed": 0,
+  "primitives": 3,
+  "rule": "sums",
+  "teacher_hash": "0cbe17610d0fcdf9c14a77331e98eca25d3f4b1037fbdc0e38b0756377e7fca6",
+  "initial_backbone_hash": "f6a06a73f4360aea5e7d4320444fb56f048b944c49436590e079b5e114cb8e81",
+  "scores": {
+    "train": {
+      "reconstruction_mse": 0.6253252168813765,
+      "reconstruction_nmse": 0.6253252168813759,
+      "primitive_consistency": 0.0001966045965673402,
+      "objective": 0.6253448773410333,
+      "single_factor_r2": 0.2322400559332669,
+      "all_primitive_factor_r2": 0.44111022563540536,
+      "composed_factor_r2": 0.4411102249154455,
+      "primitive_product_r2": 0.09741997024633975,
+      "composed_product_r2": 0.09741996944969322,
+      "nonlinear_redundancy_r2": 0.14104589630374598,
+      "primitive_means": [
+        -0.007224625442177057,
+        0.07304859906435013,
+        -0.017574705183506012
+      ],
+      "primitive_variances": [
+        0.9925114512443542,
+        0.9611061811447144,
+        1.0037516355514526
+      ]
+    },
+    "val": {
+      "reconstruction_mse": 0.6374020189464364,
+      "reconstruction_nmse": 0.6408528843982368,
+      "primitive_consistency": 0.0002021113905357197,
+      "objective": 0.63742223008549,
+      "single_factor_r2": 0.21411386481081543,
+      "all_primitive_factor_r2": 0.43116198375359854,
+      "composed_factor_r2": 0.4311619841105527,
+      "primitive_product_r2": 0.07664808380443278,
+      "composed_product_r2": 0.07664808272759283,
+      "nonlinear_redundancy_r2": 0.12510149834550177,
+      "primitive_means": [
+        0.010966747999191284,
+        0.11221348494291306,
+        0.017196284607052803
+      ],
+      "primitive_variances": [
+        0.9589001536369324,
+        0.9074609875679016,
+        0.9548801183700562
+      ]
+    },
+    "id": {
+      "reconstruction_mse": 0.6106645016101813,
+      "reconstruction_nmse": 0.6151288203861828,
+      "primitive_consistency": 0.0002007255534408614,
+      "objective": 0.6106845741655254,
+      "single_factor_r2": 0.2410658546239971,
+      "all_primitive_factor_r2": 0.42180372085067913,
+      "composed_factor_r2": 0.42180372073405487,
+      "primitive_product_r2": 0.06422156943027546,
+      "composed_product_r2": 0.06422156985752059,
+      "nonlinear_redundancy_r2": 0.14898689398298684,
+      "primitive_means": [
+        0.0781983956694603,
+        0.12453361600637436,
+        -0.03505536913871765
+      ],
+      "primitive_variances": [
+        1.0322898626327515,
+        0.970703661441803,
+        0.9910319447517395
+      ]
+    },
+    "heldout": {
+      "reconstruction_mse": 2.3880359353100706,
+      "reconstruction_nmse": 0.818222957951721,
+      "primitive_consistency": 0.00023936410434544086,
+      "objective": 2.3880598717205053,
+      "single_factor_r2": -2.902813695717395,
+      "all_primitive_factor_r2": -2.2241847275434976,
+      "composed_factor_r2": -2.2241847420835197,
+      "primitive_product_r2": -3.8063387989735977,
+      "composed_product_r2": -3.806338787209836,
+      "nonlinear_redundancy_r2": -0.6242592413692317,
+      "primitive_means": [
+        -0.23632049560546875,
+        -0.8246852159500122,
+        -0.4538911283016205
+      ],
+      "primitive_variances": [
+        0.7400045394897461,
+        0.5751417279243469,
+        1.2139661312103271
+      ]
+    }
+  },
+  "normalization": {
+    "reference_mean_max": 8.381903171539307e-08,
+    "reference_variance_max_error": 1.1920928955078125e-07,
+    "raw_reference_std_min": 0.30388811230659485,
+    "assignment": [
+      {
+        "coordinate": 0,
+        "factor": 2,
+        "weights": [
+          [
+            -0.0033646641986755385
+          ],
+          [
+            -0.286957394234327
+          ]
+        ]
+      },
+      {
+        "coordinate": 1,
+        "factor": 1,
+        "weights": [
+          [
+            -0.15800465516539727
+          ],
+          [
+            -0.11320213065530084
+          ]
+        ]
+      },
+      {
+        "coordinate": 2,
+        "factor": 0,
+        "weights": [
+          [
+            -0.17103908632586123
+          ],
+          [
+            -0.35581791788229855
+          ]
+        ]
+      }
+    ]
+  },
+  "parameters": 611,
+  "encoder_parameters": 579,
+  "elapsed_seconds": 3.627469083003234,
+  "history": [
+    {
+      "optimizer_step": 200,
+      "validation_objective": 0.6483776569366455,
+      "validation_fidelity": 0.6480343341827393,
+      "validation_consistency": 0.0034334410447627306,
+      "training_fidelity": 0.6047079563140869,
+      "raw_reference_std_min": 0.3274123966693878
+    },
+    {
+      "optimizer_step": 400,
+      "validation_objective": 0.6422354578971863,
+      "validation_fidelity": 0.6420961618423462,
+      "validation_consistency": 0.00139279302675277,
+      "training_fidelity": 0.675281822681427,
+      "raw_reference_std_min": 0.3473609387874603
+    },
+    {
+      "optimizer_step": 600,
+      "validation_objective": 0.6416144967079163,
+      "validation_fidelity": 0.6415337920188904,
+      "validation_consistency": 0.0008070142939686775,
+      "training_fidelity": 0.5724532008171082,
+      "raw_reference_std_min": 0.3520309627056122
+    },
+    {
+      "optimizer_step": 800,
+      "validation_objective": 0.6420959234237671,
+      "validation_fidelity": 0.6420406699180603,
+      "validation_consistency": 0.000552800833247602,
+      "training_fidelity": 0.615723729133606,
+      "raw_reference_std_min": 0.34455442428588867
+    },
+    {
+      "optimizer_step": 1000,
+      "validation_objective": 0.6412265300750732,
+      "validation_fidelity": 0.641183078289032,
+      "validation_consistency": 0.0004346140194684267,
+      "training_fidelity": 0.5978736877441406,
+      "raw_reference_std_min": 0.3350124657154083
+    },
+    {
+      "optimizer_step": 1200,
+      "validation_objective": 0.6407546997070312,
+      "validation_fidelity": 0.6407221555709839,
+      "validation_consistency": 0.0003253065515309572,
+      "training_fidelity": 0.6258499026298523,
+      "raw_reference_std_min": 0.3302297294139862
+    },
+    {
+      "optimizer_step": 1400,
+      "validation_objective": 0.6402817368507385,
+      "validation_fidelity": 0.6402537822723389,
+      "validation_consistency": 0.0002798182249534875,
+      "training_fidelity": 0.6198468208312988,
+      "raw_reference_std_min": 0.32078269124031067
+    },
+    {
+      "optimizer_step": 1600,
+      "validation_objective": 0.6406218409538269,
+      "validation_fidelity": 0.6405976414680481,
+      "validation_consistency": 0.0002421261597191915,
+      "training_fidelity": 0.6152597665786743,
+      "raw_reference_std_min": 0.30805638432502747
+    },
+    {
+      "optimizer_step": 1800,
+      "validation_objective": 0.6383134126663208,
+      "validation_fidelity": 0.6382921934127808,
+      "validation_consistency": 0.00021196271700318903,
+      "training_fidelity": 0.6727970838546753,
+      "raw_reference_std_min": 0.30912649631500244
+    },
+    {
+      "optimizer_step": 2000,
+      "validation_objective": 0.6374222636222839,
+      "validation_fidelity": 0.6374020576477051,
+      "validation_consistency": 0.00020211141963955015,
+      "training_fidelity": 0.5824623703956604,
+      "raw_reference_std_min": 0.30388811230659485
+    },
+    {
+      "optimizer_step": 2200,
+      "validation_objective": 0.6375827193260193,
+      "validation_fidelity": 0.6375635862350464,
+      "validation_consistency": 0.0001913629239425063,
+      "training_fidelity": 0.6023105382919312,
+      "raw_reference_std_min": 0.29854631423950195
+    },
+    {
+      "optimizer_step": 2400,
+      "validation_objective": 0.6377245783805847,
+      "validation_fidelity": 0.6377065777778625,
+      "validation_consistency": 0.00018022219592239708,
+      "training_fidelity": 0.673075795173645,
+      "raw_reference_std_min": 0.2965516746044159
+    },
+    {
+      "optimizer_step": 2600,
+      "validation_objective": 0.6384404897689819,
+      "validation_fidelity": 0.6384221911430359,
+      "validation_consistency": 0.0001829546527005732,
+      "training_fidelity": 0.5903383493423462,
+      "raw_reference_std_min": 0.2930356562137604
+    },
+    {
+      "optimizer_step": 2800,
+      "validation_objective": 0.6396970152854919,
+      "validation_fidelity": 0.6396790742874146,
+      "validation_consistency": 0.00017934218340087682,
+      "training_fidelity": 0.6422291994094849,
+      "raw_reference_std_min": 0.28309762477874756
+    },
+    {
+      "optimizer_step": 3000,
+      "validation_objective": 0.6383500695228577,
+      "validation_fidelity": 0.6383322477340698,
+      "validation_consistency": 0.00017818975902628154,
+      "training_fidelity": 0.6610957980155945,
+      "raw_reference_std_min": 0.2768022418022156
+    },
+    {
+      "optimizer_step": 3200,
+      "validation_objective": 0.6414743661880493,
+      "validation_fidelity": 0.6414565443992615,
+      "validation_consistency": 0.0001784661872079596,
+      "training_fidelity": 0.6362199783325195,
+      "raw_reference_std_min": 0.27388232946395874
+    },
+    {
+      "optimizer_step": 3400,
+      "validation_objective": 0.6420011520385742,
+      "validation_fidelity": 0.641981840133667,
+      "validation_consistency": 0.00019334210082888603,
+      "training_fidelity": 0.6507338285446167,
+      "raw_reference_std_min": 0.2617546319961548
+    },
+    {
+      "optimizer_step": 3600,
+      "validation_objective": 0.6425884962081909,
+      "validation_fidelity": 0.6425681114196777,
+      "validation_consistency": 0.00020378291083034128,
+      "training_fidelity": 0.6359760761260986,
+      "raw_reference_std_min": 0.2610190510749817
+    },
+    {
+      "optimizer_step": 3800,
+      "validation_objective": 0.6418560147285461,
+      "validation_fidelity": 0.6418365240097046,
+      "validation_consistency": 0.00019475359295029193,
+      "training_fidelity": 0.6446572542190552,
+      "raw_reference_std_min": 0.2590799927711487
+    },
+    {
+      "optimizer_step": 4000,
+      "validation_objective": 0.6414883732795715,
+      "validation_fidelity": 0.6414679288864136,
+      "validation_consistency": 0.00020441260130610317,
+      "training_fidelity": 0.6046121716499329,
+      "raw_reference_std_min": 0.25169625878334045
+    }
+  ],
+  "task": "same_snapshot_other_view_teacher_reconstruction"
+}

@@ -1,0 +1,17 @@
+{
+  "pass_all": false,
+  "model_digest": "2d07481daf9563d5382315d3de8528ef1c0f2655931fc703f476474a8610411c",
+  "seconds": 3.5647401669993997,
+  "identity": {
+    "grader_sha256": "6290121386d48ae49d0335a273323b9595de501db6f76fbe529e38ea740aae97",
+    "core_sha256": "48c53d22189c725fe311139aeef3be807d9aa8671a4e7ba1434bd94cd7cd530b",
+    "world_sha256": "032d17fbc8755b688a2cc8e1c8ff4e9cfccdb13a3a57373f334e5ac156b1a632",
+    "proposal_sha256": "38b496c2ac874202894d4e87a3c1d690ea7527d93c9795493d60b836742ea6f3",
+    "checkpoint_sha256": "1e8f7d85b3c1e1ba7dcf5ddf80767a0f42d1d04fb9cecb5f8953d76c20e65514"
+  },
+  "outputs": {
+    "grading.json": "cab9aaa2ff5b421263ab6c69cd26f5000a19155dbe74ec9dde66940bc73b71bd",
+    "frozen_predictions.npz": "dffcc3323d556ec876176a6f76b92256ff4ac8737e1b0f71a52d4dfc8cb12469",
+    "donor_replay.npz": "d350efa07ebbb4819aa59125fae9443d5f626091a3e254405fb179c6dd9ca33c"
+  }
+}

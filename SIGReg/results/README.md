@@ -1,20 +1,27 @@
 # Saved results and provenance
 
-This directory contains the evidence behind the [empirical report](../EMPIRICAL_REPORT.md)
-and [theory guide](../docs/THEORY.md). The main empirical result is the 131-run
+This directory contains the evidence behind the [empirical report](../EMPIRICAL_REPORT.md),
+[nonlinear/downstream update](../NONLINEAR_AND_DOWNSTREAM.md), and
+[theory guide](../docs/THEORY.md). The original linear result is the 131-run
 campaign plus nine follow-ups. Earlier exploratory runs and restricted numerical
 benchmarks are retained separately. No result selection is applied to campaign
 summaries.
 
 **Identify a number first:** the [metric guide](../docs/METRICS.md) defines
 every loss, variance, ratio, rank statistic, CSV/JSON field, and uncertainty
-convention. Only alignment is a scaled MSE; the full loss includes a Gaussianity
-statistic, and the collapse diagnostics are not prediction errors.
+convention. In the original training metrics, only alignment is a scaled MSE;
+the full loss includes a Gaussianity statistic. The new downstream studies also
+report actual held-out factor-prediction MSE, explicitly labeled as such.
 
 ## Which outputs to read
 
 | Path | Contents | Role |
 |---|---|---|
+| [linear_downstream_20261101/REPORT.md](linear_downstream_20261101/REPORT.md) | Linear checkpoint prediction errors, whitening controls, and noise sensitivity | Downstream evaluation without retraining |
+| [nonlinear_images_20261101/REPORT.md](nonlinear_images_20261101/REPORT.md) | Controlled CNN experiments, all planned runs, per-factor probes, and figures | Nonlinear image evidence |
+| [nonlinear_images_20261101/large_probe_followup/REPORT.md](nonlinear_images_20261101/large_probe_followup/REPORT.md) | More fitting labels and larger nonlinear decoders on frozen CNNs | Exploratory probe-capacity check |
+| [nonlinear_images_20261101/large_probe_followup/EXTENSION_REPORT.md](nonlinear_images_20261101/large_probe_followup/EXTENSION_REPORT.md) | Larger probes before and after uniform-slice continuation from supervised CNNs | Warm-start decoding cost |
+| [nonlinear_images_20261101/large_probe_followup/TRANSFER_REPORT.md](nonlinear_images_20261101/large_probe_followup/TRANSFER_REPORT.md) | Recover shared factors via an observed-coordinate decoder | Privileged-label recoverability diagnostic |
 | [empirical_campaign/summary.json](empirical_campaign/summary.json) | Completion counts, per-group metrics, seed variation, paired comparisons | Main 131-run campaign |
 | [empirical_campaign/runs.csv](empirical_campaign/runs.csv) | One row per trained model | Flat table for further analysis |
 | [empirical_followups/summary.json](empirical_followups/summary.json) | Nine additional runs | Batch size exceeding dimension and longer training at dimension 512 |

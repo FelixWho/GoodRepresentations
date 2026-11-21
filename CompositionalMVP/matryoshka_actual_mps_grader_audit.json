@@ -1,0 +1,9 @@
+{
+  "software_fixture_only": true,
+  "trained_model": false,
+  "device": "mps",
+  "metric_count": 534,
+  "coverage_complete": false,
+  "composition_pass": false,
+  "all_metrics_finite": true
+}
