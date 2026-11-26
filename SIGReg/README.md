@@ -3,7 +3,7 @@
 This directory studies selective dimensional collapse under LeJEPA's
 alignment–SIGReg objective, first in a linear Gaussian model and then in
 controlled nonlinear image encoders. Start with the
-[repository overview](../README.md) for the question and main finding.
+[research overview](docs/OVERVIEW.md) for the question and main finding.
 
 The [metric guide](docs/METRICS.md) explains every plotted/reported quantity,
 its units, normalization, and error bars. The [model guide](docs/MODEL.md)
@@ -13,13 +13,13 @@ defines the mathematics. The
 in the [reproduction guide](docs/REPRODUCING.md); saved outputs are described in
 the [results index](results/README.md).
 
-The [nonlinear and downstream update](NONLINEAR_AND_DOWNSTREAM.md) adds actual
+The [nonlinear and downstream update](docs/NONLINEAR_AND_DOWNSTREAM.md) adds actual
 held-out prediction MSEs, separates conditioning from information loss, and
 links the new reproducible studies.
 
-The [current precision-sampling proposal](PRECISION_SAMPLING.md) develops one
+The [current precision-sampling proposal](docs/PRECISION_SAMPLING.md) develops one
 specific failure and algorithm, with complete proofs and a prior-art audit.
-The earlier [theory review](THEORY_RESEARCH_DIRECTIONS.md) remains background
+The earlier [theory review](docs/THEORY_RESEARCH_DIRECTIONS.md) remains background
 on nonlinear redundancy, folding, and their semantic limitations.
 
 The [direct nonlinear SIGReg theorem](theory/NONLINEAR_SIGREG_COLLAPSE.md)
@@ -78,7 +78,7 @@ without `paper` in the directory name used the initial reconstruction settings.
 | [report_campaign.py](report_campaign.py) | Generates `EMPIRICAL_REPORT.md` from complete main and follow-up campaigns plus validation outputs |
 | [plot_results.py](plot_results.py) | Plots individual trainer runs described by `manifest.json`, or restricted sweep CSVs |
 | [theory/main.tex](theory/main.tex) | Formal proof and bibliography |
-| [PRECISION_SAMPLING.md](PRECISION_SAMPLING.md) | Chosen algorithm-and-theory proposal, intuitive explanation, scope, and prior art |
+| [PRECISION_SAMPLING.md](docs/PRECISION_SAMPLING.md) | Chosen algorithm-and-theory proposal, intuitive explanation, scope, and prior art |
 | [theory/SLICED_BARRIER_PROOF.md](theory/SLICED_BARRIER_PROOF.md), [theory/PRECISION_SAMPLER_PROOF.md](theory/PRECISION_SAMPLER_PROOF.md) | Sharp sliced-loss collapse theorem and coupled sampler convergence proofs |
 | [theory/check_sliced_barrier.py](theory/check_sliced_barrier.py), [theory/check_precision_sampler.py](theory/check_precision_sampler.py) | Reproducible formula and population-dynamics checks; these do not train image encoders |
 | [theory/NONLINEAR_SIGREG_COLLAPSE.md](theory/NONLINEAR_SIGREG_COLLAPSE.md), [theory/check_nonlinear_sigreg.py](theory/check_nonlinear_sigreg.py) | Nonlinear conditional-averaging theorem, interval-certified constants, and an independent finite-batch check |

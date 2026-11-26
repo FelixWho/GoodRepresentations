@@ -5,6 +5,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
 def seed(*parts):
     return int.from_bytes(hashlib.sha256('|'.join(map(str,parts)).encode()).digest()[:4],'little')
 
@@ -30,6 +33,11 @@ def interval(values):
     return dict(n=n,mean=float(a.mean()),sd=sd,ci95=[float(a.mean()-half),float(a.mean()+half)])
 
 def config(path=None): return json.loads(Path(path or ROOT/'configs/pilot.json').read_text())
+
+def protocol_path(snapshot, name):
+    """Locate a protocol in either historical or reorganized source snapshots."""
+    old = Path(snapshot)/'Accessibility'/name
+    return old if old.exists() else Path(snapshot)/'Accessibility/docs/protocols'/name
 
 def cases(cfg):
     for world in cfg['worlds']:

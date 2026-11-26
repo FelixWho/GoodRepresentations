@@ -49,7 +49,7 @@ the between-seed deviations above. Spectral evaluation and alignment are exact
 for each saved matrix. Both methods use common evaluation directions per seed
 to support cross-comparison.
 
-![Unrestricted empirical training diagnostics](../results/empirical_d128_n32/diagnostics_n32.png)
+![Unrestricted empirical training diagnostics](evidence/empirical_d128_n32/diagnostics_n32.png)
 
 Each curve is a training seed. Top panels show the method's own full $J$,
 alignment MSE/4, and unweighted statistic $R$. Bottom panels show
@@ -84,7 +84,7 @@ $4\times10^{-8}$. None contradicts the theorem's sufficient conditions.
 These are numerical restricted fits, not global certificates for unrestricted
 matrices.
 
-![Restricted variance sweep with theorem certificate](../results/sweep_a0.5_g0.6_b0.2.png)
+![Restricted variance sweep with theorem certificate](evidence/sweep_a0.5_g0.6_b0.2.png)
 
 Heatmap color is weaker-factor variance $s_b$, not loss, accuracy, or a
 fraction. The horizontal axis is batch size divided by dimension; the

@@ -86,6 +86,26 @@ remain tools for studying accessibility. Require bounded feature complexity,
 appropriate held-out-combination tests, and checks against reparameterization
 shortcuts.
 
+## Code quality
+
+Keep experiment code minimal and readable. Reuse existing training and evaluation
+functions, remove duplicated logic and unused output, and avoid new frameworks or
+configuration layers for one-off experiments. Prefer straightforward functions and
+one statement per line; do not trade readability for a smaller line count. Keep
+checks that protect the scientific validity and reproducibility of the experiment.
+
+Put new protocols and reports in the strand's `docs/` directory, linked from its
+index. Keep raw outputs in ignored `results/` directories and exports out of Git.
+Preserve frozen run snapshots and hash-locked historical proposals during cleanup.
+
+## Slurm resource requests
+
+Use realistic, stage-specific wall-time limits for future jobs. Estimate them
+from comparable completed runs and allow a modest buffer for runtime variation
+and startup overhead. Avoid blanket multi-hour limits for jobs that take minutes;
+shorter accurate requests can improve backfill opportunities. Reassess the limits
+when the workload, data size, hardware, or training budget changes.
+
 ## Prior work and historical experiments
 
 Before claiming novelty, check LeJEPA/SIGReg, DSReg, VISReg, PEIRA, lambda-JEPA,

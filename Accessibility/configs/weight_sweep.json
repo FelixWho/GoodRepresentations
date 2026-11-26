@@ -1,0 +1,22 @@
+{
+  "version": "disentanglement_weight_v1",
+  "base_config": "next_campaign.json",
+  "previous_root": "/home/wg-fhu/GoodRepresentations/Accessibility/results/next_campaign_v1",
+  "seeds": [0, 1, 2],
+  "worlds": ["historical", "original", "sparse_control", "dense_control"],
+  "weights": [0, 0.01, 0.1, 1, 10, 100],
+  "gradient_batches": 16,
+  "relative_gradient_targets": [0.1, 1, 10],
+  "gradient_coverage": [0.1, 10],
+  "null_permutations": 32,
+  "signal_n": 8192,
+  "selection": {
+    "max_covariance_rmse": 0.2,
+    "max_gaussian_cf": 0.005,
+    "min_covariance_eigenvalue": 0.5,
+    "max_reconstruction_ratio": 1.1,
+    "min_regularizer_improvement": 0.2
+  },
+  "slurm_minutes": {"prepare": 10, "plan": 5, "train": 20, "select": 5, "evaluate": 20, "report": 5},
+  "array_concurrency": 3
+}

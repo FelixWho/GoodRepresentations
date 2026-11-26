@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "<stdin>", line 10, in <module>
-  File "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/audit_composition_postrun.py", line 385, in main
-    result=audit_one(run,worlds[i],core);result['identity']=identity;result['world']=i;save(path,result)
-  File "/Users/felixhu/src/GoodRepresentations/CompositionalMVP/audit_composition_postrun.py", line 189, in audit_one
-    assert checkpoint['parser']==manifest['parser'] and manifest['root_naming']==list(range(7))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

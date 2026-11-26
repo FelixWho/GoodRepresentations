@@ -3,7 +3,7 @@
 The original linear experiments report **representation variance, variance
 ratios, spectral spread, and custom training objectives**. The alignment component
 is a scaled MSE between the two views' representations. The November 2026
-[downstream studies](../NONLINEAR_AND_DOWNSTREAM.md) additionally report actual
+[downstream studies](NONLINEAR_AND_DOWNSTREAM.md) additionally report actual
 held-out factor-prediction MSE. These are different quantities.
 
 [Main results](../EMPIRICAL_REPORT.md) · [Model](MODEL.md) ·

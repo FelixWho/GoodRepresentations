@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "recorded_failure_reproduced": true,
-  "intended_hard_code_preserved": true,
-  "finite_gradient": true,
-  "adjustment": 1.1920928955078125e-07
-}

@@ -1,6 +1,6 @@
 # Theory and research status
 
-**Current contribution:** [precision sampling](../PRECISION_SAMPLING.md) focuses
+**Current contribution:** [precision sampling](PRECISION_SAMPLING.md) focuses
 on the loss of spectral anti-collapse protection after random compression.
 It supplies a sharp unrestricted-linear collapse theorem and a concrete
 persistent-direction algorithm, with population convergence proofs for diagonal
@@ -24,7 +24,7 @@ a matched spectral objective has only full-rank minimizers in an overlapping
 regime. This is a written proof audit, not proof-assistant verification.
 
 **Nonlinear update, 2 November 2026:** the
-[research directions](../THEORY_RESEARCH_DIRECTIONS.md) add separate
+[research directions](THEORY_RESEARCH_DIRECTIONS.md) add separate
 Gaussian-preserving folding and Hermite-feature counterexamples, quantitative
 downstream-risk bounds, and candidate remedies. Their assumptions and proof
 drafts are explicit; they do not extend the original theorem to arbitrary
@@ -96,7 +96,7 @@ at $d=64$ to 0.015576 at $d=32768$.
 
 This boundary has not been proved for arbitrary matrices: it does not establish
 that unrestricted optima have equal eigenvalues within each group. Constants
-and convergence checks are saved in [audit.json](../results/audit.json).
+and convergence checks are saved in [audit.json](evidence/audit.json).
 
 ## Finite batch correction
 
@@ -120,7 +120,7 @@ VISReg sections and expands the comparison to feature suppression, sufficient
 dimension reduction, and nonlinear redundancy removal. These comparisons do
 not establish novelty.
 
-The [nonlinear/downstream study](../NONLINEAR_AND_DOWNSTREAM.md) now supplies
+The [nonlinear/downstream study](NONLINEAR_AND_DOWNSTREAM.md) now supplies
 controlled-image CNN evidence and measured downstream prediction costs.
 It does not prove global optimality or complete information loss in those CNNs.
 The remaining theoretical questions include a sharp unrestricted phase boundary,

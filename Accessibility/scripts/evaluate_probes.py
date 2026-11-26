@@ -48,18 +48,12 @@ def accessibility(model,w,s,settings):
                             shared_S_linear_mse=shared_error,shared_S_Bayes_mse=1-w.rho,flexible_fit=fit))
     return records
 
-def job(args):
-    folder,axispath,out,cfg=args;folder=Path(folder);out=Path(out)/folder.name;out.mkdir(parents=True,exist_ok=True)
-    if (out/'complete.json').exists():return json.loads((out/'complete.json').read_text())
-    torch.set_num_threads(1);started=time.monotonic();m,p=load(folder/'final.pt');w=World(p['world']['spec']);s=p['seed'];settings=cfg['probes']
-    axesfile=Path(axispath)/folder.name/'axes.npz';fingerprint=sha(folder/'final.pt');afp=sha(axesfile)
-    with np.load(axesfile) as data:
-        mean,white=data['mean'],data['whitening'];rots={k:data[k] for k in data.files if k not in ('mean','whitening')}
-    access=accessibility(m,w,s,settings);rows=[];maxn=max(settings['budgets'])
+def downstream(w,s,settings,transform,rots):
+    rows=[];maxn=max(settings['budgets'])
     for rep in range(settings['repetitions']):
         # All recovery methods and objectives share sampled images, task pair, and label noise.
         splits=[w.evaluation_pairs(n,f'downstream_{split}',seed(s,rep)) for n,split in [(maxn,'train'),(maxn,'val'),(settings['test_n'],'test')]]
-        code=[(encode(m,x[0])-mean)@white for x,z,shared in splits]
+        code=[transform(x[0]) for x,z,shared in splits]
         rng=np.random.default_rng(seed('task',w.spec['name'],s,rep));i,j=rng.choice(w.d,2,replace=False);sign=rng.choice([-1.,1.])
         truth=[sign*z[0,:,i]*z[0,:,j] for x,z,shared in splits]
         y=truth[0]+rng.normal(size=maxn);vy=truth[1]+rng.normal(size=maxn)
@@ -68,6 +62,17 @@ def job(args):
             for n in settings['budgets']:
                 scores=evaluate_readouts(u[:n],y[:n],vu[:n],vy[:n],tu,truth[2],settings['sparse_terms'])
                 for readout,score in scores.items():rows.append(dict(recovery=method,readout=readout,n=n,validation_labels=n,rep=rep,task_pair=[int(i),int(j)],**score))
+    return rows
+
+def job(args):
+    folder,axispath,out,cfg=args;folder=Path(folder);out=Path(out)/folder.name;out.mkdir(parents=True,exist_ok=True)
+    if (out/'complete.json').exists():return json.loads((out/'complete.json').read_text())
+    torch.set_num_threads(1);started=time.monotonic();m,p=load(folder/'final.pt');w=World(p['world']['spec']);s=p['seed'];settings=cfg['probes']
+    axesfile=Path(axispath)/folder.name/'axes.npz';fingerprint=sha(folder/'final.pt');afp=sha(axesfile)
+    with np.load(axesfile) as data:
+        mean,white=data['mean'],data['whitening'];rots={k:data[k] for k in data.files if k not in ('mean','whitening')}
+    access=accessibility(m,w,s,settings)
+    rows=downstream(w,s,settings,lambda x:(encode(m,x)-mean)@white,rots)
     assert sha(folder/'final.pt')==fingerprint and sha(axesfile)==afp
     result=dict(run=folder.name,checkpoint_sha256=fingerprint,axes_sha256=afp,accessibility=access,rows=rows,seconds=time.monotonic()-started,
                 excess_risk='Test MSE against noiseless target, integrating out independent unit-variance label noise',no_pretraining_or_recovery_updates=True)

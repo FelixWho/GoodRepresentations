@@ -1,7 +1,7 @@
 # Precision sampling: the gradient identity and coupled learning guarantees
 
 **Research derivation, 2 November 2026.** This is the proof companion to
-[the proposed contribution](../PRECISION_SAMPLING.md). The
+[the proposed contribution](../docs/PRECISION_SAMPLING.md). The
 [sliced-barrier theorem](SLICED_BARRIER_PROOF.md) describes the failure being
 addressed. This note specifies the replacement estimator and proves what its
 ideal population dynamics can guarantee.

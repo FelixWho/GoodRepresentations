@@ -50,7 +50,7 @@ A smoke run is too short to reproduce the headline result.
 
 ## Nonlinear images and downstream evaluation
 
-The [nonlinear/downstream update](../NONLINEAR_AND_DOWNSTREAM.md#reproduce-or-inspect-the-evidence)
+The [nonlinear/downstream update](NONLINEAR_AND_DOWNSTREAM.md#reproduce-or-inspect-the-evidence)
 gives commands for the new studies. The image campaign has 24 runs in its
 original plan and 10 additional replication runs. Each saved run includes
 source snapshots, encoder checkpoints, and independent evaluation features.
@@ -63,9 +63,9 @@ To rebuild just the nonlinear image report and figure from saved results:
 python SIGReg/nonlinear_report.py
 ```
 
-The larger-probe [report](../results/nonlinear_images_20261101/large_probe_followup/REPORT.md),
-[warm-start extension](../results/nonlinear_images_20261101/large_probe_followup/EXTENSION_REPORT.md),
-and [transfer diagnostic](../results/nonlinear_images_20261101/large_probe_followup/TRANSFER_REPORT.md)
+The larger-probe [report](evidence/nonlinear_images_20261101/large_probe_followup/REPORT.md),
+[warm-start extension](evidence/nonlinear_images_20261101/large_probe_followup/EXTENSION_REPORT.md),
+and [transfer diagnostic](evidence/nonlinear_images_20261101/large_probe_followup/TRANSFER_REPORT.md)
 each give their own reproduction command. These follow-ups fit or evaluate
 downstream decoders on frozen CNNs.
 

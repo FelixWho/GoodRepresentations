@@ -1,9 +1,0 @@
-{
-  "summary_sha256": "8cafbdfb70144e6300f3f2779edfdaae5a6a247f2c275cbf5005bb556d8adcba",
-  "plot_source_sha256": "dbca76a79ea651c42ee9d073b4a883ce69636c03561d0f42844fa88e3ba311db",
-  "matplotlib": "3.11.2",
-  "outputs": [
-    "downstream_cost.png",
-    "downstream_cost.pdf"
-  ]
-}

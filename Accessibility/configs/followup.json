@@ -1,0 +1,10 @@
+{
+  "scope": "Paired preprocessing baseline and dependency controls; no encoder training",
+  "worlds": ["d2_anisotropic_nonlinear", "d8_anisotropic_nonlinear"],
+  "seeds": [0, 1, 2],
+  "pca_blocks": ["linear_block", "all_coordinates"],
+  "dependency_layouts": ["sparse", "dense"],
+  "dependency_anchors": ["cubic", "quadratic"],
+  "dsreg_extended": {"steps": 1000, "restarts": 8},
+  "budget_policy": "Inherit every sample, split, probe and pilot recovery budget from the original GPU manifest. Report extended DSReg separately, with wall time and held-out L1."
+}

@@ -26,7 +26,7 @@ image encoder. It establishes downstream compatibility in this restricted
 setting, rather than the intended effect of reuse training on representation
 learning.
 
-![Factor recovery and new-computation results](results/image_dsreg_reuse_20261103/summary.png)
+![Factor recovery and new-computation results](docs/evidence/image_dsreg_reuse_20261103/summary.png)
 
 ## What the learner had to discover
 
@@ -259,15 +259,15 @@ training-only normalization, frozen-weight contracts, and paired target splits
 match. No query clipping activates. The upstream snapshot's 30 source-file
 hashes are also checked.
 
-- [Protocol and pre-run setup](IMAGE_DSREG_MVP_PLAN.md)
+- [Protocol and pre-run setup](docs/history/IMAGE_DSREG_MVP_PLAN.md)
 - [Perception and DSReg runner](image_dsreg_mvp.py),
   [official-code adapter](image_dsreg_adapter.py),
   [mechanism learner](image_reuse_engine.py), and
   [matched-budget transfer runner](run_frozen_image_reuse.py)
-- [Factor recovery grading](results/image_dsreg_reuse_20261103/perception_grading.json)
-  and [reuse/shortcut grading](results/image_dsreg_reuse_20261103/reuse_grading.json)
-- [Oracle diagnostic audit](results/image_dsreg_reuse_20261103/oracle_grading.json)
-- [Frozen source/input manifest](results/image_dsreg_reuse_20261103/frozen_reuse_manifest.json)
+- [Factor recovery grading](docs/evidence/image_dsreg_reuse_20261103/perception_grading.json)
+  and [reuse/shortcut grading](docs/evidence/image_dsreg_reuse_20261103/reuse_grading.json)
+- [Oracle diagnostic audit](docs/evidence/image_dsreg_reuse_20261103/oracle_grading.json)
+- [Frozen source/input manifest](docs/evidence/image_dsreg_reuse_20261103/frozen_reuse_manifest.json)
   and [upstream source provenance](vendor/DSREG_UPSTREAM.json)
 - [Complete results, data, checkpoints, and source snapshots](results/image_dsreg_reuse_20261103)
 

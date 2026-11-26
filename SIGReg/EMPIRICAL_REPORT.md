@@ -32,7 +32,7 @@ Values are mean ± sample standard deviation over training seeds. The paired ran
 
 Evaluation uses the population covariance of the encoder, never the minibatch covariance. The batch expectation is analytic; final directional evaluation uses 65,536 fresh directions. Directional Monte Carlo errors are saved separately from seed variation. Participation ratio and thresholded numerical rank are not exact algebraic rank.
 
-![Main replication](results/empirical_campaign/replication.png)
+![Main replication](docs/evidence/empirical_campaign/replication.png)
 
 Left: per-factor variance, with seed dots and mean lines. Middle: covariance eigenvalues in squared representation units, with a pointwise seed median and min–max shading. Right: full objective values, with seed-mean bars and individual dots; colors indicate training method, while the x-axis selects the evaluated objective. Log scales do not change metric units.
 
@@ -78,7 +78,7 @@ The rotation check trains in rotated observation coordinates and evaluates facto
 
 The d=512 refinement uses more steps and a lower learning rate; it is a convergence check, not another independent seed sample. Increasing the number of steps generally lowers residual weaker-factor variance. Changes in participation ratio can also reflect redistribution among the surviving directions, so that metric alone does not diagnose selective information suppression.
 
-![Robustness checks](results/empirical_campaign/robustness.png)
+![Robustness checks](docs/evidence/empirical_campaign/robustness.png)
 
 Horizontal position is $V_b/V_g$ on a log axis. Dots are seed means; whiskers span the minimum and maximum seed values, not a confidence interval.
 
@@ -99,7 +99,7 @@ The benchmark column optimizes the exact batch expectation in the two-variance f
 
 The N=8 setting has a noticeable spectral-control optimization gap as well. Its weaker-factor variance remains positive and larger than under random slicing, but it is below the scalar spectral optimum. The numerical runs should not be treated as proofs of either theorem.
 
-![Preservation and symmetry controls](results/empirical_campaign/controls.png)
+![Preservation and symmetry controls](docs/evidence/empirical_campaign/controls.png)
 
 All y-axes show $V_b/V_g$, with 1 meaning equal per-factor retention. Dots are seed means and whiskers are full seed ranges, not standard errors.
 
@@ -126,9 +126,9 @@ python SIGReg/report_campaign.py --directory SIGReg/results/empirical_campaign -
 
 Use `--groups` to select subsets of the main campaign, and a fresh `--output` directory when changing training code or the plan. The report and figures are generated from saved results; generating them does not retrain models.
 
-- [Main machine-readable summary](results/empirical_campaign/summary.json)
-- [All main run metrics](results/empirical_campaign/runs.csv)
-- [Adaptive follow-up summary](results/empirical_followups/summary.json)
-- [Independent held-out validation](results/empirical_campaign/heldout_anchor_seed0.json)
-- [Precise benchmark differences and underflow audit](results/empirical_campaign/paired_benchmarks.json)
+- [Main machine-readable summary](docs/evidence/empirical_campaign/summary.json)
+- [All main run metrics](docs/evidence/empirical_campaign/runs.csv)
+- [Adaptive follow-up summary](docs/evidence/empirical_followups/summary.json)
+- [Independent held-out validation](docs/evidence/empirical_campaign/heldout_anchor_seed0.json)
+- [Precise benchmark differences and underflow audit](docs/evidence/empirical_campaign/paired_benchmarks.json)
 - [Original proof and restricted asymptotic result](theory/main.tex)

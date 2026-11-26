@@ -1,4 +1,5 @@
 import torch
+import numpy as np
 from torch import nn
 
 class Encoder(nn.Module):
@@ -13,7 +14,9 @@ class Encoder(nn.Module):
 
 @torch.no_grad()
 def encode(model,x):
-    return torch.cat([model(torch.as_tensor(b,dtype=torch.float32,device=model.mean.device)) for b in __import__('numpy').array_split(x,max(1,(len(x)+1023)//1024))]).cpu().numpy().astype(float)
+    device = next(model.parameters()).device
+    batches = np.array_split(x,max(1,(len(x)+1023)//1024))
+    return torch.cat([model(torch.as_tensor(b,dtype=torch.float32,device=device)) for b in batches]).cpu().numpy().astype(float)
 
 def load(path):
     p=torch.load(path,map_location='cpu',weights_only=False)
