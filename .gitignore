@@ -28,6 +28,8 @@ htmlcov/
 .DS_Store
 
 # Raw experiments stay local, in every format. Curated evidence lives in docs/.
+blockwise/*/results/
+/data/
 Accessibility/results/*
 !Accessibility/results/README.md
 CompositionalMVP/results/*
