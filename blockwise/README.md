@@ -4,6 +4,7 @@
 | --- | --- |
 | [exp1_contract](exp1_contract/) | Do representations of linearly mixed Laplace data satisfy the blockwise Gaussian contract more efficiently? |
 | [exp2_cifar](exp2_cifar/) | How do four regularizers compare on frozen CIFAR-100 features? |
+| [exp3_imagenet100](exp3_imagenet100/) | Does pure blockwise SIGReg preserve frozen-backbone accuracy on ImageNet-100? |
 | [exp4_ablations](exp4_ablations/) | Which constraints, block widths and covariance strengths account for differences? |
 
 The [experiment protocol](docs/protocol.md) covers selection, evaluation and run artifacts.
