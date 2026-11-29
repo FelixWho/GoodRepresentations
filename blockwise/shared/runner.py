@@ -173,7 +173,8 @@ def cli(experiment, grid):
     parser = argparse.ArgumentParser(description=experiment)
     parser.add_argument("action", choices=("plan", "train", "test", "report"))
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
-    parser.add_argument("--budget", choices=("steps", "time"), default="steps")
+    budgets = ("steps",) if experiment == "exp1_contract" else ("steps", "time")
+    parser.add_argument("--budget", choices=budgets, default="steps")
     parser.add_argument("--dataset", choices=("laplace", "cifar100"))
     parser.add_argument("--index", type=int, help="train one numbered plan entry")
     parser.add_argument("--config", type=Path, help="replay one saved training configuration")
@@ -192,6 +193,8 @@ def cli(experiment, grid):
         if args.action != "train":
             parser.error("--config is for replaying a training run")
         configs = [Config(**json.loads(args.config.read_text()))]
+        if configs[0].budget not in budgets:
+            parser.error("Experiment 1 uses a fixed number of training steps")
     if not configs:
         parser.error("the experiment does not use this dataset")
     if args.index is not None and (args.action != "train" or not 0 <= args.index < len(configs)):

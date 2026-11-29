@@ -224,6 +224,9 @@ def report(chosen, root, out, experiment):
                             "mean": center, "ci95_low": lo, "ci95_high": hi})
     csv_table(out / "comparison.csv", summary)
     comparison_plots(final, traces, out)
+    if experiment == "exp1_contract":
+        from blockwise.exp1_contract.checkpoints import checkpoint_plots
+        checkpoint_plots(out)
     heatmaps(chosen, root, out)
     if experiment == "exp4_ablations":
         ablation_plots(final, out)

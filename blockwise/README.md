@@ -14,15 +14,13 @@ From the repository root, use a CUDA-enabled PyTorch environment with a matching
 python -m blockwise.exp1_contract.run plan
 ```
 
-To run a complete study later, choose one of the three module names above (for example, `blockwise.exp2_cifar.run`). Use the same arguments at each stage:
+Experiment 1 trains each model once. The report uses the same checkpoints to plot Gaussianity and alignment against both steps and elapsed time.
 
 ```bash
 set -e
 study=blockwise.exp1_contract.run
-for budget in steps time; do
-    python -m "$study" train  --budget "$budget"
-    python -m "$study" test   --budget "$budget"
-    python -m "$study" report --budget "$budget"
+for stage in train test report; do
+    python -m "$study" "$stage"
 done
 ```
 
