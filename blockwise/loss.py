@@ -33,8 +33,7 @@ def blockwise_loss(
         raise ValueError("sigreg_weight must be in [0, 1] and covariance_weight nonnegative")
 
     alignment = (z - z.mean(dim=0, keepdim=True)).square().mean()
-    block_losses = [sigreg(block, num_projections) for block in z.split(block_size, dim=-1)]
-    gaussianity = torch.stack(block_losses).mean()
+    gaussianity = sigreg(z, num_projections, block_size=block_size)
     loss = (1 - sigreg_weight) * alignment + sigreg_weight * gaussianity
     if covariance_weight:
         loss = loss + covariance_weight * cross_block_covariance(z, block_size)

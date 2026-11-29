@@ -30,9 +30,9 @@ class ProtocolTests(unittest.TestCase):
             cfg = Config("laplace", method="block", block=b)
             with patch("blockwise.shared.objective.sigreg", wraps=sigreg) as sliced:
                 objective(z, cfg)
-            counts = [call.args[1] for call in sliced.call_args_list]
-            self.assertEqual(len(counts), 128 // b)
-            self.assertEqual(sum(counts), 256)
+            sliced.assert_called_once()
+            self.assertEqual(sliced.call_args.kwargs["block_size"], b)
+            self.assertEqual(sliced.call_args.args[1] * (128 // b), 256)
         with self.assertRaises(ValueError):
             replace(cfg, block=4, projections=31)
 

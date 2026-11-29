@@ -16,10 +16,8 @@ def objective(z, cfg, generator=None):
         penalty = penalty + cfg.covariance_weight * (cov - identity).square().mean()
     else:
         width = z.size(-1) if cfg.method == "full" else cfg.block
-        blocks = z.split(width, dim=-1)
-        per_block = cfg.projections // len(blocks)
-        losses = [sigreg(block, per_block, generator=generator) for block in blocks]
-        penalty = cfg.weight * torch.stack(losses).mean()
+        per_block = cfg.projections // (z.size(-1) // width)
+        penalty = cfg.weight * sigreg(z, per_block, block_size=width, generator=generator)
         if cfg.method == "block_cov" and cfg.mu:
             penalty = penalty + cfg.mu * cross_block_covariance(z, cfg.block)
     return alignment + penalty, alignment
