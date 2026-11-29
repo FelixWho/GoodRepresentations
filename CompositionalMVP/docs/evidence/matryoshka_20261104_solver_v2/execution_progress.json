@@ -1,9 +1,0 @@
-{
-  "updated_utc": "2026-11-05T10:07:19.814678+00:00",
-  "runner_alive": false,
-  "observed_final_checkpoint_files": 58,
-  "observed_evaluation_files": 58,
-  "expected_runs": 180,
-  "note": "Stopped at the user request. Saved results are preserved; no further jobs are scheduled by the completion monitor.",
-  "status": "cancelled_by_user"
-}

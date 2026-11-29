@@ -1,5 +1,0 @@
-numpy>=2.0
-scipy>=1.14
-torch>=2.6
-matplotlib>=3.9
-mpmath>=1.3

@@ -1,7 +1,0 @@
-{
-  "test_matryoshka_data_eval.py": "e044784f810b8fc05c5ddc2d935272775e48f9eb2783df0969edf93056bd899d",
-  "import_matryoshka_training.py": "6a77f49a3adfd26e44583e32d827fa7f9595bc67425b9a10f2988e4afc6777e0",
-  "fixtures/matryoshka_probe_solver_20261104/moments.npz": "00c306006a1de9e3a7459f6a5b7b07f74029fc2878cf71385055c1050a971054",
-  "fixtures/matryoshka_probe_solver_20261104/original_failure.json": "06a98053b4a8baf09039e53a0a3a1108cb04c628f5635165bfda9242cb185c22",
-  "fixtures/matryoshka_probe_solver_20261104/solver_repair.json": "5b2f671422a9339a081068fe6a41ef8ea28122ffde18569535622eb93113e25d"
-}
