@@ -88,7 +88,7 @@ shortcuts.
 
 ## Code quality
 
-Keep experiment code minimal and readable. Reuse existing training and evaluation
+Keep code clean, minimal, and concise. Reuse existing training and evaluation
 functions, remove duplicated logic and unused output, and avoid new frameworks or
 configuration layers for one-off experiments. Prefer straightforward functions and
 one statement per line; do not trade readability for a smaller line count. Keep

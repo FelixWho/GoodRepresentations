@@ -6,8 +6,11 @@
 | [exp2_cifar](exp2_cifar/) | How do four regularizers compare on frozen CIFAR-100 features? |
 | [exp3_imagenet100](exp3_imagenet100/) | Does pure blockwise SIGReg preserve frozen-backbone accuracy on ImageNet-100? |
 | [exp4_ablations](exp4_ablations/) | Which constraints, block widths and covariance strengths account for differences? |
+| [exp5_imagenet100_blocks](exp5_imagenet100_blocks/) | How does ImageNet-100 accuracy vary across SIGReg block widths 4, 8, 16 and 128 at seed 0? |
 
 The [experiment protocol](docs/protocol.md) covers selection, evaluation and run artifacts.
+
+The [ImageNet-100 block-size handoff](docs/imagenet100_block_sizes.md) specifies two new seed-0 runs and the accuracy curve they complete.
 
 From the repository root, use a CUDA-enabled PyTorch environment with a matching torchvision build, SciPy and Matplotlib. List the configurations without training or downloading data:
 

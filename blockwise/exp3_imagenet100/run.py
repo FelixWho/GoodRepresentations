@@ -57,6 +57,26 @@ def write_json(path, data):
     temp.replace(path)
 
 
+def epoch_history(output, metadata, checkpoint=None):
+    """Recover an interrupted epoch-log write from the matching checkpoint."""
+    path = output / "epochs.json"
+    logged = json.loads(path.read_text()) if path.exists() else []
+    if checkpoint is None:
+        final_epoch = metadata["config"]["epochs"]
+        if len(logged) == final_epoch and logged[-1]["epoch"] == final_epoch:
+            return logged
+        checkpoint = torch.load(output / "checkpoint.pt", map_location="cpu", weights_only=True)
+        if len(checkpoint["epochs"]) != final_epoch or checkpoint["epochs"][-1]["epoch"] != final_epoch:
+            raise ValueError(f"Expected a completed checkpoint in {output}")
+    if checkpoint["metadata"] != metadata:
+        raise ValueError(f"Checkpoint configuration or source differs in {output}")
+    history = checkpoint["epochs"]
+    if logged and len(logged) == len(history) and logged[-1]["epoch"] == history[-1]["epoch"]:
+        return logged  # The log also includes time spent saving the checkpoint.
+    write_json(path, history)
+    return history
+
+
 def run(cfg, root, output, benchmark):
     torch.manual_seed(cfg.seed)
     backbone = resnet18(weights=None)
@@ -79,19 +99,15 @@ def run(cfg, root, output, benchmark):
     if not benchmark and (output / "metrics.json").exists():
         if json.loads((output / "config.json").read_text()) != metadata:
             raise ValueError("Completed run configuration or source differs")
+        if ckpt.exists():
+            epoch_history(output, metadata)
         print(f"Already evaluated {output}", flush=True)
         return
     if not benchmark and ckpt.exists():
         saved = torch.load(ckpt, map_location="cuda", weights_only=True)
-        if saved["metadata"] != metadata:
-            raise ValueError("Checkpoint configuration or source differs")
+        history = epoch_history(output, metadata, saved)
         model.load_state_dict(saved["model"])
         optimizer.load_state_dict(saved["optimizer"])
-        history = saved["epochs"]
-        if epoch_log.exists():
-            logged = json.loads(epoch_log.read_text())
-            if len(logged) == len(history):
-                history = logged
         del saved
     write_json(output / "config.json", metadata)
     for epoch in range(len(history), 1 if benchmark else cfg.epochs):

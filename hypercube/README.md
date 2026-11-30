@@ -1,6 +1,6 @@
 # Hypercube regularization
 
-The [three-experiment handoff](docs/three_experiments.md) summarizes the completed binary factorization and factor-response experiments and describes the [continuous-factor training and evaluation](exp3_continuous/).
+The [three-experiment results report](docs/three_experiment_results.md) covers binary factor recovery, factor flips on the same frozen encoders, and continuous factor recovery across four objectives. It includes losses, paired-seed results, figures, and links to raw measurements. The [protocol handoff](docs/three_experiments.md) records the experiment design.
 
 ## Original synthetic suite
 
