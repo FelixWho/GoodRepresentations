@@ -3,6 +3,7 @@
 import json
 import math
 import subprocess
+import warnings
 from pathlib import Path
 
 import torch
@@ -83,10 +84,17 @@ def factorize(k):
     if info.item() == 0:
         return chol
     # Coincident anchors can give a singular covariance. Retain its zero eigenvalues.
-    values, vectors = torch.linalg.eigh(k)
+    try:
+        values, vectors = torch.linalg.eigh(k)
+    except torch.linalg.LinAlgError:
+        from scipy.linalg import eigh
+
+        warnings.warn("Retrying the diffusion kernel eigensolve with CPU LAPACK", RuntimeWarning)
+        values, vectors = eigh(k.cpu().numpy(), driver="evr")
+        values, vectors = torch.from_numpy(values), torch.from_numpy(vectors)
     if values.min() < -1e-10 * len(k):
         raise ValueError("RBF covariance is not positive semidefinite")
-    return vectors * values.clamp_min(0).sqrt()
+    return (vectors * values.clamp_min(0).sqrt()).to(k.device)
 
 
 def diffusion(z, h, sigma, rng, *, independent=False):

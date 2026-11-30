@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -12,6 +13,17 @@ from hypercube.exp3_continuous.objective import regularizer
 
 
 class DiffusionTests(unittest.TestCase):
+    def test_eigensolver_failure_preserves_singular_covariance(self):
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        k = torch.ones(8, 8, device=device, dtype=torch.float64)
+        with patch("torch.linalg.eigh", side_effect=torch.linalg.LinAlgError("did not converge")):
+            with self.assertWarns(RuntimeWarning):
+                root = factorize(k)
+            torch.testing.assert_close(root @ root.T, k, rtol=0, atol=1e-12)
+            k[0, 0] = -1
+            with self.assertWarns(RuntimeWarning), self.assertRaisesRegex(ValueError, "positive semidefinite"):
+                factorize(k)
+
     def test_singular_kernel_and_exact_paired_gradients(self):
         z = torch.randn(2, 6, 3, dtype=torch.float64)
         z[:, 1] = z[:, 0]
