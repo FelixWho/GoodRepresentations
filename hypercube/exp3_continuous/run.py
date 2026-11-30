@@ -7,12 +7,13 @@ from pathlib import Path
 
 import torch
 
-from hypercube.exp3_continuous.data import DATASET, INPUTS, load_mixing
+from hypercube.exp3_continuous.data import DATASET, INPUTS, load_mixing, mixing_digest
 from hypercube.exp3_continuous.evaluation import evaluate
+from hypercube.exp3_continuous.objective import CONTINUOUS, make_encoder
 from hypercube.shared.model import encoder
 
 
-def load_checkpoint(path, seed):
+def read_checkpoint(path, seed):
     data = path.read_bytes()
     checkpoint = torch.load(BytesIO(data), map_location="cpu", weights_only=True)
     if not isinstance(checkpoint, dict) or not isinstance(checkpoint.get("metadata"), dict):
@@ -25,9 +26,15 @@ def load_checkpoint(path, seed):
         raise ValueError(f"{path}: expected training seed {seed}, got {training_seed!r}")
     if not isinstance(checkpoint.get("model"), dict):
         raise ValueError(f"{path}: missing model state dictionary")
-    model = encoder(4).eval().requires_grad_(False)
+    model = make_encoder(metadata["method"]) if "method" in metadata else encoder(4)
+    model.eval().requires_grad_(False)
     model.load_state_dict(checkpoint["model"])
-    return model, hashlib.sha256(data).hexdigest()
+    return model, metadata, hashlib.sha256(data).hexdigest()
+
+
+def load_checkpoint(path, seed):
+    model, _, digest = read_checkpoint(path, seed)
+    return model, digest
 
 
 def main():
@@ -45,14 +52,25 @@ def main():
         return
 
     try:
-        model, digest = load_checkpoint(args.checkpoint, args.seed)
+        score_checkpoint(args.checkpoint, args.seed, mixing, args.output)
     except ValueError as error:
         parser.error(str(error))
 
+
+def score_checkpoint(path, seed, mixing, out):
+    model, metadata, digest = read_checkpoint(path, seed)
+    if "method" in metadata and metadata.get("mixing_sha256") != mixing_digest(mixing):
+        raise ValueError(f"{path}: training mixing coefficients differ or have no recorded digest")
+
     from hypercube.shared.report import plt, save, table
-    metrics, grid, curves = evaluate(model, mixing, args.seed)
-    metrics.update(dataset=DATASET, seed=args.seed, checkpoint=str(args.checkpoint), checkpoint_sha256=digest)
-    out = args.output
+    metrics, grid, curves = evaluate(model, mixing, seed)
+    metrics.update(dataset=DATASET, seed=seed, checkpoint=str(path), checkpoint_sha256=digest)
+    if "method" in metadata:
+        metrics["method"] = metadata["method"]
+        metrics["training"] = metadata
+        target_variance = 1 / 3 if metadata["method"] in CONTINUOUS else 1.0
+        metrics["target_variance"] = target_variance
+        metrics["alignment_unit_variance"] = metrics["alignment"] / target_variance
     out.mkdir(parents=True, exist_ok=True)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n")
     rows = []
@@ -66,6 +84,7 @@ def main():
     axes[0, 0].legend()
     table(out / "response_curves.csv", rows)
     save(fig, out / "response_curves.png")
+    return metrics
 
 
 if __name__ == "__main__":

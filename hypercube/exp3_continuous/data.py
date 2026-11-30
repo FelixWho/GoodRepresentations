@@ -30,6 +30,11 @@ def load_mixing(seed, inputs=INPUTS):
     return mixing.float()
 
 
+def mixing_digest(mixing):
+    coefficients = mixing.detach().cpu().numpy().astype("<f4", copy=False)
+    return hashlib.sha256(coefficients.tobytes()).hexdigest()
+
+
 def sample_views(mixing, count, rng):
     """Return latent factors for evaluation and two independently noisy observations."""
     s = 2 * torch.rand(count, 4, generator=rng) - 1
