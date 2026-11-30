@@ -7,6 +7,7 @@ import torch
 
 from hypercube.exp2_factorization.factor_response import RESULTS, load_inputs
 
+DATASET = "hypercube/exp3_continuous"
 INPUTS = RESULTS / "exp2_factorization" / "inputs"
 NOISE_STD = 0.1
 

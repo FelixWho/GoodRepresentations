@@ -35,7 +35,15 @@ From the repository root, check the data for one seed:
 python -m hypercube.exp3_continuous.run --seed 0
 ```
 
-For a future frozen 32–64–4 encoder trained on the continuous data, supply its seed and a separate output directory per method and seed:
+The continuous trainer should write its dataset identifier and actual training seed alongside the encoder weights when saving the checkpoint.
+
+```python
+from hypercube.exp3_continuous.data import DATASET
+
+torch.save({"metadata": {"dataset": DATASET, "seed": seed}, "model": model.state_dict()}, path)
+```
+
+The evaluator checks that the recorded dataset is `hypercube/exp3_continuous` and that the recorded seed matches `--seed` before scoring. Supply a separate output directory per method and seed.
 
 ```bash
 python -m hypercube.exp3_continuous.run --seed 0 --checkpoint /path/to/encoder.pt \

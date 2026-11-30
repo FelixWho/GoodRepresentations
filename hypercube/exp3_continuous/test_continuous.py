@@ -1,14 +1,43 @@
 import unittest
 from itertools import product
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 from torch import nn
 
-from hypercube.exp3_continuous.data import sample_views, terms
+from hypercube.exp3_continuous.data import DATASET, sample_views, terms
+from hypercube.exp3_continuous.run import load_checkpoint
+from hypercube.shared.model import encoder
 from hypercube.exp3_continuous.evaluation import probe_scores, response_curves
 
 
 class ContinuousTests(unittest.TestCase):
+    def test_checkpoint_provenance(self):
+        weights = encoder(4).state_dict()
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "encoder.pt"
+            torch.save(dict(metadata=dict(dataset=DATASET, seed=0), model=weights), path)
+            model, _ = load_checkpoint(path, 0)
+            for name, param in model.named_parameters():
+                torch.testing.assert_close(param, weights[name])
+                self.assertFalse(param.requires_grad)
+            with self.assertRaisesRegex(ValueError, "expected training seed 1"):
+                load_checkpoint(path, 1)
+            for metadata, error in [
+                (dict(dataset="hypercube/exp2_factorization", seed=0), "expected training dataset"),
+                (dict(seed=0), "expected training dataset"),
+                (dict(dataset=DATASET), "expected training seed"),
+                (dict(dataset=DATASET, seed=False), "expected training seed"),
+            ]:
+                with self.subTest(metadata=metadata):
+                    torch.save(dict(metadata=metadata, model=weights), path)
+                    with self.assertRaisesRegex(ValueError, error):
+                        load_checkpoint(path, 0)
+            torch.save(weights, path)
+            with self.assertRaisesRegex(ValueError, "requires training metadata"):
+                load_checkpoint(path, 0)
+
     def test_generator_and_independent_views(self):
         s = torch.tensor(list(product((-1., 1.), repeat=4)))
         torch.testing.assert_close(terms(s).T @ terms(s), 16 * torch.eye(10))
