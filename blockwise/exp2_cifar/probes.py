@@ -21,12 +21,12 @@ def stratified_indices(labels, fraction, seed):
     return torch.cat(indices)
 
 
-def linear_accuracy(train, labels, query, targets, ridge):
+def linear_accuracy(train, labels, query, targets, ridge, classes=100):
     """Frozen, standardized features; least-squares classifier with an unpenalized intercept."""
     mean = train.mean(dim=0)
     scale = train.std(dim=0, unbiased=False).clamp_min(1e-6)
     x = (train - mean) / scale
-    y = F.one_hot(labels, 100).to(x.dtype)
+    y = F.one_hot(labels, classes).to(x.dtype)
     bias = y.mean(dim=0)
     gram = x.T @ x / len(x)
     gram.diagonal().add_(ridge)
@@ -35,12 +35,12 @@ def linear_accuracy(train, labels, query, targets, ridge):
     return (predictions.argmax(1) == targets).float().mean().item()
 
 
-def knn_accuracy(train, labels, query, targets, k):
+def knn_accuracy(train, labels, query, targets, k, classes=100):
     bank = F.normalize(train, dim=1)
     predictions = []
     for batch in F.normalize(query, dim=1).split(128):
         neighbors = (batch @ bank.T).topk(k, dim=1).indices
-        votes = F.one_hot(labels[neighbors], 100).sum(dim=1)
+        votes = F.one_hot(labels[neighbors], classes).sum(dim=1)
         predictions.append(votes.argmax(dim=1))
     return (torch.cat(predictions) == targets).float().mean().item()
 

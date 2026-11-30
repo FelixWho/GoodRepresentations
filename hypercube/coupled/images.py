@@ -1,0 +1,264 @@
+"""Single-GPU CIFAR-10 or Shapes3D training and frozen evaluation."""
+
+import argparse
+import json
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader
+from torchvision import transforms as T
+from torchvision.datasets import CIFAR10
+
+from blockwise.exp2_cifar.data import ImageEncoder, TwoViews
+from blockwise.exp2_cifar.probes import knn_accuracy, linear_accuracy
+from hypercube.coupled import composition, geometry, shapes
+from hypercube.coupled.core import (
+    BASE,
+    ROOT,
+    kernel,
+    load_model,
+    losses,
+    parameters,
+    provenance,
+    register,
+    save_model,
+    write_json,
+)
+
+DOMAINS = ("cifar10", "shapes-A", "shapes-B")
+NORMALIZE = T.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))
+
+
+class ShapeImages:
+    def __init__(self, root):
+        self.root = root
+        self.images = None
+
+    def __len__(self):
+        return int(np.prod(shapes.SIZES))
+
+    def __getitem__(self, i):
+        if self.images is None:
+            self.images = np.load(self.root / "images.npy", mmap_mode="r")
+        image = torch.from_numpy(self.images[i].copy()).permute(2, 0, 1).float().div_(255)
+        return tuple(image * (0.9 + 0.1 * torch.rand(())) for _ in range(2))
+
+
+def batch_stream(domain, root, seed, steps, batch, workers):
+    rng = np.random.default_rng(seed + 1000)
+    if domain == "cifar10":
+        transform = T.Compose(
+            [
+                T.RandomResizedCrop(32, scale=(0.2, 1.0)),
+                T.RandomHorizontalFlip(),
+                T.RandomApply([T.ColorJitter(0.4, 0.4, 0.4, 0.1)], p=0.8),
+                T.RandomGrayscale(p=0.2),
+                T.ToTensor(),
+                NORMALIZE,
+            ]
+        )
+        data = CIFAR10(root, train=True, transform=TwoViews(transform))
+        count = steps * batch
+        ids = np.concatenate(
+            [rng.permutation(len(data)) for _ in range((count + len(data) - 1) // len(data))]
+        )[:count]
+    else:
+        data = ShapeImages(root)
+        ids = shapes.gaussian_ids(steps * batch, domain[-1], rng)
+    loader = DataLoader(
+        data,
+        batch_size=batch,
+        sampler=ids,
+        num_workers=workers,
+        generator=torch.Generator().manual_seed(seed + 1000),
+    )
+    for samples in loader:
+        views = samples[0] if domain == "cifar10" else samples
+        yield torch.stack(views)
+
+
+def image_forward(model, views):
+    return model(views.flatten(0, 1)).reshape(2, views.size(1), -1)
+
+
+@torch.inference_mode()
+def cifar_metrics(model, root, device, workers):
+    banks = []
+    for train in (True, False):
+        dataset = CIFAR10(root, train=train, transform=T.Compose([T.ToTensor(), NORMALIZE]))
+        backbone, projection, labels = [], [], []
+        for x, y in DataLoader(dataset, batch_size=256, num_workers=workers):
+            b = model.backbone(x.to(device))
+            backbone.append(b)
+            projection.append(model.head(b))
+            labels.append(y.to(device))
+        banks.append((torch.cat(backbone), torch.cat(projection), torch.cat(labels)))
+    (b, z, y), (q, p, t) = banks
+    return dict(
+        linear_top1=100 * linear_accuracy(b, y, q, t, 0.001, classes=10),
+        knn20=100 * knn_accuracy(b, y, q, t, 20, classes=10),
+        projection_top1=100 * linear_accuracy(z, y, p, t, 0.001, classes=10),
+    )
+
+
+@torch.inference_mode()
+def shape_metrics(model, root, device, protocol, out):
+    manifest = shapes.dataset_manifest(root)
+    plan = json.loads((out / "evaluation_plan.json").read_text())
+    if plan != json.loads(json.dumps(shapes.evaluation_plan(protocol))):
+        raise ValueError("Shapes3D evaluation plan differs from the predefined split")
+    panels = plan["calibration_sweeps"] + plan["test_sweeps"]
+    groups = [sweep for axis in panels for sweep in axis] + plan["galleries"]
+    ids = np.unique(np.concatenate(groups + [plan["probe_fit"], plan["probe_test"]]))
+    pixels = np.load(root / "images.npy", mmap_mode="r")
+    bank = []
+    for start in range(0, len(ids), 128):
+        images = torch.from_numpy(pixels[ids[start : start + 128]]).permute(0, 3, 1, 2).to(device)
+        bank.append(model(images.float() / 255).double().cpu().numpy())
+    bank = np.concatenate(bank)
+
+    def encode(indices):
+        return bank[np.searchsorted(ids, indices)]
+
+    calibration, order = geometry.assignment(encode, plan["calibration_sweeps"])
+    write_json(
+        out / "assignment.json",
+        dict(
+            raw=calibration.tolist(),
+            coordinates=order.tolist(),
+            calibration_images=sum(len(s) for a in plan["calibration_sweeps"] for s in a),
+        ),
+    )
+    example = plan["test_sweeps"][2][0]
+    np.savez_compressed(
+        out / "hue-sweep.npz",
+        images=pixels[example],
+        z=encode(example),
+        hue=np.array(manifest["levels"][2])[shapes.factors(example)[:, 2]],
+    )
+    metrics = geometry.evaluate(encode, pixels, plan, manifest["levels"], order, out)
+    metrics.update(composition.evaluate(encode, pixels, plan, order, out))
+    return metrics
+
+
+def run(stage, domain, method, seed, root, output, device, workers, pilot, smoke):
+    dim = 128 if domain == "cifar10" else 6
+    if smoke and seed != 0:
+        raise ValueError("Smoke testing uses seed 0")
+    steps, batch = (4, 16) if smoke else (2000, 128)
+    out = output / ("smoke" if smoke else "runs") / domain / method / f"seed-{seed}"
+    manifest = (
+        dict(dataset="CIFAR10", train=50000, test=10000)
+        if domain == "cifar10"
+        else shapes.dataset_manifest(root)
+    )
+    if stage == "evaluate":
+        cfg = json.loads((out / "config.json").read_text())
+        if cfg["dataset"] != manifest:
+            raise ValueError("Evaluation data manifest differs from the training data")
+        if (cfg["domain"], cfg["method"], cfg["seed"], cfg["steps"], cfg["smoke"]) != (
+            domain,
+            method,
+            seed,
+            steps,
+            smoke,
+        ):
+            raise ValueError("Requested evaluation differs from checkpoint protocol")
+    else:
+        diffusion = parameters(method, pilot, domain)
+        cfg = dict(
+            domain=domain,
+            method=method,
+            seed=seed,
+            steps=steps,
+            batch=batch,
+            dim=dim,
+            workers=workers,
+            diffusion=diffusion,
+            lr=0.001,
+            optimizer="Adam",
+            smoke=smoke,
+            holdout=shapes.HOLDOUT if domain == "shapes-B" else (),
+            dataset=manifest,
+            data_seed=seed + 1000,
+            projections_seed=seed + 2000,
+            noise_seed=seed + 5000,
+            device=device,
+            **provenance(method),
+        )
+        cfg = json.loads(json.dumps(cfg))
+        register(out, cfg)
+        if domain.startswith("shapes-"):
+            write_json(out / "evaluation_plan.json", shapes.evaluation_plan(domain[-1]))
+    torch.manual_seed(seed)
+    model = ImageEncoder(dim).to(device)
+    path = out / "encoder.pt"
+    if stage == "evaluate" or path.exists():
+        load_model(path, model, cfg)
+    else:
+        opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
+        proj = torch.Generator(device=device).manual_seed(seed + 2000)
+        noise = torch.Generator(device=device).manual_seed(seed + 5000)
+        log = []
+        start = perf_counter()
+        for step, views in enumerate(batch_stream(domain, root, seed, steps, batch, workers), 1):
+            z = image_forward(model, views.to(device))
+            align, reg, diff = losses(z, method, proj, noise, diffusion)
+            total = align + reg + diff
+            if not total.detach().isfinite():
+                raise ValueError(f"Nonfinite loss at step {step}")
+            opt.zero_grad()
+            total.backward()
+            opt.step()
+            if step == 1 or step % 100 == 0 or step == steps:
+                log.append(
+                    dict(
+                        step=step,
+                        alignment=align.item(),
+                        regularizer=reg.item(),
+                        diffusion=diff.item(),
+                        coordinate_std=z.detach().std(1).mean().item(),
+                        seconds=perf_counter() - start,
+                    )
+                )
+                if diffusion:
+                    k = kernel(z, diffusion["h"])
+                    log[-1]["offdiag_kernel_mean"] = (
+                        (k.sum() - k.diagonal().sum()) / (len(k) * (len(k) - 1))
+                    ).item()
+                write_json(out / "training.json", log)
+        save_model(path, model, cfg)
+    if stage == "evaluate":
+        model.eval()
+        metrics = (
+            cifar_metrics(model, root, device, workers)
+            if domain == "cifar10"
+            else shape_metrics(model, root, device, domain[-1], out)
+        )
+        final = json.loads((out / "training.json").read_text())[-1]
+        metrics.update(
+            alignment=final["alignment"],
+            training_seconds=final["seconds"],
+            final_regularizer=final["regularizer"],
+            final_coordinate_std=final["coordinate_std"],
+            alignment_unit_variance=final["alignment"] * (3 if method in ("M2", "M4") else 1),
+        )
+        write_json(out / "metrics.json", metrics)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("stage", choices=("train", "evaluate"))
+    p.add_argument("domain", choices=DOMAINS)
+    p.add_argument("method", choices=BASE)
+    p.add_argument("seed", type=int, choices=range(3))
+    p.add_argument("--data", type=Path, required=True)
+    p.add_argument("--pilot", type=Path)
+    p.add_argument("--output", type=Path, default=ROOT)
+    p.add_argument("--device", default="cuda")
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--smoke", action="store_true")
+    a = p.parse_args()
+    run(a.stage, a.domain, a.method, a.seed, a.data, a.output, a.device, a.workers, a.pilot, a.smoke)

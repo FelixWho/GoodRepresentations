@@ -2,6 +2,8 @@
 
 The [three-experiment results report](docs/three_experiment_results.md) covers binary factor recovery, factor flips on the same frozen encoders, and continuous factor recovery across four objectives. It includes losses, paired-seed results, figures, and links to raw measurements. The [protocol handoff](docs/three_experiments.md) records the experiment design.
 
+The [coupled-diffusion suite](coupled/README.md) extends these comparisons to CIFAR-10 and Shapes3D, including controlled interpolation and seen/unseen composition. [Protocol and Phase 0 results](docs/coupled_diffusion.md)
+
 ## Original synthetic suite
 
 | Experiment | Question |
