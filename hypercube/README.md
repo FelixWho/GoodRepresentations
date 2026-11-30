@@ -1,5 +1,9 @@
 # Hypercube regularization
 
+The [three-experiment handoff](docs/three_experiments.md) summarizes the completed binary factorization and factor-response experiments and describes the [continuous-factor dataset and evaluation](exp3_continuous/).
+
+## Original synthetic suite
+
 | Experiment | Question |
 | --- | --- |
 | [1 · Contract](exp1_contract/) | Do all 16 sign patterns have similar occupancy? |
