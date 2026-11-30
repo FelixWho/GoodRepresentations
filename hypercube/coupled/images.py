@@ -24,6 +24,7 @@ from hypercube.coupled.core import (
     provenance,
     register,
     save_model,
+    train_step,
     write_json,
 )
 
@@ -207,11 +208,7 @@ def run(stage, domain, method, seed, root, output, device, workers, pilot, smoke
             z = image_forward(model, views.to(device))
             align, reg, diff = losses(z, method, proj, noise, diffusion)
             total = align + reg + diff
-            if not total.detach().isfinite():
-                raise ValueError(f"Nonfinite loss at step {step}")
-            opt.zero_grad()
-            total.backward()
-            opt.step()
+            train_step(total, model, opt, step)
             if step == 1 or step % 100 == 0 or step == steps:
                 log.append(
                     dict(

@@ -8,21 +8,51 @@ import numpy as np
 import torch
 
 from hypercube.coupled import composition, geometry, shapes
-from hypercube.coupled.core import BASE, diffusion, factorize, kernel, losses, parameters
+from hypercube.coupled.core import BASE, diffusion, factorize, kernel, losses, parameters, train_step
 from hypercube.exp3_continuous.objective import regularizer
 
 
 class DiffusionTests(unittest.TestCase):
-    def test_eigensolver_failure_preserves_singular_covariance(self):
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        k = torch.ones(8, 8, device=device, dtype=torch.float64)
-        with patch("torch.linalg.eigh", side_effect=torch.linalg.LinAlgError("did not converge")):
-            with self.assertWarns(RuntimeWarning):
+    def test_rejects_false_cholesky_success(self):
+        k = torch.eye(4, dtype=torch.float64)
+        bad = k.clone()
+        bad[-1, -1] = torch.nan
+        with patch("torch.linalg.cholesky_ex", return_value=(bad, torch.tensor(0))):
+            root = factorize(k)
+            torch.testing.assert_close(root @ root.T, k)
+
+    def test_corrupt_kernel_and_indefinite_kernel(self):
+        k = torch.eye(2, dtype=torch.float64)
+        k[0, 0] = torch.nan
+        with patch("torch.linalg.cholesky_ex") as chol, self.assertRaisesRegex(ValueError, "Nonfinite"):
+            factorize(k)
+        chol.assert_not_called()
+        k[0, 0] = -1
+        with self.assertRaisesRegex(ValueError, "positive semidefinite"):
+            factorize(k)
+
+    def test_adaptive_jitter_is_logged_and_bounded(self):
+        k = torch.diag(torch.tensor([1., -5e-16], dtype=torch.float64))
+        with patch("scipy.linalg.eigh", side_effect=np.linalg.LinAlgError("did not converge")):
+            with self.assertLogs("hypercube.coupled.core", level="WARNING") as log:
                 root = factorize(k)
-            torch.testing.assert_close(root @ root.T, k, rtol=0, atol=1e-12)
-            k[0, 0] = -1
-            with self.assertWarns(RuntimeWarning), self.assertRaisesRegex(ValueError, "positive semidefinite"):
+            jitter = float(log.records[0].args[0])
+            self.assertEqual(jitter, 10 * torch.finfo(k.dtype).eps)
+            torch.testing.assert_close(root @ root.T, k + jitter * torch.eye(2, dtype=k.dtype), atol=1e-28, rtol=1e-15)
+            k[1, 1] = -1e-4
+            with self.assertRaisesRegex(ValueError, "jitter limit"):
                 factorize(k)
+
+    def test_nonfinite_gradient_stops_before_adam_update(self):
+        model = torch.nn.Linear(1, 1, bias=False)
+        opt = torch.optim.Adam(model.parameters())
+        for bad in (torch.nan, torch.inf):
+            original = model.weight.detach().clone()
+            with model.weight.register_hook(lambda grad: torch.full_like(grad, bad)):
+                with self.assertRaisesRegex(ValueError, "Nonfinite gradient at step 12"):
+                    train_step(model.weight.sum(), model, opt, 12)
+            torch.testing.assert_close(model.weight, original)
+            self.assertFalse(opt.state)
 
     def test_singular_kernel_and_exact_paired_gradients(self):
         z = torch.randn(2, 6, 3, dtype=torch.float64)

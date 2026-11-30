@@ -16,6 +16,7 @@ from hypercube.coupled.core import (
     provenance,
     register,
     save_model,
+    train_step,
     write_json,
 )
 from hypercube.exp2_factorization.factor_response import RESULTS, load_inputs, match, response_matrix
@@ -52,16 +53,14 @@ def train(model, domain, data, seed, device, method, settings):
     data_rng = torch.Generator(device=device if domain == "binary" else "cpu").manual_seed(seed + 1000)
     proj = torch.Generator(device=device).manual_seed(seed + 2000)
     noise = torch.Generator(device=device).manual_seed(seed + 5000)
-    for _ in range(600):
+    for step in range(1, 601):
         if domain == "binary":
             x = data[torch.randint(16, (128,), generator=data_rng, device=device)]
             views = x + 0.1 * torch.randn(2, 128, 32, device=device, generator=data_rng)
         else:
             _, views = sample_views(data, 128, data_rng)
         terms = losses(model(views.to(device)), method, proj, noise, settings)
-        opt.zero_grad()
-        sum(terms).backward()
-        opt.step()
+        train_step(sum(terms), model, opt, step)
     if not all(p.isfinite().all() for p in model.parameters()):
         raise ValueError("Nonfinite synthetic weights")
     return model.cpu().eval()

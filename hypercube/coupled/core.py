@@ -1,11 +1,12 @@
 """Shared objectives and run artifacts for the coupled-diffusion comparison."""
 
 import json
+import logging
 import math
 import subprocess
-import warnings
 from pathlib import Path
 
+import numpy as np
 import torch
 
 from hypercube.exp2_factorization.factor_response import RESULTS
@@ -78,23 +79,65 @@ def kernel(z, h):
     return torch.exp(-distances.square() / (2 * h**2))
 
 
+def finite_cholesky(k):
+    try:
+        chol, info = torch.linalg.cholesky_ex(k)
+    except torch.linalg.LinAlgError:
+        return None
+    if info.item() == 0 and chol.isfinite().all():
+        return chol
+    return None
+
+
 @torch.no_grad()
 def factorize(k):
-    chol, info = torch.linalg.cholesky_ex(k)
-    if info.item() == 0:
-        return chol
-    # Coincident anchors can give a singular covariance. Retain its zero eigenvalues.
-    try:
-        values, vectors = torch.linalg.eigh(k)
-    except torch.linalg.LinAlgError:
-        from scipy.linalg import eigh
+    if not k.isfinite().all():
+        raise ValueError("Nonfinite diffusion kernel")
+    root = finite_cholesky(k)
+    if root is not None:
+        return root
+    cpu = k.cpu()
+    if k.is_cuda:
+        root = finite_cholesky(cpu)
+        if root is not None:
+            return root.to(k.device)
 
-        warnings.warn("Retrying the diffusion kernel eigensolve with CPU LAPACK", RuntimeWarning)
-        values, vectors = eigh(k.cpu().numpy(), driver="evr")
-        values, vectors = torch.from_numpy(values), torch.from_numpy(vectors)
-    if values.min() < -1e-10 * len(k):
-        raise ValueError("RBF covariance is not positive semidefinite")
-    return (vectors * values.clamp_min(0).sqrt()).to(k.device)
+    # Preserve zero variance for singular kernels when an exact factor is available.
+    from scipy.linalg import eigh
+
+    try:
+        values, vectors = eigh(cpu.numpy(), driver="evr")
+    except np.linalg.LinAlgError:
+        pass
+    else:
+        values = torch.from_numpy(values)
+        if values.min() < -1e-10 * len(k):
+            raise ValueError("RBF covariance is not positive semidefinite")
+        root = torch.from_numpy(vectors) * values.clamp_min(0).sqrt()
+        if root.isfinite().all():
+            return root.to(k.device)
+
+    scale = cpu.diagonal().abs().max().item()
+    for multiplier in (1, 10, 100):
+        jitter = multiplier * torch.finfo(cpu.dtype).eps * scale
+        shifted = cpu.clone()
+        shifted.diagonal().add_(jitter)
+        root = finite_cholesky(shifted)
+        if root is not None:
+            logging.getLogger(__name__).warning("Diffusion Cholesky used diagonal jitter %.17g", jitter)
+            return root.to(k.device)
+    raise ValueError("No finite diffusion covariance factor within the diagonal jitter limit")
+
+
+def train_step(loss, model, optimizer, step):
+    if not loss.detach().isfinite():
+        raise ValueError(f"Nonfinite loss at step {step}")
+    optimizer.zero_grad()
+    loss.backward()
+    finite = [p.grad.isfinite().all() for p in model.parameters() if p.grad is not None]
+    if not torch.stack(finite).all():
+        raise ValueError(f"Nonfinite gradient at step {step}")
+    optimizer.step()
 
 
 def diffusion(z, h, sigma, rng, *, independent=False):

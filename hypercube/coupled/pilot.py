@@ -8,7 +8,7 @@ from time import perf_counter
 
 import torch
 
-from hypercube.coupled.core import ROOT, diffusion, factorize, kernel, write_json
+from hypercube.coupled.core import ROOT, diffusion, factorize, kernel, train_step, write_json
 from hypercube.exp3_continuous.data import INPUTS, load_mixing, sample_views
 from hypercube.exp3_continuous.objective import regularizer
 from hypercube.shared.model import encoder, observations
@@ -59,11 +59,9 @@ def trial(domain, method, device, data):
             torch.cuda.synchronize(device)
         return perf_counter()
 
-    for _ in range(30):
+    for step in range(1, 31):
         z = forward(model, batch())
-        opt.zero_grad()
-        sum(base(z)).backward()
-        opt.step()
+        train_step(sum(base(z)), model, opt, step)
     x = batch()
     with torch.no_grad():
         z = forward(model, x)
@@ -112,9 +110,7 @@ def trial(domain, method, device, data):
             loss = sum(base(zz))
             if mode != "baseline":
                 loss = loss + diffusion(zz, **settings, rng=rng, independent=mode == "independent")
-            optimizer.zero_grad()
-            loss.backward()
-            optimizer.step()
+            train_step(loss, net, optimizer, rep + 31)
             times.append(1000 * (clock() - start))
             if rep == 0:
                 with torch.no_grad():
