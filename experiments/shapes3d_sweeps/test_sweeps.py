@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from blockwise.exp6_shapes3d.evaluate import make_panels, response_matrix
+from .evaluate import make_panels, response_matrix
 from common.datasets import shapes3d
 
 

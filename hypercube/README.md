@@ -10,6 +10,8 @@ The [coupled-diffusion suite](coupled/README.md) extends these comparisons to CI
 
 The [15-epoch hypercube handoff](docs/hypercube_15_epoch_results.md) compares full SIGReg, vertex hypercube and continuous hypercube across 27 image runs. It includes both checkpoints, paired seed results, raw evaluations and the earlier synthetic, locality and diffusion studies.
 
+The [Shapes3D factor-sweep handoff](../experiments/shapes3d_sweeps/README.md) compares the response of individual hypercube coordinates and Gaussian blocks to the same factor changes.
+
 ## Original synthetic suite
 
 | Experiment | Question |

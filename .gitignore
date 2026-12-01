@@ -29,6 +29,7 @@ htmlcov/
 
 # Raw experiments stay local, in every format. Curated evidence lives in docs/.
 blockwise/*/results/
+/experiments/shapes3d_sweeps/results/
 hypercube/results/
 /data/
 Accessibility/results/*
