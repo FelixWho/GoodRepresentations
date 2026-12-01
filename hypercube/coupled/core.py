@@ -65,6 +65,11 @@ def parameters(method, pilot, domain):
         record = json.loads(Path(pilot).read_text())
         if record["protocol"] != "paired-rbf-v1" or record["domain"] != domain or not record["checks_passed"]:
             raise ValueError("The pilot did not pass the mechanism checks")
+        if domain.startswith("shapes-"):
+            from hypercube.coupled.shapes import TRAINING_PAIR
+
+            if record.get("training_pair") != TRAINING_PAIR:
+                raise ValueError("Recalibrate the Shapes3D diffusion pilot with OU training pairs")
         values = record["settings"][BASE[method]]
         if not all(math.isfinite(values[k]) and values[k] > 0 for k in ("h", "sigma")):
             raise ValueError("Invalid diffusion settings")

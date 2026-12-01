@@ -9,6 +9,7 @@ from time import perf_counter
 import torch
 
 from hypercube.coupled.core import ROOT, diffusion, factorize, kernel, train_step, write_json
+from hypercube.coupled.shapes import TRAINING_PAIR
 from hypercube.exp3_continuous.data import INPUTS, load_mixing, sample_views
 from hypercube.exp3_continuous.objective import regularizer
 from hypercube.shared.model import encoder, observations
@@ -148,6 +149,7 @@ def run(domain, device, data, output):
             settings=settings,
             diagnostics=diagnostics,
             checks_passed=passed,
+            **({"training_pair": TRAINING_PAIR} if domain.startswith("shapes-") else {}),
         ),
     )
     print(output, "mechanism checks passed:", passed)

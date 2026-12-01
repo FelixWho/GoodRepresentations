@@ -18,8 +18,12 @@ CIFAR-10 uses the official train and test files. For Shapes3D, download the offi
 
 ```bash
 python -c 'from torchvision.datasets import CIFAR10; CIFAR10("data", download=True)'
-python -m hypercube.coupled.shapes /path/to/3dshapes.h5 data/shapes3d
+python -m common.datasets.shapes3d /path/to/3dshapes.h5 data/shapes3d
 ```
+
+Shapes3D training draws a Gaussian latent and its Ornstein–Uhlenbeck partner with correlation \(\rho=0.95\). Both pass through the normal CDF and the six factor grids to select the two original images. Protocol A uses every proposed pair. Protocol B rejects a pair if either endpoint has a held-out hue/shape combination, so its pair distribution is conditional on both endpoints being allowed. Quantization can give the same image twice. [DSReg, Appendix C.6](https://arxiv.org/pdf/2610.09457v1#page=36)
+
+The archived image experiments used two brightness variations of one image. Use a fresh output directory for OU runs and recalibrate Shapes3D diffusion pilots on OU pairs.
 
 ### Phase 0 and single-run commands
 

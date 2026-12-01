@@ -95,8 +95,49 @@ class DiffusionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parameters("M3", path, "cifar10")
 
+            record = json.loads(path.read_text())
+            record["domain"] = "shapes-A"
+            path.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, "OU training pairs"):
+                parameters("M3", path, "shapes-A")
+            record["training_pair"] = shapes.TRAINING_PAIR
+            path.write_text(json.dumps(record))
+            self.assertEqual(parameters("M3", path, "shapes-A"), record["settings"]["moments"])
+
 
 class ShapesTests(unittest.TestCase):
+    def test_ou_training_pairs(self):
+        from scipy.special import ndtr
+
+        count = 4096
+        rng = np.random.default_rng(23)
+        first = rng.standard_normal((count, 6))
+        second = 0.95 * first + np.sqrt(1 - 0.95**2) * rng.standard_normal(first.shape)
+        expected = np.stack([shapes.index((ndtr(z) * shapes.SIZES).astype(int))
+                             for z in (first, second)], axis=1)
+        actual = shapes.gaussian_pair_ids(count, "A", np.random.default_rng(23))
+        np.testing.assert_array_equal(actual, expected)
+
+        restricted = shapes.gaussian_pair_ids(count, "B", np.random.default_rng(23))
+        valid = shapes.seen(shapes.factors(expected.ravel()), "B").reshape(count, 2).all(axis=1)
+        np.testing.assert_array_equal(restricted[:valid.sum()], expected[valid])
+        self.assertEqual(restricted.shape, (count, 2))
+        self.assertTrue(shapes.seen(shapes.factors(restricted.ravel()), "B").all())
+
+    def test_loader_returns_both_selected_images(self):
+        from hypercube.coupled.images import batch_stream
+
+        # Encode each row ID in three pixel channels to check the complete loader path.
+        rows = np.arange(np.prod(shapes.SIZES))
+        pixels = (rows[:, None] >> np.array([0, 8, 16])).astype(np.uint8)
+        with TemporaryDirectory() as tmp:
+            np.save(Path(tmp) / "images.npy", pixels[:, None, None, :])
+            batches = list(batch_stream("shapes-B", Path(tmp), 1, 2, 4, 0, count=7))
+        actual = torch.cat(batches, dim=1)[:, :, :, 0, 0]
+        pairs = shapes.gaussian_pair_ids(7, "B", np.random.default_rng(1001))
+        expected = torch.from_numpy(pixels[pairs.T]).float() / 255
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
     def test_heldout_protocol_and_panels(self):
         plan = shapes.evaluation_plan("B")
         cal = {i for axis in plan["calibration_sweeps"] for sweep in axis for i in sweep}

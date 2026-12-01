@@ -7,6 +7,7 @@
 | [exp3_imagenet100](exp3_imagenet100/) | Does pure blockwise SIGReg preserve frozen-backbone accuracy on ImageNet-100? |
 | [exp4_ablations](exp4_ablations/) | Which constraints, block widths and covariance strengths account for differences? |
 | [exp5_imagenet100_blocks](exp5_imagenet100_blocks/) | How does ImageNet-100 accuracy vary across SIGReg block widths 4, 8, 16 and 128 at seed 0? |
+| [exp6_shapes3d](exp6_shapes3d/README.md) | Which Shapes3D factor moves each trained block or hypercube coordinate on held-out scenes? |
 
 The [experiment protocol](docs/protocol.md) covers selection, evaluation and run artifacts.
 

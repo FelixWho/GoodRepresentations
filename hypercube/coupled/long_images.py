@@ -100,6 +100,8 @@ def run(domain, method, seed, data, root, device):
                optimizer="Adam", diffusion=settings, data_seed=1000+seed, epoch_seed_stride=10000,
                projections_seed=2000+seed, noise_seed=5000+seed, checkpoint_epochs=list(CHECKPOINTS),
                **provenance(method))
+    if domain.startswith("shapes-"):
+        cfg["training_pair"] = shapes.TRAINING_PAIR
     cfg = json.loads(json.dumps(cfg))
     register(out, cfg)
     folders = [out / ("epoch-" + label) for label in CHECKPOINTS]

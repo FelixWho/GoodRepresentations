@@ -48,3 +48,5 @@ Accessibility/reproduction/comparison.json
 *.synctex.gz
 SIGReg/theory/main.out
 SIGReg/theory/main.pdf
+
+/common/datasets/shapes3d/data/

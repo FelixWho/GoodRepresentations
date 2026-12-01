@@ -13,6 +13,7 @@ from torchvision.datasets import CIFAR10
 
 from blockwise.exp2_cifar.data import ImageEncoder, TwoViews
 from blockwise.exp2_cifar.probes import knn_accuracy, linear_accuracy
+from common.datasets.shapes3d import ShapeImages
 from hypercube.coupled import composition, geometry, shapes
 from hypercube.coupled.core import (
     BASE,
@@ -30,21 +31,6 @@ from hypercube.coupled.core import (
 
 DOMAINS = ("cifar10", "shapes-A", "shapes-B")
 NORMALIZE = T.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))
-
-
-class ShapeImages:
-    def __init__(self, root):
-        self.root = root
-        self.images = None
-
-    def __len__(self):
-        return int(np.prod(shapes.SIZES))
-
-    def __getitem__(self, i):
-        if self.images is None:
-            self.images = np.load(self.root / "images.npy", mmap_mode="r")
-        image = torch.from_numpy(self.images[i].copy()).permute(2, 0, 1).float().div_(255)
-        return tuple(image * (0.9 + 0.1 * torch.rand(())) for _ in range(2))
 
 
 def batch_stream(domain, root, seed, steps, batch, workers, *, count=None):
@@ -66,8 +52,8 @@ def batch_stream(domain, root, seed, steps, batch, workers, *, count=None):
             [rng.permutation(len(data)) for _ in range((count + len(data) - 1) // len(data))]
         )[:count]
     else:
-        data = ShapeImages(root)
-        ids = shapes.gaussian_ids(count, domain[-1], rng)
+        data = ShapeImages(root, shapes.gaussian_pair_ids(count, domain[-1], rng))
+        ids = None
     loader = DataLoader(
         data,
         batch_size=batch,
@@ -189,6 +175,8 @@ def run(stage, domain, method, seed, root, output, device, workers, pilot, smoke
             device=device,
             **provenance(method),
         )
+        if domain.startswith("shapes-"):
+            cfg["training_pair"] = shapes.TRAINING_PAIR
         cfg = json.loads(json.dumps(cfg))
         register(out, cfg)
         if domain.startswith("shapes-"):

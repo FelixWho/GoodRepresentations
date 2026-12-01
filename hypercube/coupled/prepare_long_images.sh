@@ -25,12 +25,13 @@ import json, sys
 from pathlib import Path
 from hypercube.coupled.core import parameters
 from hypercube.coupled.shapes import dataset_manifest
+from hypercube.coupled.worker import long_methods
 data, root = map(Path, sys.argv[1:])
 manifest = dataset_manifest(data / "shapes3d")
 if manifest != json.loads((root / "shapes_manifest.json").read_text()):
     raise ValueError("Shapes3D manifest differs from the archived experiment")
-for domain in ("cifar10", "shapes-A", "shapes-B"):
-    for method in ("M3", "M4"):
+for method in long_methods(root):
+    for domain in ("cifar10", "shapes-A", "shapes-B"):
         parameters(method, root / "pilots" / f"pilot-{domain}.json", domain)
 PY
 
