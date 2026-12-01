@@ -47,7 +47,8 @@ class ShapeImages:
         return tuple(image * (0.9 + 0.1 * torch.rand(())) for _ in range(2))
 
 
-def batch_stream(domain, root, seed, steps, batch, workers):
+def batch_stream(domain, root, seed, steps, batch, workers, *, count=None):
+    count = steps * batch if count is None else count
     rng = np.random.default_rng(seed + 1000)
     if domain == "cifar10":
         transform = T.Compose(
@@ -61,13 +62,12 @@ def batch_stream(domain, root, seed, steps, batch, workers):
             ]
         )
         data = CIFAR10(root, train=True, transform=TwoViews(transform))
-        count = steps * batch
         ids = np.concatenate(
             [rng.permutation(len(data)) for _ in range((count + len(data) - 1) // len(data))]
         )[:count]
     else:
         data = ShapeImages(root)
-        ids = shapes.gaussian_ids(steps * batch, domain[-1], rng)
+        ids = shapes.gaussian_ids(count, domain[-1], rng)
     loader = DataLoader(
         data,
         batch_size=batch,
@@ -228,21 +228,25 @@ def run(stage, domain, method, seed, root, output, device, workers, pilot, smoke
                 write_json(out / "training.json", log)
         save_model(path, model, cfg)
     if stage == "evaluate":
-        model.eval()
-        metrics = (
-            cifar_metrics(model, root, device, workers)
-            if domain == "cifar10"
-            else shape_metrics(model, root, device, domain[-1], out)
-        )
-        final = json.loads((out / "training.json").read_text())[-1]
-        metrics.update(
-            alignment=final["alignment"],
-            training_seconds=final["seconds"],
-            final_regularizer=final["regularizer"],
-            final_coordinate_std=final["coordinate_std"],
-            alignment_unit_variance=final["alignment"] * (3 if method in ("M2", "M4") else 1),
-        )
-        write_json(out / "metrics.json", metrics)
+        evaluate_checkpoint(model, domain, method, root, device, workers, out,
+                            json.loads((out / "training.json").read_text())[-1])
+
+
+def evaluate_checkpoint(model, domain, method, root, device, workers, out, final):
+    model.eval()
+    metrics = (
+        cifar_metrics(model, root, device, workers)
+        if domain == "cifar10"
+        else shape_metrics(model, root, device, domain[-1], out)
+    )
+    metrics.update(
+        alignment=final["alignment"],
+        training_seconds=final["seconds"],
+        final_regularizer=final["regularizer"],
+        final_coordinate_std=final["coordinate_std"],
+        alignment_unit_variance=final["alignment"] * (3 if method in ("M2", "M4") else 1),
+    )
+    write_json(out / "metrics.json", metrics)
 
 
 if __name__ == "__main__":

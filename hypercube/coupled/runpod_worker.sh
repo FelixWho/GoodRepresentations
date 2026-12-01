@@ -11,7 +11,7 @@ exec 8>"/tmp/coupled-worker-$expected.lock"
 flock -n 8 || exit 1
 
 stop_self() {
-    echo "$?" > "$root/$role.exit"
+    echo "$?" > "$root/${GR_WORKER_LABEL:-$role}.exit"
     while true; do
         if python - <<'PY'
 import os
@@ -41,4 +41,7 @@ PY
 trap stop_self EXIT
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
 echo "Started $role on $expected at $(date -u)"
-python -u -m hypercube.coupled.worker "$role" "$root" "$data"
+if [[ "${5:-}" == "--long-images" ]]; then
+    bash hypercube/coupled/prepare_long_images.sh "$data" "$root"
+fi
+python -u -m hypercube.coupled.worker "$role" "$root" "$data" "${@:5}"

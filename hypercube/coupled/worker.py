@@ -96,6 +96,53 @@ def jobs(root, data):
     return plan
 
 
+
+def long_methods(root):
+    scope = root / "scope.json"
+    return json.loads(scope.read_text())["methods"] if scope.exists() else ["M0", "M1", "M2", "M3", "M4"]
+
+
+def long_jobs(root, data):
+    methods = long_methods(root)
+    domains = ("shapes-A", "shapes-B", "cifar10")
+    gate = tuple(f"{d}-{m}-0" for d in domains[:2] for m in methods)
+    plan = []
+    for seed in range(3):
+        for method in methods:
+            for domain in domains:
+                dataset = data if domain == "cifar10" else data / "shapes3d"
+                cmd = [sys.executable, "-u", "-m", "hypercube.coupled.long_images",
+                       domain, method, str(seed), str(dataset), str(root)]
+                needs = gate if seed and domain != "cifar10" else ()
+                plan.append(Job(f"{domain}-{method}-{seed}", "either", [cmd], needs))
+    plan.append(Job("report", "either", [[sys.executable, "-m", "hypercube.coupled.worker",
+                                          "summary", str(root), str(data), "--long-images"]]))
+    return plan
+
+
+def long_summary(root):
+    from hypercube.shared.report import table
+
+    methods = long_methods(root)
+    expected = {(d, m, s, e) for d in ("cifar10", "shapes-A", "shapes-B")
+                for m in methods for s in range(3) for e in ("7.5", "15")}
+    found = set()
+    rows = []
+    for path in sorted((root / "results").glob("*/*/seed-*/epoch-*/metrics.json")):
+        cfg = json.loads((path.parent / "config.json").read_text())
+        key = (cfg["domain"], cfg["method"], cfg["seed"], cfg["checkpoint_epoch"])
+        if key not in expected:
+            continue
+        if key in found:
+            raise ValueError(f"Duplicate checkpoint evaluation: {key}")
+        found.add(key)
+        rows.append(dict(domain=cfg["domain"], method=cfg["method"], seed=cfg["seed"],
+                         epoch=cfg["checkpoint_epoch"], **json.loads(path.read_text())))
+    table(root / "per_checkpoint.csv", rows)
+    if found != expected:
+        raise ValueError(f"Missing checkpoint evaluations: {sorted(expected-found)}")
+
+
 def locked(file, blocking):
     try:
         fcntl.flock(file, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
@@ -104,7 +151,7 @@ def locked(file, blocking):
         return False
 
 
-def pick(plan, queue, owner, locks):
+def pick(plan, queue, owner, locks, held=()):
     # The job lock lives through execution. A disconnected worker releases it.
     active = set()
     for name, row in queue.items():
@@ -120,7 +167,7 @@ def pick(plan, queue, owner, locks):
             blocked.add(job.name)
             queue[job.name]["status"] = "blocked"
     pending = [j for j in plan if j.name != "report" and queue[j.name]["status"] == "pending"]
-    ready = [j for j in pending if all(queue[n]["status"] == "done" for n in j.needs)]
+    ready = [j for j in pending if j.name not in held and all(queue[n]["status"] == "done" for n in j.needs)]
     own = [j for j in pending if j.owner == owner]
     if own:
         ready = [j for j in ready if j.owner == owner]
@@ -133,11 +180,15 @@ def pick(plan, queue, owner, locks):
     return None, False
 
 
-def worker(owner, root, data):
-    plan = jobs(root, data)
+def worker(owner, root, data, long_images=False):
+    plan = long_jobs(root, data) if long_images else jobs(root, data)
     locks, logs = root / "locks", root / "logs"
     for directory in (locks, logs, root / "results"):
         directory.mkdir(exist_ok=True, parents=True)
+    scope_path = root / "scope.json"
+    scope = json.loads(scope_path.read_text()) if long_images and scope_path.exists() else {}
+    if scope:
+        os.environ["GR_SCOPED_WORKER"] = "1"
     state = root / "queue.json"
     finished = None
     pod = os.environ.get("RUNPOD_POD_ID", owner)
@@ -154,7 +205,9 @@ def worker(owner, root, data):
                 queue[name].update(status=status, ended=time.time())
                 claim.close()
                 finished = None
-            job, wait = pick(plan, queue, owner, locks)
+            migrating = any(not (root / f"{pid}.adopted").exists() for pid in scope.get("legacy_pods", []))
+            held = scope.get("handoff_jobs", []) if migrating else ()
+            job, wait = pick(plan, queue, owner, locks, held)
             if job:
                 claim = (locks / job.name).open("a")
                 locked(claim, True)
@@ -184,10 +237,40 @@ def worker(owner, root, data):
             finished = job.name, status, claim
 
 
+def adopt_legacy_claim(root, domain, method, seed, data):
+    """Complete the inherited claim before switching this device to the reduced plan."""
+    pod = os.environ["RUNPOD_POD_ID"]
+    scope = json.loads((root / "scope.json").read_text())
+    owner = scope["legacy_pods"][pod]
+    name = f"{domain}-{method}-{seed}"
+    os.environ["GR_SCOPED_WORKER"] = "1"
+    (root / f"{pod}.adopted").touch()
+    result = subprocess.run([sys.executable, "-u", "-m", "hypercube.coupled.long_images",
+                             domain, method, str(seed), str(data), str(root)])
+    with (root / "locks/queue").open("a") as guard:
+        locked(guard, True)
+        state = root / "queue.json"
+        q = json.loads(state.read_text())
+        row = q[name]
+        if row["status"] != "running" or row["pod"] != pod:
+            raise RuntimeError(f"Lost inherited claim for {name}")
+        row.update(status="failed" if result.returncode else "done", training_job_ended=time.time())
+        tmp = state.with_suffix(".tmp")
+        tmp.write_text(json.dumps(q, indent=2) + "\n")
+        tmp.replace(state)
+    data_root = data if domain == "cifar10" else data.parent
+    worker(owner, root, data_root, long_images=True)
+    raise SystemExit(result.returncode)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("owner", choices=("baseline", "diffusion"))
+    parser.add_argument("owner", choices=("baseline", "diffusion", "summary"))
     parser.add_argument("root", type=Path)
     parser.add_argument("data", type=Path)
+    parser.add_argument("--long-images", action="store_true")
     args = parser.parse_args()
-    worker(args.owner, args.root, args.data)
+    if args.owner == "summary":
+        long_summary(args.root)
+    else:
+        worker(args.owner, args.root, args.data, args.long_images)

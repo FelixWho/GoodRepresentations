@@ -1,7 +1,7 @@
 import torch
 from torch import Tensor
 
-from common.sigreg import sigreg
+from common.sigreg import DEFAULT_NUM_PROJECTIONS, sigreg
 
 
 def cross_block_covariance(z: Tensor, block_size: int) -> Tensor:
@@ -20,7 +20,7 @@ def blockwise_loss(
     z: Tensor,
     block_size: int,
     *,
-    num_projections: int = 32,
+    num_projections: int = DEFAULT_NUM_PROJECTIONS,
     sigreg_weight: float = 0.05,
     covariance_weight: float = 0.0,
 ) -> Tensor:

@@ -1,12 +1,33 @@
+from functools import cache
+
 import torch
 from torch import Tensor
 from torch.nn import functional as F
 
 
-def sigreg(z: Tensor, num_projections: int = 32, *, block_size=None, generator=None) -> Tensor:
+DEFAULT_NUM_PROJECTIONS = 256
+
+
+@cache
+@torch.inference_mode(False)
+def _quadrature(device, dtype):
+    """Fixed SIGReg grid and doubled trapezoid weights from LeJEPA's MINIMAL.md."""
+    t = torch.linspace(0, 3, 17, device=device, dtype=dtype)
+    phi = torch.exp(-t.square() / 2)
+    dt = 3 / (t.numel() - 1)
+    weights = torch.full_like(t, 2 * dt)
+    weights[[0, -1]] = dt
+    return t, phi, weights * phi
+
+
+def sigreg(
+    z: Tensor, num_projections: int = DEFAULT_NUM_PROJECTIONS, *, block_size=None, generator=None
+) -> Tensor:
     """Sliced Gaussianity for (..., batch, features), using num_projections per block."""
     if num_projections < 1:
         raise ValueError("num_projections must be positive")
+    if z.dtype in (torch.float16, torch.bfloat16):
+        z = z.float()
     batch_size, width = z.shape[-2:]
     rng = dict(device=z.device, dtype=z.dtype, generator=generator)
     if block_size is None or block_size == width:
@@ -22,11 +43,7 @@ def sigreg(z: Tensor, num_projections: int = 32, *, block_size=None, generator=N
         projected = torch.bmm(samples, F.normalize(directions, dim=1))
         projections = projected.reshape(blocks, *z.shape[:-1], num_projections)
 
-    frequencies = torch.linspace(0, 3, 17, device=z.device, dtype=z.dtype)
-    target = torch.exp(-frequencies.square() / 2)
-    angles = projections.unsqueeze(-1) * frequencies
-    # Average over samples before comparing each projected distribution to N(0, 1).
-    real_error = angles.cos().mean(dim=-3) - target
-    imag_error = angles.sin().mean(dim=-3)
-    error = real_error.square() + imag_error.square()
-    return 2 * batch_size * torch.trapezoid(error * target, frequencies).mean()
+    t, phi, weights = _quadrature(z.device, z.dtype)
+    angles = projections.unsqueeze(-1) * t
+    error = (angles.cos().mean(-3) - phi).square() + angles.sin().mean(-3).square()
+    return ((error @ weights) * batch_size).mean()

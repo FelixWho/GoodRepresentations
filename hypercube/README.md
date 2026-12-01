@@ -4,6 +4,12 @@ The [three-experiment results report](docs/three_experiment_results.md) covers b
 
 The [coupled-diffusion suite](coupled/README.md) extends these comparisons to CIFAR-10 and Shapes3D, including controlled interpolation and seen/unseen composition. [Protocol and Phase 0 results](docs/coupled_diffusion.md)
 
+[Experiment 1 results: Synthetic Factor Recovery with Diffusion](docs/synthetic_diffusion_results.md) covers all 40 synthetic runs and the five-seed paired comparisons.
+
+[Experiments 2–4 results on CIFAR-10 and Shapes3D](docs/image_diffusion_results.md) covers all 45 image runs, with per-seed classification, factor recovery, interpolation and seen/unseen composition.
+
+The [15-epoch hypercube handoff](docs/hypercube_15_epoch_results.md) compares full SIGReg, vertex hypercube and continuous hypercube across 27 image runs. It includes both checkpoints, paired seed results, raw evaluations and the earlier synthetic, locality and diffusion studies.
+
 ## Original synthetic suite
 
 | Experiment | Question |
