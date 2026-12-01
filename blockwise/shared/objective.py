@@ -15,7 +15,7 @@ def objective(z, cfg, generator=None):
         penalty = cfg.mean_weight * mean.square().mean()
         penalty = penalty + cfg.covariance_weight * (cov - identity).square().mean()
     else:
-        width = z.size(-1) if cfg.method == "full" else cfg.block
+        width = z.size(-1) if cfg.method in ("full", "sigreg") else cfg.block
         per_block = cfg.projections // (z.size(-1) // width)
         penalty = cfg.weight * sigreg(z, per_block, block_size=width, generator=generator)
         if cfg.method == "block_cov" and cfg.mu:

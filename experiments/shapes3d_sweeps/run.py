@@ -14,7 +14,10 @@ from .evaluate import PANEL_SEED, SWEEPS_PER_FACTOR, evaluate, make_panels
 from blockwise.shared.objective import objective
 from common.datasets import shapes3d
 from common.sigreg import DEFAULT_NUM_PROJECTIONS
-from hypercube.coupled.core import load_model, losses, register, save_model, train_step, write_json
+from hypercube.coupled.core import load_model, losses, register, regularizer_weights, save_model, train_step, write_json
+
+
+HYPERCUBE_METHODS = {"vertex": "M1", "continuous": "M2"}
 
 
 @dataclass(frozen=True)
@@ -29,6 +32,13 @@ class Config:
     projections: int = DEFAULT_NUM_PROJECTIONS
     weight: float = 0.05
 
+    def saved_settings(self):
+        settings = asdict(self)
+        if self.method in HYPERCUBE_METHODS:
+            del settings["weight"], settings["projections"]
+            settings["weights"] = regularizer_weights(HYPERCUBE_METHODS[self.method])
+        return settings
+
 
 def train(model, cfg, data, device, workers, reserved):
     pairs = shapes3d.gaussian_pair_ids(cfg.steps * cfg.batch, "A",
@@ -40,11 +50,10 @@ def train(model, cfg, data, device, workers, reserved):
     for step, pair in enumerate(loader, 1):
         views = torch.stack(pair).to(device)
         z = model(views.flatten(0, 1)).reshape(2, cfg.batch, cfg.dim)
-        if cfg.method == "blockwise":
+        if cfg.method in ("blockwise", "sigreg"):
             total, _ = objective(z, cfg, rng)
         else:
-            method = {"vertex": "M1", "continuous": "M2"}[cfg.method]
-            alignment, reg, _ = losses(z, method, rng, None, None)
+            alignment, reg, _ = losses(z, HYPERCUBE_METHODS[cfg.method], rng, None, None)
             total = alignment + reg
         train_step(total, model, optimizer, step)
         if step == 1 or step % 100 == 0 or step == cfg.steps:
@@ -53,7 +62,7 @@ def train(model, cfg, data, device, workers, reserved):
 
 def run(cfg, args, out):
     manifest = shapes3d.dataset_manifest(args.data)
-    metadata = dict(experiment="shapes3d-factor-sweeps-v1", config=asdict(cfg), dataset=manifest,
+    metadata = dict(experiment="shapes3d-factor-sweeps-v1", config=cfg.saved_settings(), dataset=manifest,
                     training_pair=shapes3d.TRAINING_PAIR, panel_seed=PANEL_SEED,
                     sweeps_per_factor_per_split=SWEEPS_PER_FACTOR)
     register(out, metadata)
@@ -78,17 +87,18 @@ def main(default_output=Path(__file__).parent / "results"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=shapes3d.DEFAULT_ROOT)
     parser.add_argument("--output", type=Path, default=default_output)
-    parser.add_argument("--method", choices=("blockwise", "vertex", "continuous"), default="blockwise")
-    parser.add_argument("--dim", type=int, help="Projector width (blockwise: 128, hypercube: 6)")
+    parser.add_argument("--method", choices=("blockwise", "sigreg", "vertex", "continuous"), default="blockwise")
+    parser.add_argument("--dim", type=int, help="Projector width (full or blockwise SIGReg: 128, hypercube: 6)")
     parser.add_argument("--block-size", type=int, help="Blockwise SIGReg width (default: 8)")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--steps", type=int, default=2000)
+    parser.add_argument("--steps", type=int, default=56_250,
+                        help="Optimizer updates (default: 56,250, or 15 nominal epochs at batch size 128)")
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     blockwise = args.method == "blockwise"
-    dim = args.dim if args.dim is not None else (128 if blockwise else 6)
+    dim = args.dim if args.dim is not None else (128 if args.method in ("blockwise", "sigreg") else 6)
     width = args.block_size if args.block_size is not None else (8 if blockwise else 1)
     if args.steps < 1 or args.batch_size < 2 or args.workers < 0 or args.seed < 0:
         parser.error("Choose positive steps, batch size >= 2, and nonnegative workers and seed")
@@ -97,7 +107,7 @@ def main(default_output=Path(__file__).parent / "results"):
     if blockwise and DEFAULT_NUM_PROJECTIONS % (dim // width):
         parser.error("The block count must divide the 256-slice budget")
     if not blockwise and width != 1:
-        parser.error("The hypercube experiment evaluates individual coordinates")
+        parser.error(f"The {args.method} experiment evaluates individual coordinates")
     cfg = Config(args.method, dim, width, args.seed, args.steps, args.batch_size)
     out = args.output / f"{cfg.method}-d{dim}-b{width}" / f"seed-{cfg.seed}"
     out.mkdir(parents=True, exist_ok=True)

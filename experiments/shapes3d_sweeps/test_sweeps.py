@@ -1,15 +1,60 @@
 import unittest
+from dataclasses import asdict, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
+import torch
 
 from .evaluate import make_panels, response_matrix
+from .run import Config
+from blockwise.shared.objective import objective
 from common.datasets import shapes3d
+from common.sigreg import sigreg
+from hypercube.coupled.core import load_model, save_model
+from hypercube.exp3_continuous import objective as hypercube_objective
 
 
 class SweepTests(unittest.TestCase):
+    def test_sigreg_trains_on_full_vectors_with_coordinatewise_evaluation(self):
+        for dim in (6, 128):
+            with self.subTest(dim=dim):
+                cfg = Config("sigreg", dim=dim, block=1, seed=0, steps=1, batch=8)
+                self.assertEqual(cfg.saved_settings(), asdict(cfg))
+                rng = torch.Generator().manual_seed(5)
+                z = torch.randn(2, cfg.batch, cfg.dim, generator=rng).requires_grad_()
+                actual, _ = objective(z, cfg, rng.manual_seed(11))
+                alignment = (z - z.mean(0)).square().mean()
+                expected = alignment + 0.05 * sigreg(z, 256, generator=rng.manual_seed(11))
+                torch.testing.assert_close(actual, expected)
+                torch.testing.assert_close(torch.autograd.grad(actual, z)[0], torch.autograd.grad(expected, z)[0])
+
+    def test_hypercube_checkpoint_requires_matching_regularizer_weights(self):
+        baseline = hypercube_objective.BASELINES["moments"]
+        cases = [
+            ("vertex", {"vertex": 1.0, "moments": 4.0},
+             patch.dict(hypercube_objective.BASELINES, moments=replace(baseline, strength=8.0))),
+            ("continuous", {"uniform_w2": 1.0, "moments": 4.0},
+             patch.object(hypercube_objective, "COV_WEIGHT", 8.0)),
+        ]
+        model = torch.nn.Linear(1, 1)
+        for method, weights, change_weight in cases:
+            with self.subTest(method=method), TemporaryDirectory() as tmp:
+                cfg = Config(method, dim=6, block=1, seed=0, steps=1, batch=8)
+                settings = cfg.saved_settings()
+                self.assertEqual(settings["weights"], weights)
+                self.assertNotIn("weight", settings)
+                self.assertNotIn("projections", settings)
+                checkpoint = Path(tmp) / "encoder.pt"
+                save_model(checkpoint, model, settings)
+                load_model(checkpoint, model, cfg.saved_settings())
+                with change_weight, self.assertRaisesRegex(ValueError, "configuration differs"):
+                    load_model(checkpoint, model, cfg.saved_settings())
+                save_model(checkpoint, model, asdict(cfg))  # Legacy checkpoint without hypercube weights.
+                with self.assertRaisesRegex(ValueError, "configuration differs"):
+                    load_model(checkpoint, model, cfg.saved_settings())
+
     def test_prepare_writes_full_and_partial_hdf5_chunks(self):
         import h5py
 

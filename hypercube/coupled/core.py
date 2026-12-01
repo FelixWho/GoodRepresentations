@@ -43,19 +43,22 @@ def load_model(path, model, config):
     model.load_state_dict(saved["model"])
 
 
-def provenance(method):
+def regularizer_weights(method):
     from hypercube.exp3_continuous.objective import BASELINES, COV_WEIGHT, UNIFORM_WEIGHT
+    from hypercube.shared.model import VERTEX_WEIGHT
 
     name = BASE[method]
     if name == "sigreg":
-        weights = dict(sigreg=BASELINES[name].strength, projections=32)
-    elif name == "moments":
-        weights = dict(vertex=1.0, moments=BASELINES[name].strength)
-    else:
-        weights = dict(uniform_w2=UNIFORM_WEIGHT, moments=COV_WEIGHT)
+        return dict(sigreg=BASELINES[name].strength, projections=32)
+    if name == "moments":
+        return dict(vertex=VERTEX_WEIGHT, moments=BASELINES[name].strength)
+    return dict(uniform_w2=UNIFORM_WEIGHT, moments=COV_WEIGHT)
+
+
+def provenance(method):
     repo = Path(__file__).resolve().parents[2]
     commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
-    return dict(base=name, weights=weights, torch=str(torch.__version__), commit=commit)
+    return dict(base=BASE[method], weights=regularizer_weights(method), torch=str(torch.__version__), commit=commit)
 
 
 def parameters(method, pilot, domain):

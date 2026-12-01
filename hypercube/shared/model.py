@@ -7,6 +7,9 @@ from torch import nn
 from common.sigreg import sigreg
 
 
+VERTEX_WEIGHT = 1.0
+
+
 @dataclass(frozen=True)
 class Setting:
     geometry: str
@@ -88,7 +91,7 @@ def distribution_loss(z, setting, rng):
         penalty = mean.square().mean() + (cov - identity).square().mean()
     else:
         raise ValueError(setting.method)
-    return vertex + setting.strength * penalty
+    return VERTEX_WEIGHT * vertex + setting.strength * penalty
 
 
 def local_loss(z, edges, distance):
