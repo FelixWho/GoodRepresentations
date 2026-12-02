@@ -13,7 +13,7 @@ from PIL import Image
 from common.datasets import shapes3d
 from experiments.shapes3d_sweeps.run import Config as SweepConfig, training_batches
 from hypercube.coupled import images
-from .objectives import METHODS, Objective
+from .objectives import CIFAR_BLOCK_SIZES, METHODS, Objective
 from .run import NEAR_COLLAPSE_STD, configuration, epoch_batches, run
 
 
@@ -45,7 +45,7 @@ class RunnerTests(unittest.TestCase):
         with patch.object(images, "CIFAR10", CifarFixture):
             data = images.cifar_training_data(Path("."))
         expected = None
-        for name in METHODS:
+        for name in (*METHODS, *CIFAR_BLOCK_SIZES):
             cfg = configuration("cifar10", name, Path("."), 0)
             cfg.update(batch_size=10, images_per_epoch=23)
             torch.manual_seed(0)

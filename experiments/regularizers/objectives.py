@@ -2,7 +2,8 @@
 from torch import nn
 
 from block_local_proxy.loss import BlockLocalPredictor
-from common.sigreg import full_sigreg_terms
+from blockwise.shared.objective import blockwise_sigreg_terms
+from common.sigreg import DEFAULT_NUM_PROJECTIONS, full_sigreg_terms
 from conditional.loss import ConditionalInnovations
 from energy.loss import regularizer as energy
 from interaction.loss import regularizer as interaction
@@ -10,11 +11,17 @@ from kwise2.loss import regularizer as kwise2
 
 
 METHODS = ("sigreg_full", "kwise2", "interaction", "energy", "conditional", "block_local_proxy")
+CIFAR_BLOCK_SIZES = {"blockwise_b4": 4, "blockwise_b8": 8}
 
 
 def settings(method, dim):
     if dim not in (6, 32):
         raise ValueError("Expected a 6- or 32-dimensional projector")
+    if method in CIFAR_BLOCK_SIZES:
+        if dim != 32:
+            raise ValueError("Use experiments.shapes3d_sweeps.run for blockwise Shapes3D")
+        width = CIFAR_BLOCK_SIZES[method]
+        return dict(block_size=width, projections_per_block=DEFAULT_NUM_PROJECTIONS // (dim // width))
     small = dim == 6
     block = 2 if small else 8
     by_method = {
@@ -46,6 +53,8 @@ class Objective(nn.Module):
             return self.predictor.loss_terms(z, options["projections_per_block"], projection_rng)
         if self.method == "sigreg_full":
             return full_sigreg_terms(z, options["projections"], projection_rng)
+        if self.method in CIFAR_BLOCK_SIZES:
+            return blockwise_sigreg_terms(z, **options, generator=projection_rng)
         if self.method == "kwise2":
             reg = kwise2(z, **options, subset_rng=subset_rng, projection_rng=projection_rng)
         elif self.method == "interaction":

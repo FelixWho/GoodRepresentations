@@ -35,8 +35,9 @@ class SweepTests(unittest.TestCase):
     def test_ten_epoch_cli_defaults_preserve_widths(self):
         variants = [("sigreg", ["--dim", "6"], 6, 1), ("sigreg", [], 128, 1),
                     ("vertex", ["--dim", "24"], 24, 1), ("vertex", [], 6, 1),
-                    ("continuous", [], 6, 1), ("blockwise", [], 128, 8),
-                    ("blockwise", ["--block-size", "16"], 128, 16),
+                    ("continuous", [], 6, 1), ("blockwise", [], 64, 8),
+                    ("blockwise", ["--block-size", "4"], 64, 4),
+                    ("blockwise", ["--dim", "128", "--block-size", "16"], 128, 16),
                     ("vertex", ["--sigreg-alignment"], 6, 1), ("continuous", ["--sigreg-alignment"], 6, 1)]
         with TemporaryDirectory() as tmp, patch("experiments.shapes3d_sweeps.run.run") as launch:
             for method, extra, dim, width in variants:
@@ -51,6 +52,20 @@ class SweepTests(unittest.TestCase):
                     else:
                         self.assertNotIn("alignment_weight", cfg.saved_settings())
                     self.assertEqual(out, Path(tmp) / name / "seed-0")
+
+    def test_cifar_blockwise_presets_match_the_sweep_loss_and_gradient(self):
+        z = torch.randn(2, 80, 32, generator=torch.Generator().manual_seed(17), requires_grad=True)
+        for method, width, per_block in (("blockwise_b4", 4, 32), ("blockwise_b8", 8, 64)):
+            with self.subTest(method=method):
+                options = settings(method, 32)
+                self.assertEqual(options, dict(block_size=width, projections_per_block=per_block))
+                cfg = Config("blockwise", 32, width, 0, 1, 80)
+                rng = torch.Generator().manual_seed(3000)
+                expected, _ = objective(z, cfg, rng)
+                base, reg = Objective(method, 32, options)(z, None, rng.manual_seed(3000), None)
+                actual = base + cfg.weight * reg
+                self.assertTrue(torch.equal(actual, expected))
+                self.assertTrue(torch.equal(torch.autograd.grad(actual, z)[0], torch.autograd.grad(expected, z)[0]))
 
     def test_lower_hypercube_alignment_uses_sigreg_alignment_gradient(self):
         views = torch.randn(2, 8, 4, generator=torch.Generator().manual_seed(17))

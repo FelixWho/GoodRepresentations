@@ -17,26 +17,21 @@ curl -fL --retry 3 https://storage.googleapis.com/3d-shapes/3dshapes.h5 -o /tmp/
 python -m common.datasets.shapes3d /tmp/3dshapes.h5
 ```
 
-### Original seven configurations
+### Blockwise Gaussian and hypercube configurations
 
-Each run uses **37,500 Adam updates at batch size 128**, or 4.8 million OU training pairs. This is 10 epochs of 480,000 pairs each. Pairs are sampled with replacement. All seven runs use seed 0, identical pairs and evaluation sweeps, and learning rate 0.001.
+Each run uses **37,500 Adam updates at batch size 128**, or 4.8 million OU training pairs. This is 10 epochs of 480,000 pairs each. Pairs are sampled with replacement. All runs use seed 0, identical pairs and evaluation sweeps, and learning rate 0.001. The full campaign handoff includes the shared six-coordinate full-SIGReg baseline and all CIFAR-10 runs. [Run all 19 experiments](../regularizers/README.md#run-the-19-experiments)
 
 ```bash
 out=experiments/shapes3d_sweeps/results/10-epochs-ou-full-grid
-python -m experiments.shapes3d_sweeps.run --method sigreg --dim 6 --seed 0 --steps 37500 --output "$out"
-python -m experiments.shapes3d_sweeps.run --method sigreg --dim 128 --seed 0 --steps 37500 --output "$out"
-python -m experiments.shapes3d_sweeps.run --method blockwise --dim 128 --block-size 8 --seed 0 --steps 37500 --output "$out"
-python -m experiments.shapes3d_sweeps.run --method blockwise --dim 128 --block-size 16 --seed 0 --steps 37500 --output "$out"
+python -m experiments.shapes3d_sweeps.run --method blockwise --dim 64 --block-size 4 --seed 0 --steps 37500 --output "$out"
+python -m experiments.shapes3d_sweeps.run --method blockwise --dim 64 --block-size 8 --seed 0 --steps 37500 --output "$out"
 python -m experiments.shapes3d_sweeps.run --method vertex --dim 6 --seed 0 --steps 37500 --output "$out"
-python -m experiments.shapes3d_sweeps.run --method vertex --dim 24 --seed 0 --steps 37500 --output "$out"
 python -m experiments.shapes3d_sweeps.run --method continuous --dim 6 --seed 0 --steps 37500 --output "$out"
 ```
 
-Full SIGReg with 6 coordinates matches the embedding width of both 6-coordinate hypercube runs. Full SIGReg with 128 coordinates matches the two blockwise runs. All four Gaussian runs use view-to-centroid MSE plus 0.05 times the SIGReg penalty, with 256 random slices per update. Full SIGReg draws every direction in the entire embedding. Block width 8 gives 16 blocks with 16 slices each. Width 16 gives 8 blocks with 32 slices each. Use `--seed` for another training replicate. If the pod has limited DataLoader shared memory, use `--workers 0`.
+Full and blockwise SIGReg use view-to-centroid MSE plus 0.05 times the SIGReg penalty, with 256 random slices per update. Full SIGReg draws every direction in the entire embedding. At 64 coordinates, block width 4 gives 16 blocks with 16 slices each. Width 8 gives 8 blocks with 32 slices each. Use `--seed` for another training replicate. If the pod has limited DataLoader shared memory, use `--workers 0`.
 
-Full SIGReg's sweep table reports one row per coordinate. For the 128-coordinate run, squared displacements add across coordinates, so summing consecutive groups of 8 or 16 rows of `test_response.csv` gives the same measurement used for a block of that width. The `b1` in the output directory denotes the evaluation width.
-
-Each hypercube coordinate is scored separately. The 24-coordinate vertex run tests whether several bits specialize in different levels of one factor. Its alignment loss uses the usual sum over coordinates, so equal per-coordinate movement gives four times the alignment penalty of the 6-coordinate run.
+The response table reports one row per block for blockwise Gaussian and one per coordinate for full SIGReg and the hypercubes. The `b1` in a sweep output directory denotes coordinate-wise evaluation.
 
 ### Six-coordinate hypercubes with lower alignment
 

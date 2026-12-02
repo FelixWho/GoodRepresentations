@@ -19,6 +19,7 @@ from hypercube.coupled.core import load_model, losses, register, regularizer_wei
 
 
 HYPERCUBE_METHODS = {"vertex": "M1", "continuous": "M2"}
+DEFAULT_DIMS = {"blockwise": 64, "sigreg": 128, "vertex": 6, "continuous": 6}
 
 
 @dataclass(frozen=True)
@@ -98,8 +99,8 @@ def main(default_output=Path(__file__).parent / "results"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=shapes3d.DEFAULT_ROOT)
     parser.add_argument("--output", type=Path, default=default_output)
-    parser.add_argument("--method", choices=("blockwise", "sigreg", "vertex", "continuous"), default="blockwise")
-    parser.add_argument("--dim", type=int, help="Projector width (full or blockwise SIGReg: 128, hypercube: 6)")
+    parser.add_argument("--method", choices=DEFAULT_DIMS, default="blockwise")
+    parser.add_argument("--dim", type=int, help="Projector width (blockwise: 64, full SIGReg: 128, hypercube: 6)")
     parser.add_argument("--block-size", type=int, help="Blockwise SIGReg width (default: 8)")
     parser.add_argument("--sigreg-alignment", action="store_true",
                         help="Scale the hypercube alignment by 1/(4 × dim), matching SIGReg's centroid MSE")
@@ -110,7 +111,7 @@ def main(default_output=Path(__file__).parent / "results"):
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     blockwise = args.method == "blockwise"
-    dim = args.dim if args.dim is not None else (128 if args.method in ("blockwise", "sigreg") else 6)
+    dim = args.dim if args.dim is not None else DEFAULT_DIMS[args.method]
     width = args.block_size if args.block_size is not None else (8 if blockwise else 1)
     if (args.steps is not None and args.steps < 1) or args.batch_size < 2 or args.workers < 0 or args.seed < 0:
         parser.error("Choose positive steps, batch size >= 2, and nonnegative workers and seed")

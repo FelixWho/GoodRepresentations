@@ -1,4 +1,4 @@
-"""Train and evaluate one of the twelve fixed ten-epoch image experiments."""
+"""Train and evaluate a ten-epoch CIFAR-10 or Gaussian Shapes3D experiment."""
 import argparse
 import fcntl
 import json
@@ -15,7 +15,7 @@ from hypercube.coupled import shapes
 from hypercube.coupled.core import register, write_json
 from hypercube.coupled.images import cifar_metrics, cifar_training_data, image_forward, shape_metrics
 from hypercube.shared.report import table
-from .objectives import METHODS, Objective, settings
+from .objectives import CIFAR_BLOCK_SIZES, METHODS, Objective, settings
 
 
 DATASETS = ("cifar10", "shapes3d")
@@ -201,7 +201,7 @@ def run(cfg, data, device, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=DATASETS)
-    parser.add_argument("method", choices=METHODS)
+    parser.add_argument("method", choices=(*METHODS, *CIFAR_BLOCK_SIZES))
     parser.add_argument("--data", type=Path, help="CIFAR-10 data root or prepared Shapes3D directory")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--device", default="cuda")
@@ -209,6 +209,8 @@ def main():
     args = parser.parse_args()
     if args.workers < 0:
         parser.error("--workers must be nonnegative")
+    if args.dataset == "shapes3d" and args.method in CIFAR_BLOCK_SIZES:
+        parser.error("Use experiments.shapes3d_sweeps.run for blockwise Shapes3D")
     data = args.data or (Path("data") if args.dataset == "cifar10" else shapes3d.DEFAULT_ROOT)
     cfg = configuration(args.dataset, args.method, data, args.workers)
     run(cfg, data, args.device, args.output)
