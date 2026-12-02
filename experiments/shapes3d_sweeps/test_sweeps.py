@@ -11,7 +11,7 @@ import torch
 from .evaluate import write_sweep_tables
 from common.datasets.shapes3d.sweeps import make_panels, response_matrix
 from hypercube.coupled.shapes import evaluation_plan
-from .run import Config, main
+from .run import Config, main, train
 from blockwise.shared.objective import objective
 from common.datasets import shapes3d
 from common.sigreg import sigreg
@@ -36,19 +36,43 @@ class SweepTests(unittest.TestCase):
         variants = [("sigreg", ["--dim", "6"], 6, 1), ("sigreg", [], 128, 1),
                     ("vertex", ["--dim", "24"], 24, 1), ("vertex", [], 6, 1),
                     ("continuous", [], 6, 1), ("blockwise", [], 128, 8),
-                    ("blockwise", ["--block-size", "16"], 128, 16)]
+                    ("blockwise", ["--block-size", "16"], 128, 16),
+                    ("vertex", ["--sigreg-alignment"], 6, 1), ("continuous", ["--sigreg-alignment"], 6, 1)]
         with TemporaryDirectory() as tmp, patch("experiments.shapes3d_sweeps.run.run") as launch:
             for method, extra, dim, width in variants:
                 with self.subTest(method=method, extra=extra), patch("sys.argv", ["sweeps", "--method", method, *extra]):
                     main(default_output=Path(tmp))
-                    cfg = launch.call_args.args[0]
+                    cfg, _, out = launch.call_args.args
                     self.assertEqual((cfg.steps, cfg.batch, cfg.dim, cfg.block), (37500, 128, dim, width))
+                    name = f"{method}-d{dim}-b{width}"
+                    if "--sigreg-alignment" in extra:
+                        name += "-sigreg-alignment"
+                        self.assertEqual(cfg.saved_settings()["alignment_weight"], 1 / 24)
+                    else:
+                        self.assertNotIn("alignment_weight", cfg.saved_settings())
+                    self.assertEqual(out, Path(tmp) / name / "seed-0")
+
+    def test_lower_hypercube_alignment_uses_sigreg_alignment_gradient(self):
+        views = torch.randn(2, 8, 4, generator=torch.Generator().manual_seed(17))
+        for method, regularizer in (("vertex", "moments"), ("continuous", "uniform_moments")):
+            with self.subTest(method=method):
+                cfg = Config(method, 6, 1, 0, 1, 8, alignment_weight=1 / 24)
+                model = torch.nn.Linear(4, 6, bias=False)
+                z = model(views)
+                centroid_mse = (z - z.mean(dim=0, keepdim=True)).square().mean()
+                expected = centroid_mse + hypercube_objective.regularizer(z, regularizer, None)
+                expected_grad, = torch.autograd.grad(expected, model.weight)
+                with patch("experiments.shapes3d_sweeps.run.training_batches", return_value=[views]):
+                    train(model, cfg, None, "cpu", 0)
+                torch.testing.assert_close(model.weight.grad, expected_grad)
 
     def test_sigreg_trains_on_full_vectors_with_coordinatewise_evaluation(self):
         for dim in (6, 128):
             with self.subTest(dim=dim):
                 cfg = Config("sigreg", dim=dim, block=1, seed=0, steps=1, batch=8)
-                self.assertEqual(cfg.saved_settings(), asdict(cfg))
+                expected_settings = asdict(cfg)
+                del expected_settings["alignment_weight"]
+                self.assertEqual(cfg.saved_settings(), expected_settings)
                 rng = torch.Generator().manual_seed(5)
                 z = torch.randn(2, cfg.batch, cfg.dim, generator=rng).requires_grad_()
                 actual, _ = objective(z, cfg, rng.manual_seed(11))

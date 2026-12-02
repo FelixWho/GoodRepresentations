@@ -32,9 +32,13 @@ class Config:
     lr: float = 0.001
     projections: int = DEFAULT_NUM_PROJECTIONS
     weight: float = 0.05
+    alignment_weight: float = 1.0
 
     def saved_settings(self):
         settings = asdict(self)
+        # Existing checkpoints used unit weight for the hypercube alignment.
+        if self.alignment_weight == 1.0:
+            del settings["alignment_weight"]
         if self.method in HYPERCUBE_METHODS:
             del settings["weight"], settings["projections"]
             settings["weights"] = regularizer_weights(HYPERCUBE_METHODS[self.method])
@@ -59,7 +63,7 @@ def train(model, cfg, data, device, workers):
             total, _ = objective(z, cfg, rng)
         else:
             alignment, reg, _ = losses(z, HYPERCUBE_METHODS[cfg.method], rng, None, None)
-            total = alignment + reg
+            total = cfg.alignment_weight * alignment + reg
         train_step(total, model, optimizer, step)
         if step == 1 or step % 100 == 0 or step == cfg.steps:
             print(f"Step {step}/{cfg.steps}  loss {total.item():.5f}", flush=True)
@@ -97,6 +101,8 @@ def main(default_output=Path(__file__).parent / "results"):
     parser.add_argument("--method", choices=("blockwise", "sigreg", "vertex", "continuous"), default="blockwise")
     parser.add_argument("--dim", type=int, help="Projector width (full or blockwise SIGReg: 128, hypercube: 6)")
     parser.add_argument("--block-size", type=int, help="Blockwise SIGReg width (default: 8)")
+    parser.add_argument("--sigreg-alignment", action="store_true",
+                        help="Scale the hypercube alignment by 1/(4 × dim), matching SIGReg's centroid MSE")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--steps", type=int, help="Override the 10-epoch budget (37,500 updates at batch size 128)")
     parser.add_argument("--batch-size", type=int, default=128)
@@ -114,9 +120,15 @@ def main(default_output=Path(__file__).parent / "results"):
         parser.error("The block count must divide the 256-slice budget")
     if not blockwise and width != 1:
         parser.error(f"The {args.method} experiment evaluates individual coordinates")
+    if args.sigreg_alignment and args.method not in HYPERCUBE_METHODS:
+        parser.error("--sigreg-alignment applies to vertex and continuous hypercubes")
     steps = args.steps or 10 * math.ceil(shapes3d.PAIRS_PER_EPOCH / args.batch_size)
-    cfg = Config(args.method, dim, width, args.seed, steps, args.batch_size)
-    out = args.output / f"{cfg.method}-d{dim}-b{width}" / f"seed-{cfg.seed}"
+    alignment_weight = 1 / (4 * dim) if args.sigreg_alignment else 1.0
+    cfg = Config(args.method, dim, width, args.seed, steps, args.batch_size, alignment_weight=alignment_weight)
+    run_name = f"{cfg.method}-d{dim}-b{width}"
+    if args.sigreg_alignment:
+        run_name += "-sigreg-alignment"
+    out = args.output / run_name / f"seed-{cfg.seed}"
     out.mkdir(parents=True, exist_ok=True)
     with (out / "run.lock").open("a") as lock:
         try:

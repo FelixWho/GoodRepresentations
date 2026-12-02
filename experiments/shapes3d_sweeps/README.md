@@ -17,7 +17,7 @@ curl -fL --retry 3 https://storage.googleapis.com/3d-shapes/3dshapes.h5 -o /tmp/
 python -m common.datasets.shapes3d /tmp/3dshapes.h5
 ```
 
-### Train all seven configurations
+### Original seven configurations
 
 Each run uses **37,500 Adam updates at batch size 128**, or 4.8 million OU training pairs. This is 10 epochs of 480,000 pairs each. Pairs are sampled with replacement. All seven runs use seed 0, identical pairs and evaluation sweeps, and learning rate 0.001.
 
@@ -38,6 +38,18 @@ Full SIGReg's sweep table reports one row per coordinate. For the 128-coordinate
 
 Each hypercube coordinate is scored separately. The 24-coordinate vertex run tests whether several bits specialize in different levels of one factor. Its alignment loss uses the usual sum over coordinates, so equal per-coordinate movement gives four times the alignment penalty of the 6-coordinate run.
 
+### Six-coordinate hypercubes with lower alignment
+
+These two runs use the same seed, OU pairs, 10-epoch budget, regularizer weights and evaluation panels as their original six-coordinate counterparts. The alignment weight is `1/24`. For two views in six dimensions, this gives the same alignment loss and gradient as full SIGReg's view-to-centroid MSE.
+
+```bash
+out=experiments/shapes3d_sweeps/results/10-epochs-ou-full-grid
+python -m experiments.shapes3d_sweeps.run --method vertex --dim 6 --sigreg-alignment --seed 0 --output "$out"
+python -m experiments.shapes3d_sweeps.run --method continuous --dim 6 --sigreg-alignment --seed 0 --output "$out"
+```
+
+Compare each method's `<method>-d6-b1-sigreg-alignment/seed-0/` results with its `<method>-d6-b1/seed-0/` results. The new checkpoints record the multiplier in `config.alignment_weight`.
+
 ## Measurement
 
 - The sampler uses full-grid protocol A with OU correlation `0.95`. Every scene is eligible for either view, including calibration and test scenes. The model receives only pixels. Known factors define the evaluation sweeps.
@@ -46,6 +58,6 @@ Each hypercube coordinate is scored separately. The 24-coordinate vertex run tes
 - Read across a row to see which factor moves the block most. Read down a column to see where the movement goes. `test_factor_share.csv` divides each entry by its column total. Inspect the raw magnitude alongside the share, especially for a weak response. A zero-total column has undefined shares.
 - `selected_blocks.csv` reports each factor's independently chosen block or coordinate and its movement and share on test scenes. Each factor picks the block or coordinate with the largest mean squared movement on calibration sweeps. Several factors can pick the same one. A tied or zero maximum leaves the factor unassigned.
 
-The commands above write to `experiments/shapes3d_sweeps/results/10-epochs-ou-full-grid/<method>-d<dim>-b<width>/seed-<seed>/`, including the encoder and configuration. The current protocol uses a separate output root from the earlier 15-epoch runs that excluded evaluation scenes. Rerunning a matching command re-evaluates the completed checkpoint. For a quick pipeline check use `--steps 2 --batch-size 8 --output /tmp/shapes3d-smoke`. Use a separate output root when changing the training budget.
+Each run directory under `experiments/shapes3d_sweeps/results/10-epochs-ou-full-grid/` includes the encoder and configuration. The current protocol uses a separate output root from the earlier 15-epoch runs that excluded evaluation scenes. Rerunning a matching command re-evaluates the completed checkpoint. For a quick pipeline check use `--steps 2 --batch-size 8 --output /tmp/shapes3d-smoke`. Use a separate output root when changing the training budget.
 
 Hypercube checkpoints record their regularizer weights in `config.weights`. Older hypercube runs omitted those weights, so the runner rejects those checkpoints on reuse. Their existing CSVs remain available. Use a fresh `--output` directory when training a replacement.
