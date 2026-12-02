@@ -13,7 +13,7 @@ from torchvision.datasets import CIFAR10
 
 from blockwise.exp2_cifar.data import ImageEncoder, TwoViews
 from blockwise.exp2_cifar.probes import knn_accuracy, linear_accuracy
-from common.datasets.shapes3d import ShapeImages
+from common.datasets.shapes3d import ShapeImages, open_images
 from hypercube.coupled import composition, geometry, shapes
 from hypercube.coupled.core import (
     BASE,
@@ -33,21 +33,23 @@ DOMAINS = ("cifar10", "shapes-A", "shapes-B")
 NORMALIZE = T.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435, 0.2616))
 
 
+def cifar_training_data(root):
+    transform = T.Compose([
+        T.RandomResizedCrop(32, scale=(0.2, 1.0)),
+        T.RandomHorizontalFlip(),
+        T.RandomApply([T.ColorJitter(0.4, 0.4, 0.4, 0.1)], p=0.8),
+        T.RandomGrayscale(p=0.2),
+        T.ToTensor(),
+        NORMALIZE,
+    ])
+    return CIFAR10(root, train=True, transform=TwoViews(transform))
+
+
 def batch_stream(domain, root, seed, steps, batch, workers, *, count=None):
     count = steps * batch if count is None else count
     rng = np.random.default_rng(seed + 1000)
     if domain == "cifar10":
-        transform = T.Compose(
-            [
-                T.RandomResizedCrop(32, scale=(0.2, 1.0)),
-                T.RandomHorizontalFlip(),
-                T.RandomApply([T.ColorJitter(0.4, 0.4, 0.4, 0.1)], p=0.8),
-                T.RandomGrayscale(p=0.2),
-                T.ToTensor(),
-                NORMALIZE,
-            ]
-        )
-        data = CIFAR10(root, train=True, transform=TwoViews(transform))
+        data = cifar_training_data(root)
         ids = np.concatenate(
             [rng.permutation(len(data)) for _ in range((count + len(data) - 1) // len(data))]
         )[:count]
@@ -71,7 +73,7 @@ def image_forward(model, views):
 
 
 @torch.inference_mode()
-def cifar_metrics(model, root, device, workers):
+def cifar_metrics(model, root, device, workers, *, projection_knn=False, include_coordinate_std=False):
     banks = []
     for train in (True, False):
         dataset = CIFAR10(root, train=train, transform=T.Compose([T.ToTensor(), NORMALIZE]))
@@ -83,15 +85,20 @@ def cifar_metrics(model, root, device, workers):
             labels.append(y.to(device))
         banks.append((torch.cat(backbone), torch.cat(projection), torch.cat(labels)))
     (b, z, y), (q, p, t) = banks
-    return dict(
+    metrics = dict(
         linear_top1=100 * linear_accuracy(b, y, q, t, 0.001, classes=10),
         knn20=100 * knn_accuracy(b, y, q, t, 20, classes=10),
         projection_top1=100 * linear_accuracy(z, y, p, t, 0.001, classes=10),
     )
+    if projection_knn:
+        metrics["projection_knn20"] = 100 * knn_accuracy(z, y, p, t, 20, classes=10)
+    if include_coordinate_std:
+        metrics["coordinate_std"] = p.std(dim=0, unbiased=False).tolist()
+    return metrics
 
 
 @torch.inference_mode()
-def shape_metrics(model, root, device, protocol, out):
+def shape_metrics(model, root, device, protocol, out, *, include_coordinate_std=False):
     manifest = shapes.dataset_manifest(root)
     plan = json.loads((out / "evaluation_plan.json").read_text())
     if plan != json.loads(json.dumps(shapes.evaluation_plan(protocol))):
@@ -99,7 +106,7 @@ def shape_metrics(model, root, device, protocol, out):
     panels = plan["calibration_sweeps"] + plan["test_sweeps"]
     groups = [sweep for axis in panels for sweep in axis] + plan["galleries"]
     ids = np.unique(np.concatenate(groups + [plan["probe_fit"], plan["probe_test"]]))
-    pixels = np.load(root / "images.npy", mmap_mode="r")
+    pixels = open_images(root)
     bank = []
     for start in range(0, len(ids), 128):
         images = torch.from_numpy(pixels[ids[start : start + 128]]).permute(0, 3, 1, 2).to(device)
@@ -127,6 +134,8 @@ def shape_metrics(model, root, device, protocol, out):
     )
     metrics = geometry.evaluate(encode, pixels, plan, manifest["levels"], order, out)
     metrics.update(composition.evaluate(encode, pixels, plan, order, out))
+    if include_coordinate_std:
+        metrics["coordinate_std"] = encode(plan["probe_test"]).std(axis=0).tolist()
     return metrics
 
 

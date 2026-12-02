@@ -128,13 +128,14 @@ class ShapesTests(unittest.TestCase):
         from hypercube.coupled.images import batch_stream
 
         # Encode each row ID in three pixel channels to check the complete loader path.
-        rows = np.arange(np.prod(shapes.SIZES))
+        sizes = (1, 1, 10, 1, 4, 2)
+        rows = np.arange(np.prod(sizes))
         pixels = (rows[:, None] >> np.array([0, 8, 16])).astype(np.uint8)
-        with TemporaryDirectory() as tmp:
-            np.save(Path(tmp) / "images.npy", pixels[:, None, None, :])
+        with TemporaryDirectory() as tmp, patch("common.datasets.shapes3d.SIZES", sizes):
+            np.save(Path(tmp) / "images.npy", np.broadcast_to(pixels[:, None, None, :], (len(rows), 64, 64, 3)))
             batches = list(batch_stream("shapes-B", Path(tmp), 1, 2, 4, 0, count=7))
+            pairs = shapes.gaussian_pair_ids(7, "B", np.random.default_rng(1001))
         actual = torch.cat(batches, dim=1)[:, :, :, 0, 0]
-        pairs = shapes.gaussian_pair_ids(7, "B", np.random.default_rng(1001))
         expected = torch.from_numpy(pixels[pairs.T]).float() / 255
         torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 

@@ -123,6 +123,15 @@ def dataset_manifest(root):
     return manifest
 
 
+def open_images(root):
+    path = root / "images.npy"
+    images = np.load(path, mmap_mode="r", allow_pickle=False)
+    expected = (int(np.prod(SIZES)), 64, 64, 3)
+    if images.shape != expected or images.dtype != np.uint8:
+        raise ValueError(f"Invalid Shapes3D cache {path}: expected uint8 {expected}, got {images.dtype} {images.shape}")
+    return images
+
+
 def sweep_panels(rng, protocol, forbidden, count=12):
     panels = []
     for axis, size in enumerate(SIZES):
@@ -139,6 +148,22 @@ def sweep_panels(rng, protocol, forbidden, count=12):
     return panels
 
 
+class BrightnessViews:
+    """Two independent scalar brightness transforms of the same rendered scene."""
+    def __init__(self, root):
+        self.root = root
+        self.images = None
+
+    def __len__(self):
+        return int(np.prod(SIZES))
+
+    def __getitem__(self, index):
+        if self.images is None:
+            self.images = open_images(self.root)
+        image = torch.from_numpy(self.images[index].copy()).permute(2, 0, 1).float().div_(255)
+        return tuple(image * (0.9 + 0.1 * torch.rand(())) for _ in range(2))
+
+
 class ShapeImages:
     def __init__(self, root, pairs):
         self.root = root
@@ -150,6 +175,6 @@ class ShapeImages:
 
     def __getitem__(self, i):
         if self.images is None:
-            self.images = np.load(self.root / "images.npy", mmap_mode="r")
+            self.images = open_images(self.root)
         pixels = torch.from_numpy(self.images[self.pairs[i]]).permute(0, 3, 1, 2)
         return pixels.float().div_(255).unbind(0)

@@ -2,7 +2,7 @@
 import numpy as np
 import torch
 
-from common.datasets.shapes3d import FACTORS, sweep_panels
+from common.datasets.shapes3d import FACTORS, open_images, sweep_panels
 from hypercube.shared.report import plt, save, table
 
 
@@ -43,7 +43,7 @@ def write_matrix(path, matrix):
 @torch.inference_mode()
 def evaluate(model, data, device, width, panels, ids, out):
     model.eval()
-    pixels = np.load(data / "images.npy", mmap_mode="r")
+    pixels = open_images(data)
     bank = []
     for start in range(0, len(ids), 128):
         x = torch.from_numpy(pixels[ids[start:start + 128]]).permute(0, 3, 1, 2)
