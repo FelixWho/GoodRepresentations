@@ -7,6 +7,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
+from common.datasets.shapes3d.sweeps import independent_assignment, response_matrix
 from hypercube.coupled import composition, geometry, shapes
 from hypercube.coupled.core import BASE, diffusion, factorize, kernel, losses, parameters, train_step
 from hypercube.exp3_continuous.objective import regularizer
@@ -162,6 +163,38 @@ class ShapesTests(unittest.TestCase):
         self.assertAlmostEqual(nonlinear["parameterization"], 0.3)
         self.assertIsNone(geometry.path_metrics(np.ones((3, 2)), levels, 0)["straightness"])
 
+    def test_closed_path_retains_its_squared_movement_share(self):
+        levels = np.arange(3)
+        path = np.array([[0., 0.], [2., 1.], [0., 0.]])
+        row = geometry.path_metrics(path, levels, 0, squared_steps=True)
+        self.assertAlmostEqual(row["assigned_share"], 4 / 5)
+        self.assertIsNone(row["straightness"])
+        self.assertIsNone(row["parameterization"])
+        self.assertIsNone(geometry.path_metrics(path, levels, -1, squared_steps=True)["assigned_share"])
+        flat = np.zeros_like(path)
+        self.assertIsNone(geometry.path_metrics(flat, levels, 0, squared_steps=True)["assigned_share"])
+
+    def test_response_json_distinguishes_zero_share_from_undefined_share(self):
+        def encode(ids):
+            z = shapes.factors(ids).astype(float)
+            z[:, 3] = 0  # The encoder ignores scale.
+            return z
+
+        plan = shapes.evaluation_plan("A", shared_sweeps=True)
+        plan["test_sweeps"] = [axis[:1] for axis in plan["test_sweeps"]]
+        order = independent_assignment(response_matrix(encode, plan["calibration_sweeps"], 1))
+        test = response_matrix(encode, plan["test_sweeps"], 1)
+        levels = [np.arange(n) for n in shapes.SIZES]
+        pixels = np.broadcast_to(np.uint8(0), (np.prod(shapes.SIZES), 2, 2, 3))
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            scores = geometry.evaluate(encode, pixels, plan, levels, order, out, squared_response=test.T)
+            report = json.loads((out / "responses.json").read_text())
+        self.assertEqual(report["shares"][3], [None] * 6)
+        self.assertEqual(report["shares"][0], [1., 0., 0., 0., 0., 0.])
+        self.assertTrue(report["negligible"][3])
+        self.assertIsNone(scores["selectivity"])
+
     def test_matching_and_additive_composition(self):
         plan = shapes.evaluation_plan("B")
 
@@ -186,6 +219,13 @@ class ShapesTests(unittest.TestCase):
                     ("no_edit", 0.0),
                 ):
                     self.assertEqual(metrics[f"{group}_{operator}_accuracy"], accuracy)
+
+            # Floor hue and object hue can share the target coordinate.
+            order[0] = order[2]
+            shared = composition.evaluate(encode, Pixels(), plan, order, Path(tmp))
+            for group in ("seen", "unseen"):
+                self.assertEqual(shared[f"{group}_swap_accuracy"], 1.0)
+                self.assertNotIn(f"{group}_wrong_edit_accuracy", shared)
 
     def test_collapsed_factor_has_no_assignment(self):
         plan = shapes.evaluation_plan("A")

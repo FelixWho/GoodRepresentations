@@ -56,11 +56,16 @@ def probe_metrics(encode, plan, order, levels):
     return scores
 
 
-def path_metrics(z, values, coord):
+def path_metrics(z, values, coord, *, squared_steps=False):
     start, end = z[0], z[-1]
     delta = end - start
     length = np.linalg.norm(delta)
     row = dict(endpoint=float(length), straightness=None, parameterization=None, assigned_share=None)
+    steps = np.diff(z, axis=0)
+    travel = (np.square(steps) if squared_steps else np.abs(steps)).sum(0)
+    total_travel = travel.sum()
+    if coord >= 0 and total_travel > 0:
+        row["assigned_share"] = float(travel[coord] / total_travel)
     if length <= EPS:
         return row
     offset = z[1:-1] - start
@@ -68,18 +73,18 @@ def path_metrics(z, values, coord):
     alpha = (values[1:-1] - values[0]) / (values[-1] - values[0])
     row["straightness"] = float(np.linalg.norm(offset - nearest[:, None] * delta, axis=1).mean() / length)
     row["parameterization"] = float(np.linalg.norm(offset - alpha[:, None] * delta, axis=1).mean() / length)
-    travel = np.abs(np.diff(z, axis=0)).sum(0)
-    row["assigned_share"] = float(travel[coord] / travel.sum()) if coord >= 0 else None
     return row
 
 
-def evaluate(encode, pixels, plan, levels, order, out):
+def evaluate(encode, pixels, plan, levels, order, out, *, squared_response=None):
     panels = plan["test_sweeps"]
-    raw = responses(encode, panels)
-    valid = raw.sum(1) > EPS
+    raw = responses(encode, panels) if squared_response is None else squared_response
+    totals = raw.sum(1, keepdims=True)
+    valid = totals[:, 0] > (EPS if squared_response is None else 0)
+    normalized = np.divide(raw, totals, out=np.zeros_like(raw), where=valid[:, None])
     scores = probe_metrics(encode, plan, order, levels)
     scores["selectivity"] = (
-        float(shares(raw)[np.arange(6), order].mean()) if valid.all() and min(order) >= 0 else None
+        float(normalized[np.arange(6), order].mean()) if valid.all() and min(order) >= 0 else None
     )
     ordered = [scores["coordinate_" + f] for f in FACTORS if f != "shape"]
     scores["mean_ordered_coordinate_r2"] = float(np.mean(ordered)) if None not in ordered else None
@@ -90,7 +95,7 @@ def evaluate(encode, pixels, plan, levels, order, out):
         out / "responses.json",
         dict(
             raw=raw.tolist(),
-            shares=shares(raw).tolist(),
+            shares=np.where(valid[:, None], normalized, None).tolist(),
             negligible=(~valid).tolist(),
             assignment=order.tolist(),
         ),
@@ -114,7 +119,7 @@ def evaluate(encode, pixels, plan, levels, order, out):
                 for k, v, vec in zip(ids, values, z)
             )
             if name != "shape":
-                paths.append(dict(factor=name, sweep=j, **path_metrics(z, values, order[i])))
+                paths.append(dict(factor=name, sweep=j, **path_metrics(z, values, order[i], squared_steps=squared_response is not None)))
             if j:
                 continue
             axes[i, 0].imshow(np.concatenate(pixels[ids], axis=1))

@@ -47,3 +47,10 @@ def sigreg(
     angles = projections.unsqueeze(-1) * t
     error = (angles.cos().mean(-3) - phi).square() + angles.sin().mean(-3).square()
     return ((error @ weights) * batch_size).mean()
+
+
+def full_sigreg_terms(z, projections, generator):
+    """Return unweighted centroid alignment and full-vector SIGReg for two views."""
+    penalty = sigreg(z, projections, generator=generator)
+    alignment = (z - z.mean(dim=0, keepdim=True)).square().mean()
+    return alignment, penalty

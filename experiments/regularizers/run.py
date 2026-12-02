@@ -10,6 +10,7 @@ from torch.utils.data import DataLoader
 
 from blockwise.exp2_cifar.data import ImageEncoder
 from common.datasets import shapes3d
+from common.datasets.shapes3d.sweeps import PANEL_SEED, SWEEPS_PER_FACTOR
 from hypercube.coupled import shapes
 from hypercube.coupled.core import register, write_json
 from hypercube.coupled.images import cifar_metrics, cifar_training_data, image_forward, shape_metrics
@@ -25,35 +26,38 @@ NEAR_COLLAPSE_STD = 1e-3
 def configuration(dataset, method, data, workers):
     cifar = dataset == "cifar10"
     dim = 32 if cifar else 6
-    return dict(
+    cfg = dict(
         protocol="five-regularizers-v1", dataset=dataset, method=method, dim=dim,
-        seed=0, data_seed=1000, epoch_seed_stride=10000, subset_seed=2000,
+        seed=0, data_seed=1000, epoch_seed_stride=shapes3d.EPOCH_SEED_STRIDE if not cifar else 10000, subset_seed=2000,
         projection_seed=3000, reference_seed=3000, workers=workers, epochs=10,
-        images_per_epoch=50_000 if cifar else 480_000, batch_size=128, drop_last=False,
+        images_per_epoch=50_000 if cifar else shapes3d.PAIRS_PER_EPOCH, batch_size=128, drop_last=False,
         optimizer="Adam", lr=0.001, weight_decay=0.0, schedule="constant", dtype="float32",
         architecture="cifar_stem_resnet18+linear512_relu_linear", image_size=32 if cifar else 64,
         base="quarter_next_view_mse" if method == "block_local_proxy" else "view_to_centroid_mse",
         weight=0.05, regularizer=settings(method, dim),
-        training_views=("archived_cifar10_two_crops" if cifar else "gaussian_cdf_A_same_scene_brightness_[0.9,1)"),
+        training_views=("archived_cifar10_two_crops" if cifar else "full_grid_ou"),
         source=dict(dataset="CIFAR10", train=50000, test=10000) if cifar else shapes3d.dataset_manifest(data),
     )
+    if not cifar:
+        cfg.update(protocol="shapes3d-full-grid-ou-v2", training_pair=dict(shapes3d.TRAINING_PAIR),
+                   movement="mean_squared_displacement", factor_assignment="independent",
+                   panel_seed=PANEL_SEED, sweeps_per_factor_per_split=SWEEPS_PER_FACTOR)
+    return cfg
 
 
 def epoch_batches(data, cfg, epoch):
     seed = cfg["data_seed"] + epoch * cfg["epoch_seed_stride"]
-    rng = np.random.default_rng(seed)
-    cifar = cfg["dataset"] == "cifar10"
-    if cifar:
-        indices = rng.permutation(len(data))
-    else:
-        indices = shapes3d.gaussian_ids(cfg["images_per_epoch"], "A", rng)
+    if cfg["dataset"] == "shapes3d":
+        yield from shapes3d.full_grid_batches(data, cfg["images_per_epoch"], cfg["batch_size"], cfg["workers"], seed)
+        return
+    indices = np.random.default_rng(seed).permutation(len(data))
     if cfg["workers"] == 0:
-        # torchvision and the brightness transform run on the main process's CPU RNG.
+        # torchvision transforms run on the main process's CPU RNG.
         torch.default_generator.manual_seed(seed)
     loader = DataLoader(data, batch_size=cfg["batch_size"], sampler=indices, num_workers=cfg["workers"],
                         generator=torch.Generator().manual_seed(seed))
-    for samples in loader:
-        yield torch.stack(samples[0] if cifar else samples)
+    for views, _ in loader:
+        yield torch.stack(views)
 
 
 def finite(tensors):
@@ -126,7 +130,7 @@ def update_summary(root):
     # Multiple GPUs may complete different methods at the same time.
     with (root / "summary.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        columns = ("dataset", "method", "seed", "epochs", "dim", "status", "base_loss", "regularizer_loss",
+        columns = ("dataset", "method", "seed", "epochs", "dim", "status", "training_views", "base_loss", "regularizer_loss",
                    "mean_coordinate_std", "linear_top1", "knn20", "projection_top1", "projection_knn20",
                    "selectivity", "mean_ordered_coordinate_r2", "mean_ordered_linear_r2", "coordinate_shape",
                    "seen_arithmetic_accuracy", "seen_swap_accuracy", "coordinate_std_source",
@@ -151,7 +155,7 @@ def run(cfg, data, device, root):
         model = ImageEncoder(dim).to(device)
         objective = Objective(method, dim, cfg["regularizer"]).to(device)
         checkpoint = out / f"epoch-{cfg['epochs']}.pt"
-        record = dict(dataset=dataset, method=method, seed=cfg["seed"], dim=dim)
+        record = dict(dataset=dataset, method=method, seed=cfg["seed"], dim=dim, training_views=cfg["training_views"])
         if checkpoint.exists():
             state = torch.load(checkpoint, map_location="cpu", weights_only=True)
             if state["config"] != cfg or state["final"]["epoch"] != cfg["epochs"]:
@@ -160,7 +164,7 @@ def run(cfg, data, device, root):
             objective.load_state_dict(state["objective"])
             final = state["final"]
         else:
-            dataset_views = cifar_training_data(data) if dataset == "cifar10" else shapes3d.BrightnessViews(data)
+            dataset_views = cifar_training_data(data) if dataset == "cifar10" else data
             try:
                 final = train(model, objective, dataset_views, cfg, device, out)
             except TrainingFailure as error:
@@ -175,8 +179,8 @@ def run(cfg, data, device, root):
             metrics = cifar_metrics(model, data, device, cfg["workers"], projection_knn=True, include_coordinate_std=True)
             std_source = "cifar10_test"
         else:
-            write_json(out / "evaluation_plan.json", shapes.evaluation_plan("A"))
-            metrics = shape_metrics(model, data, device, "A", out, include_coordinate_std=True)
+            write_json(out / "evaluation_plan.json", shapes.evaluation_plan("A", shared_sweeps=True))
+            metrics = shape_metrics(model, data, device, "A", out, include_coordinate_std=True, squared_sweeps=True)
             std_source = "shapes3d_probe_test"
         std = metrics["coordinate_std"]
         if not np.isfinite(std).all():

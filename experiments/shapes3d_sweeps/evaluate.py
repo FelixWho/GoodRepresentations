@@ -2,38 +2,11 @@
 import numpy as np
 import torch
 
-from common.datasets.shapes3d import FACTORS, open_images, sweep_panels
+from common.datasets.shapes3d import FACTORS, open_images
+from common.datasets.shapes3d.sweeps import (
+    PANEL_SEED, SWEEPS_PER_FACTOR, factor_shares, independent_assignment, make_panels, response_matrix,
+)
 from hypercube.shared.report import plt, save, table
-
-
-PANEL_SEED = 706
-SWEEPS_PER_FACTOR = 32
-
-
-def make_panels():
-    """The same evaluation scenes for every method and training seed."""
-    rng = np.random.default_rng(PANEL_SEED)
-    reserved = set()
-    panels = {split: sweep_panels(rng, "A", reserved, count=SWEEPS_PER_FACTOR)
-              for split in ("calibration", "test")}
-    return panels, np.array(sorted(reserved))
-
-
-def response_matrix(encode, panels, width):
-    """Rows are blocks, columns are factors. Each sweep has equal weight."""
-    columns = []
-    for sweeps in panels:
-        movement = []
-        for ids in sweeps:
-            z = encode(ids).astype(np.float64, copy=False)
-            blocks = z.reshape(len(ids), -1, width)
-            a, b = np.triu_indices(len(ids), k=1)
-            movement.append(np.square(blocks[a] - blocks[b]).sum(axis=-1).mean(axis=0))
-        columns.append(np.mean(movement, axis=0))
-    matrix = np.column_stack(columns)
-    if not np.isfinite(matrix).all():
-        raise ValueError("Nonfinite projector response")
-    return matrix
 
 
 def write_matrix(path, matrix):
@@ -55,28 +28,35 @@ def evaluate(model, data, device, width, panels, ids, out):
 
     calibration = response_matrix(encode, panels["calibration"], width)
     test = response_matrix(encode, panels["test"], width)
+    write_sweep_tables(calibration, test, out)
+
+    plot_response(test, out)
+
+
+def write_sweep_tables(calibration, test, out):
     write_matrix(out / "calibration_response.csv", calibration)
     write_matrix(out / "test_response.csv", test)
 
-    totals = test.sum(axis=0)
-    shares = np.divide(test, totals, out=np.full_like(test, np.nan), where=totals > 0)
+    shares = factor_shares(test)
     write_matrix(out / "test_factor_share.csv", shares)
-    matches = []
-    for f, name in enumerate(FACTORS):
-        column = calibration[:, f]
-        winners = np.flatnonzero(column == column.max())
+    order = independent_assignment(calibration)
+    rows = []
+    for f, (name, j) in enumerate(zip(FACTORS, order)):
         row = dict(factor=name, block=None, test_movement=None, test_factor_share=None)
-        if column.max() > 0 and len(winners) == 1:
-            j = winners[0]
+        if j >= 0:
             row.update(block=j + 1, test_movement=test[j, f], test_factor_share=shares[j, f])
-        matches.append(row)
-    table(out / "selected_blocks.csv", matches)
+        rows.append(row)
+    table(out / "selected_blocks.csv", rows)
+    (out / "selected_blocks_one_to_one.csv").unlink(missing_ok=True)
+    return order
 
+
+def plot_response(test, out):
     fig, ax = plt.subplots(figsize=(8, min(17, max(4, 0.35 * len(test)))))
     image = ax.imshow(test, aspect="auto", interpolation="nearest", vmin=0, cmap="viridis")
     ax.set_xticks(range(len(FACTORS)), [f.replace("_", "\n") for f in FACTORS])
     ticks = np.arange(0, len(test), max(1, int(np.ceil(len(test) / 32))))
     ax.set_yticks(ticks, ticks + 1)
-    ax.set(xlabel="Swept factor", ylabel="Block (1-based)", title="Held-out projector responses")
+    ax.set(xlabel="Swept factor", ylabel="Block (1-based)", title="Test-sweep projector responses")
     fig.colorbar(image, ax=ax, label="Mean squared displacement")
     save(fig, out / "test_response.png")

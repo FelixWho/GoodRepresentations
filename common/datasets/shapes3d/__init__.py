@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from scipy.special import ndtr
+from torch.utils.data import DataLoader
 
 DEFAULT_ROOT = Path(__file__).resolve().parent / "data"
 
@@ -17,6 +18,8 @@ HOLDOUT = ((0, 0), (1, 1), (2, 2), (3, 3), (4, 0), (5, 1), (6, 2), (7, 3))
 PAIRS = tuple(itertools.product(range(10), range(4)))
 OU_RHO = 0.95
 TRAINING_PAIR = {"transition": "ornstein_uhlenbeck", "rho": OU_RHO}
+PAIRS_PER_EPOCH = 480_000
+EPOCH_SEED_STRIDE = 10_000
 
 
 def index(factors):
@@ -178,3 +181,12 @@ class ShapeImages:
             self.images = open_images(self.root)
         pixels = torch.from_numpy(self.images[self.pairs[i]]).permute(0, 3, 1, 2)
         return pixels.float().div_(255).unbind(0)
+
+
+def full_grid_batches(root, count, batch_size, workers, data_seed):
+    """Unaugmented OU pairs sampled with replacement from every Shapes3D scene."""
+    pairs = gaussian_pair_ids(count, "A", np.random.default_rng(data_seed))
+    loader = DataLoader(ShapeImages(root, pairs), batch_size=batch_size, num_workers=workers,
+                        generator=torch.Generator().manual_seed(data_seed))
+    for pair in loader:
+        yield torch.stack(pair)

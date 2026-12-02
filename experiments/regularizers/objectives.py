@@ -2,7 +2,7 @@
 from torch import nn
 
 from block_local_proxy.loss import BlockLocalPredictor
-from common.sigreg import sigreg
+from common.sigreg import full_sigreg_terms
 from conditional.loss import ConditionalInnovations
 from energy.loss import regularizer as energy
 from interaction.loss import regularizer as interaction
@@ -45,8 +45,8 @@ class Objective(nn.Module):
         if self.method == "block_local_proxy":
             return self.predictor.loss_terms(z, options["projections_per_block"], projection_rng)
         if self.method == "sigreg_full":
-            reg = sigreg(z, options["projections"], generator=projection_rng)
-        elif self.method == "kwise2":
+            return full_sigreg_terms(z, options["projections"], projection_rng)
+        if self.method == "kwise2":
             reg = kwise2(z, **options, subset_rng=subset_rng, projection_rng=projection_rng)
         elif self.method == "interaction":
             reg = interaction(z, **options, subset_rng=subset_rng)

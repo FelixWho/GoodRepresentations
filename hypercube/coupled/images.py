@@ -14,6 +14,8 @@ from torchvision.datasets import CIFAR10
 from blockwise.exp2_cifar.data import ImageEncoder, TwoViews
 from blockwise.exp2_cifar.probes import knn_accuracy, linear_accuracy
 from common.datasets.shapes3d import ShapeImages, open_images
+from common.datasets.shapes3d.sweeps import response_matrix
+from experiments.shapes3d_sweeps.evaluate import write_sweep_tables
 from hypercube.coupled import composition, geometry, shapes
 from hypercube.coupled.core import (
     BASE,
@@ -98,10 +100,10 @@ def cifar_metrics(model, root, device, workers, *, projection_knn=False, include
 
 
 @torch.inference_mode()
-def shape_metrics(model, root, device, protocol, out, *, include_coordinate_std=False):
+def shape_metrics(model, root, device, protocol, out, *, include_coordinate_std=False, squared_sweeps=False):
     manifest = shapes.dataset_manifest(root)
     plan = json.loads((out / "evaluation_plan.json").read_text())
-    if plan != json.loads(json.dumps(shapes.evaluation_plan(protocol))):
+    if plan != json.loads(json.dumps(shapes.evaluation_plan(protocol, shared_sweeps=squared_sweeps))):
         raise ValueError("Shapes3D evaluation plan differs from the predefined split")
     panels = plan["calibration_sweeps"] + plan["test_sweeps"]
     groups = [sweep for axis in panels for sweep in axis] + plan["galleries"]
@@ -116,13 +118,24 @@ def shape_metrics(model, root, device, protocol, out, *, include_coordinate_std=
     def encode(indices):
         return bank[np.searchsorted(ids, indices)]
 
-    calibration, order = geometry.assignment(encode, plan["calibration_sweeps"])
+    test = None
+    extra_assignment = {}
+    if squared_sweeps:
+        cal_matrix = response_matrix(encode, plan["calibration_sweeps"], 1)
+        test_matrix = response_matrix(encode, plan["test_sweeps"], 1)
+        order = write_sweep_tables(cal_matrix, test_matrix, out)
+        # The probe evaluator indexes factors by row; the common CSVs index them by column.
+        calibration, test = cal_matrix.T, test_matrix.T
+        extra_assignment = dict(primary="independent", movement="mean_squared_displacement")
+    else:
+        calibration, order = geometry.assignment(encode, plan["calibration_sweeps"])
     write_json(
         out / "assignment.json",
         dict(
             raw=calibration.tolist(),
             coordinates=order.tolist(),
             calibration_images=sum(len(s) for a in plan["calibration_sweeps"] for s in a),
+            **extra_assignment,
         ),
     )
     example = plan["test_sweeps"][2][0]
@@ -132,7 +145,7 @@ def shape_metrics(model, root, device, protocol, out, *, include_coordinate_std=
         z=encode(example),
         hue=np.array(manifest["levels"][2])[shapes.factors(example)[:, 2]],
     )
-    metrics = geometry.evaluate(encode, pixels, plan, manifest["levels"], order, out)
+    metrics = geometry.evaluate(encode, pixels, plan, manifest["levels"], order, out, squared_response=test)
     metrics.update(composition.evaluate(encode, pixels, plan, order, out))
     if include_coordinate_std:
         metrics["coordinate_std"] = encode(plan["probe_test"]).std(axis=0).tolist()

@@ -5,9 +5,9 @@ One seed-0 run per method and dataset, including full SIGReg as the baseline. Al
 | Dataset | Images per epoch | Output coordinates | Updates in 10 epochs | Training views |
 | --- | ---: | ---: | ---: | --- |
 | CIFAR-10 | 50,000 | 32 | 3,910 | Two independent archived crops and color transforms of each source image. The last batch of each epoch has 80 images. |
-| Gaussian Shapes3D | 480,000 draws with replacement | 6 | 37,500 | Sample a Gaussian latent, map it through the CDF onto the full factor grid, retrieve the original 64×64 render, and apply an independent scalar brightness multiplier in `[0.9, 1)` to each view. |
+| Gaussian Shapes3D | 480,000 draws with replacement | 6 | 37,500 | Draw a Gaussian latent and its OU partner with correlation 0.95. Map each through the CDF to the full factor grid and load the two original 64×64 renders. |
 
-The Shapes3D pairing follows the archived same-scene brightness experiment. The [OU factor-sweep experiment](../shapes3d_sweeps/README.md) uses a different rule for the second scene. Factor labels and CIFAR classes enter only the evaluations.
+The [factor-sweep experiment](../shapes3d_sweeps/README.md) uses the same OU pairs, training budget and evaluation sweeps. Both sample the whole 480,000-scene grid with replacement. Discretization can map the two views to the same render. Factor labels and CIFAR classes enter only the evaluations.
 
 | CLI method | Regularizer | CIFAR-10 / Shapes3D settings |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ python -m unittest experiments.regularizers.test_losses experiments.regularizers
 
 for dataset in cifar10 shapes3d; do
   for method in sigreg_full kwise2 interaction energy conditional block_local_proxy; do
-    python -m experiments.regularizers.run "$dataset" "$method"
+    python -m experiments.regularizers.run "$dataset" "$method" --output experiments/regularizers/results/10-epochs-ou-full-grid
   done
 done
 ```
@@ -47,12 +47,16 @@ Each invocation runs one configuration on a single GPU. For example, `python -m 
 
 ## Outputs
 
-Each run writes under `results/<dataset>/<method>/seed-0/`. The final `epoch-10.pt` contains the encoder, the method's learned parameters, the configuration and final training diagnostics. Repeating a completed command loads that checkpoint and runs the evaluation. Every Shapes3D reader validates the cached array against the expected 480,000 × 64 × 64 × 3 shape and uint8 dtype when opening it.
+Each run writes under `<output>/<dataset>/<method>/seed-0/`. Use a fresh output root for the OU Shapes3D runs. The runner checks protocol metadata before reusing a checkpoint. The final `epoch-10.pt` contains the encoder, the method's learned parameters, the configuration and final training diagnostics. Repeating a completed command loads that checkpoint and runs the evaluation. Every Shapes3D reader validates the cached array against the expected 480,000 × 64 × 64 × 3 shape and uint8 dtype when opening it.
 
 `training.json` records sample-weighted mean base and unweighted regularizer losses per epoch. It also records each coordinate's standard deviation on that epoch's last training batch, computed within each view and averaged across views.
 
 For a completed run, `metrics.json` records population standard deviation per coordinate on frozen projector outputs in evaluation mode. It uses the 10,000 clean CIFAR-10 test images or the 2,048 Shapes3D probe-test scenes. All-zero spread gives status `collapsed`. If the largest coordinate standard deviation is positive and at most `0.001`, status is `near_collapse`. This threshold is a diagnostic relative to unit standard deviation. The full vector is available for inspecting individual coordinates.
 
-`results/summary.csv` gives one row per run with completed epochs, losses, mean coordinate standard deviation, its source, and the main downstream scores. A nonfinite loss, gradient, parameter, or Adam moment stops training before checkpoint creation. A failure row records the one-based `failed_epoch` and global `failed_step`, plus the losses and training-batch spread from the last completed epoch. If the first epoch failed, completed epochs is zero and the diagnostic fields are empty.
+`<output>/summary.csv` gives one row per run with completed epochs, losses, mean coordinate standard deviation, its source, and the main downstream scores. A nonfinite loss, gradient, parameter, or Adam moment stops training before checkpoint creation. A failure row records the one-based `failed_epoch` and global `failed_step`, plus the losses and training-batch spread from the last completed epoch. If the first epoch failed, completed epochs is zero and the diagnostic fields are empty.
 
-CIFAR-10 reports frozen-backbone and frozen-projector linear top-1 and cosine kNN@20 accuracy in percent. Shapes3D uses the archived protocol-A evaluator, including disjoint calibration/test sweeps, the single-coordinate and full-vector probes, and composition retrieval. Training samples the full grid, so an evaluation scene may also have appeared during unsupervised training.
+CIFAR-10 reports frozen-backbone and frozen-projector linear top-1 and cosine kNN@20 accuracy in percent. Shapes3D uses the same 32 calibration and 32 test backgrounds per factor as the block and hypercube sweeps. Movement is the mean squared coordinate change over all distinct level pairs, averaged over backgrounds. Calibration and test use disjoint scene IDs; both sets are eligible for unsupervised training.
+
+`selected_blocks.csv` reports each factor’s independently chosen coordinate and its share of that factor’s movement on test sweeps. Each factor picks the coordinate with the largest mean squared movement on calibration sweeps. Several factors can pick the same coordinate. A tied or zero maximum leaves the factor unassigned. `selectivity` averages the test shares when all six are defined. The raw test movements are in `test_response.csv`.
+
+Single-coordinate probes and composition swaps use those same assignments. When object hue has an assigned coordinate, the swap copies that coordinate from the hue source. The floor-hue control is available when floor hue picks a different coordinate.

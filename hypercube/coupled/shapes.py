@@ -1,5 +1,6 @@
 """Fixed Shapes3D evaluation plan for the coupled experiments."""
 import numpy as np
+from common.datasets.shapes3d.sweeps import make_panels
 
 from common.datasets.shapes3d import (
     FACTORS, HOLDOUT, OU_RHO, PAIRS, SIZES, TRAINING_PAIR, dataset_manifest, factors,
@@ -7,10 +8,17 @@ from common.datasets.shapes3d import (
 )
 
 
-def evaluation_plan(protocol):
+def evaluation_plan(protocol, *, shared_sweeps=False):
     rng = np.random.default_rng(706)
-    reserved = set()
-    calibration = sweep_panels(rng, protocol, reserved)
+    if shared_sweeps:
+        if protocol != "A":
+            raise ValueError("Full-grid factor sweeps require protocol A")
+        panels, ids = make_panels()
+        calibration, test = panels["calibration"], panels["test"]
+        reserved = set(ids)
+    else:
+        reserved = set()
+        calibration = sweep_panels(rng, protocol, reserved)
     # Every gallery includes all 40 hue/shape targets at one nuisance configuration.
     galleries = []
     while len(galleries) < 12:
@@ -20,7 +28,8 @@ def evaluation_plan(protocol):
         if reserved.isdisjoint(ids):
             galleries.append(ids.tolist())
             reserved.update(ids)
-    test = sweep_panels(rng, protocol, reserved)
+    if not shared_sweeps:
+        test = sweep_panels(rng, protocol, reserved)
     all_ids = np.arange(np.prod(SIZES))
     eligible = all_ids[seen(factors(all_ids), protocol) & ~np.isin(all_ids, list(reserved))]
     fit, query = rng.choice(eligible, size=(2, 2048), replace=False)

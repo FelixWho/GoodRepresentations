@@ -25,19 +25,18 @@ def evaluate(encode, pixels, plan, order, out):
     specs = np.array(list(examples(protocol)))
     target, a, b, c = specs.T
     split = np.array(["unseen" if protocol == "B" and PAIRS[t] in HOLDOUT else "seen" for t in target])
-    # The background swap control uses the coordinate calibrated to floor hue.
+    floor_coord, object_coord = order[0], order[2]
     rows, pictures = [], {}
     for gi, gallery in enumerate(plan["galleries"]):
         ids = np.array(gallery)
         z = encode(ids)
-        swap, wrong = z[b].copy(), z[b].copy()
-        swap[:, order[2]] = z[a, order[2]]
-        wrong[:, order[0]] = z[a, order[0]]
         ops = dict(arithmetic=z[a] + z[b] - z[c], no_edit=z[b])
-        if order[2] >= 0:
-            ops["swap"] = swap
-        if order[0] >= 0 and order[2] >= 0:
-            ops["wrong_edit"] = wrong
+        if object_coord >= 0:
+            ops["swap"] = z[b].copy()
+            ops["swap"][:, object_coord] = z[a, object_coord]
+            if floor_coord >= 0 and floor_coord != object_coord:
+                ops["wrong_edit"] = z[b].copy()
+                ops["wrong_edit"][:, floor_coord] = z[a, floor_coord]
         norm = np.linalg.norm(z[target] - z[b], axis=1)
         for name, prediction in ops.items():
             distances = np.linalg.norm(prediction[:, None, :] - z, axis=-1)

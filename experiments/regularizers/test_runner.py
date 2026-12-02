@@ -11,6 +11,7 @@ import torch
 from PIL import Image
 
 from common.datasets import shapes3d
+from experiments.shapes3d_sweeps.run import Config as SweepConfig, training_batches
 from hypercube.coupled import images
 from .objectives import METHODS, Objective
 from .run import NEAR_COLLAPSE_STD, configuration, epoch_batches, run
@@ -58,19 +59,33 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue(torch.equal(actual, expected))
         self.assertFalse(torch.equal(expected, torch.cat(list(epoch_batches(data, cfg, 1)), dim=1)))
 
-    def test_brightness_views_use_one_scalar_per_image_and_view(self):
-        with TemporaryDirectory() as tmp, patch.object(shapes3d, "SIZES", (1,) * 6):
+    def test_both_runners_deliver_the_same_full_grid_ou_images_each_epoch(self):
+        from scipy.special import ndtr
+
+        sizes = (1, 2, 2, 2, 2, 1)
+        with TemporaryDirectory() as tmp, patch.object(shapes3d, "SIZES", sizes), patch.object(shapes3d, "PAIRS_PER_EPOCH", 96):
             path = Path(tmp)
-            pixels = np.random.default_rng(5).integers(1, 256, (1, 64, 64, 3), dtype=np.uint8)
+            pixels = np.random.default_rng(3).integers(0, 256, (16, 64, 64, 3), dtype=np.uint8)
             np.save(path / "images.npy", pixels)
-            ref = torch.from_numpy(pixels[0]).permute(2, 0, 1).float() / 255
-            torch.manual_seed(7)
-            left, right = shapes3d.BrightnessViews(path)[0]
-            for view in (left, right):
-                ratio = (view / ref).flatten()
-                torch.testing.assert_close(ratio, ratio[0].expand_as(ratio))
-                self.assertTrue(0.9 <= ratio[0] < 1)
-            self.assertFalse(torch.equal(left, right))
+            with patch.object(shapes3d, "dataset_manifest", return_value={}):
+                cfg = configuration("shapes3d", "sigreg_full", path, 0)
+            cfg["batch_size"] = 16
+            self.assertEqual(cfg["training_pair"], {"transition": "ornstein_uhlenbeck", "rho": 0.95})
+            earlier = iter(training_batches(SweepConfig("sigreg", 6, 1, 0, 12, 16), path, 0))
+            used = set()
+            for epoch in range(2):
+                rng = np.random.default_rng(1000 + 10000 * epoch)
+                first = rng.standard_normal((96, 6))
+                second = 0.95 * first + np.sqrt(1 - 0.95**2) * rng.standard_normal(first.shape)
+                ids = np.stack([shapes3d.index((ndtr(z) * sizes).astype(int)) for z in (first, second)])
+                used.update(ids.flatten())
+                expected = torch.from_numpy(pixels[ids]).permute(0, 1, 4, 2, 3).float() / 255
+                batches = list(epoch_batches(path, cfg, epoch))
+                self.assertTrue(torch.equal(torch.cat(batches, dim=1), expected))
+                for batch in batches:
+                    self.assertTrue(torch.equal(next(earlier), batch))
+            self.assertEqual(used, set(range(16)))
+            self.assertIsNone(next(earlier, None))
 
     def test_shapes_cache_rejects_invalid_dimensions_and_dtype_despite_valid_manifest(self):
         with TemporaryDirectory() as tmp, patch.object(shapes3d, "SIZES", (1,) * 6):
@@ -84,7 +99,7 @@ class RunnerTests(unittest.TestCase):
                 with self.subTest(shape=shape, dtype=dtype):
                     np.save(root / "images.npy", np.zeros(shape, dtype=dtype))
                     with self.assertRaisesRegex(ValueError, "Invalid Shapes3D cache"):
-                        shapes3d.BrightnessViews(root)[0]
+                        shapes3d.ShapeImages(root, np.array([[0, 0]]))[0]
 
     def test_cifar_train_evaluate_and_reload_with_predictor(self):
         with TemporaryDirectory() as tmp, patch.object(images, "CIFAR10", CifarFixture):

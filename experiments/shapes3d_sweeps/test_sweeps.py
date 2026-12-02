@@ -1,3 +1,4 @@
+import csv
 import unittest
 from dataclasses import asdict, replace
 from pathlib import Path
@@ -7,16 +8,42 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from .evaluate import make_panels, response_matrix
-from .run import Config
+from .evaluate import write_sweep_tables
+from common.datasets.shapes3d.sweeps import make_panels, response_matrix
+from hypercube.coupled.shapes import evaluation_plan
+from .run import Config, main
 from blockwise.shared.objective import objective
 from common.datasets import shapes3d
 from common.sigreg import sigreg
+from experiments.regularizers.objectives import Objective, settings
 from hypercube.coupled.core import load_model, save_model
 from hypercube.exp3_continuous import objective as hypercube_objective
 
 
 class SweepTests(unittest.TestCase):
+    def test_full_sigreg_baseline_has_identical_gradients_in_both_campaigns(self):
+        generator = torch.Generator().manual_seed(0)
+        z = torch.randn(2, 16, 6, generator=generator, requires_grad=True)
+        cfg = Config("sigreg", 6, 1, 0, 1, 16)
+        earlier, _ = objective(z, cfg, generator.manual_seed(3000))
+        newer = Objective("sigreg_full", 6, settings("sigreg_full", 6))
+        base, reg = newer(z, None, generator.manual_seed(3000), None)
+        total = base + cfg.weight * reg
+        self.assertTrue(torch.equal(earlier, total))
+        self.assertTrue(torch.equal(torch.autograd.grad(earlier, z)[0], torch.autograd.grad(total, z)[0]))
+
+    def test_ten_epoch_cli_defaults_preserve_widths(self):
+        variants = [("sigreg", ["--dim", "6"], 6, 1), ("sigreg", [], 128, 1),
+                    ("vertex", ["--dim", "24"], 24, 1), ("vertex", [], 6, 1),
+                    ("continuous", [], 6, 1), ("blockwise", [], 128, 8),
+                    ("blockwise", ["--block-size", "16"], 128, 16)]
+        with TemporaryDirectory() as tmp, patch("experiments.shapes3d_sweeps.run.run") as launch:
+            for method, extra, dim, width in variants:
+                with self.subTest(method=method, extra=extra), patch("sys.argv", ["sweeps", "--method", method, *extra]):
+                    main(default_output=Path(tmp))
+                    cfg = launch.call_args.args[0]
+                    self.assertEqual((cfg.steps, cfg.batch, cfg.dim, cfg.block), (37500, 128, dim, width))
+
     def test_sigreg_trains_on_full_vectors_with_coordinatewise_evaluation(self):
         for dim in (6, 128):
             with self.subTest(dim=dim):
@@ -78,15 +105,32 @@ class SweepTests(unittest.TestCase):
         np.testing.assert_allclose(response_matrix(lambda ids: z[ids], sweeps, 1),
                                    [[0.5], [0.5], [4], [0]])
 
-    def test_factor_specific_oracle_and_reserved_images(self):
-        panels, reserved = make_panels()
+    def test_factor_specific_oracle_and_shared_panels_sampled_during_training(self):
+        panels, panel_ids = make_panels()
         for split in panels.values():
             matrix = response_matrix(shapes3d.factors, split, 1)
             self.assertTrue(np.all(matrix.diagonal() > 0))
             np.testing.assert_array_equal(matrix, np.diag(matrix.diagonal()))
         used = [i for split in panels.values() for axis in split for sweep in axis for i in sweep]
-        np.testing.assert_array_equal(np.sort(used), reserved)
-        pairs = shapes3d.gaussian_pair_ids(8192, "A", np.random.default_rng(1000),
-                                           excluded_ids=reserved)
-        self.assertEqual(pairs.shape, (8192, 2))
-        self.assertFalse(np.isin(pairs, reserved).any())
+        np.testing.assert_array_equal(np.sort(used), panel_ids)
+        plan = evaluation_plan("A", shared_sweeps=True)
+        self.assertEqual(plan["calibration_sweeps"], panels["calibration"])
+        self.assertEqual(plan["test_sweeps"], panels["test"])
+        pairs = shapes3d.gaussian_pair_ids(8192, "A", np.random.default_rng(1000))
+        self.assertTrue(np.isin(pairs, panel_ids).any(axis=0).all())
+
+    def test_independent_winners_use_calibration_even_when_test_rankings_reverse(self):
+        calibration = np.array([[8., 9., 0., 3., 0., 0.], [1., 5., 0., 3., 0., 0.]])
+        test = np.array([[1., 2., 0., 0., 0., 0.], [9., 8., 0., 3., 0., 0.]])
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            obsolete_report = out / "selected_blocks_one_to_one.csv"
+            obsolete_report.touch()
+            order = write_sweep_tables(calibration, test, out)
+            np.testing.assert_array_equal(order, [0, 0, -1, -1, -1, -1])
+            self.assertFalse(obsolete_report.exists())
+            with (out / "selected_blocks.csv").open() as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual([row["block"] for row in rows], ["1", "1", "", "", "", ""])
+            self.assertAlmostEqual(float(rows[0]["test_factor_share"]), 0.1)
+            self.assertAlmostEqual(float(rows[1]["test_factor_share"]), 0.2)
