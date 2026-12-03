@@ -2,6 +2,22 @@
 
 Train a projector on correlated Shapes3D pairs. Freeze it, sweep one factor at a time, and measure how far each block moves. The main result is `test_response.csv`, with one row per trained block and one column per factor. The PNG shows the same raw values.
 
+## Overlapping pairs on the 6D projector
+
+```bash
+python -m pip install scikit-learn
+python -m experiments.shapes3d_sweeps.run --method ring --seed 0
+```
+
+The six ring pairs are (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), and (6, 1).
+Each update samples three distinct pairs uniformly and uses 256 independent directions per pair (768 total).
+The loss is the original six-coordinate centroid MSE plus 0.05 times the mean of the three pair penalties.
+The default run uses the same OU pairs, 37,500 updates and frozen evaluation split as the 10-epoch comparison.
+
+Sweep rows 1–6 follow the pair order above. Each coordinate belongs to two rows, so its movement counts twice in the total used for factor shares.
+`factor_probes.csv` reports each pair and all six coordinates together on the same 2,048 fit and 2,048 test scenes.
+Shape uses four-class logistic accuracy. The other five factors use linear regression with test R².
+
 ## Run on a pod
 
 Run from the root of the `GoodRepresentations` checkout in a CUDA-enabled PyTorch environment with matching torchvision. Install the data and plotting dependencies if needed.

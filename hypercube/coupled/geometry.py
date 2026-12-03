@@ -37,17 +37,20 @@ def assignment(encode, panels):
     return raw, order
 
 
-def probe_metrics(encode, plan, order, levels):
+def probe_metrics(encode, plan, order, levels, *, linear_columns=range(6)):
     fit, test = plan["probe_fit"], plan["probe_test"]
     scaler = StandardScaler().fit(encode(fit))
     x, q = scaler.transform(encode(fit)), scaler.transform(encode(test))
     fit_codes, test_codes = factors(fit), factors(test)
     scores = {}
     for i, name in enumerate(FACTORS):
-        for label, columns in (("coordinate", [order[i]]), ("linear", list(range(6)))):
-            if label == "coordinate" and order[i] < 0:
-                scores[f"{label}_{name}"] = None
-                continue
+        probes = {"linear": linear_columns}
+        if order is not None:
+            if order[i] < 0:
+                scores[f"coordinate_{name}"] = None
+            else:
+                probes["coordinate"] = [order[i]]
+        for label, columns in probes.items():
             model = LogisticRegression(max_iter=500) if name == "shape" else LinearRegression()
             values = np.asarray(levels[i])
             y, t = values[fit_codes[:, i]], values[test_codes[:, i]]

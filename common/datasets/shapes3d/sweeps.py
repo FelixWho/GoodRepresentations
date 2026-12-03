@@ -17,14 +17,14 @@ def make_panels():
     return panels, np.array(sorted(reserved))
 
 
-def response_matrix(encode, panels, width):
+def response_matrix(encode, panels, width, *, groups=None):
     """Rows are blocks, columns are factors. Each sweep has equal weight."""
     columns = []
     for sweeps in panels:
         movement = []
         for ids in sweeps:
             z = encode(ids).astype(np.float64, copy=False)
-            blocks = z.reshape(len(ids), -1, width)
+            blocks = z.reshape(len(ids), -1, width) if groups is None else z[:, groups]
             a, b = np.triu_indices(len(ids), k=1)
             movement.append(np.square(blocks[a] - blocks[b]).sum(axis=-1).mean(axis=0))
         columns.append(np.mean(movement, axis=0))

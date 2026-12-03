@@ -11,6 +11,7 @@ import torch
 
 from blockwise.exp2_cifar.data import ImageEncoder
 from common.datasets.shapes3d.sweeps import PANEL_SEED, SWEEPS_PER_FACTOR, make_panels
+from . import ring
 from .evaluate import evaluate
 from blockwise.shared.objective import objective
 from common.datasets import shapes3d
@@ -19,7 +20,7 @@ from hypercube.coupled.core import load_model, losses, register, regularizer_wei
 
 
 HYPERCUBE_METHODS = {"vertex": "M1", "continuous": "M2"}
-DEFAULT_DIMS = {"blockwise": 64, "sigreg": 128, "vertex": 6, "continuous": 6}
+DEFAULT_DIMS = {"blockwise": 64, "ring": ring.DIM, "sigreg": 128, "vertex": 6, "continuous": 6}
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,14 @@ class Config:
 
     def saved_settings(self):
         settings = asdict(self)
+        if self.method == "ring":
+            if (self.dim, self.block, self.projections) != (ring.DIM, 2, ring.TOTAL_SLICES):
+                raise ValueError("Ring SIGReg requires 6 coordinates and 3 pairs of 2 with 256 slices each")
+            settings.update(pairs_1based=[[a + 1, b + 1] for a, b in ring.PAIRS],
+                            pairs_per_update=ring.PAIRS_PER_UPDATE, projections_per_pair=ring.SLICES_PER_PAIR,
+                            pair_sampling="uniform without replacement per update")
+        if self.method == "blockwise" and self.projections % (self.dim // self.block):
+            settings["projection_allocation"] = "rotate remainder across blocks, starting at block 1 on update 1"
         # Existing checkpoints used unit weight for the hypercube alignment.
         if self.alignment_weight == 1.0:
             del settings["alignment_weight"]
@@ -61,7 +70,9 @@ def train(model, cfg, data, device, workers):
     for step, views in enumerate(training_batches(cfg, data, workers), 1):
         z = model(views.to(device).flatten(0, 1)).reshape(2, views.size(1), cfg.dim)
         if cfg.method in ("blockwise", "sigreg"):
-            total, _ = objective(z, cfg, rng)
+            total, _ = objective(z, cfg, rng, update_index=step - 1)
+        elif cfg.method == "ring":
+            total = ring.loss(z, cfg.weight, rng)
         else:
             alignment, reg, _ = losses(z, HYPERCUBE_METHODS[cfg.method], rng, None, None)
             total = cfg.alignment_weight * alignment + reg
@@ -91,7 +102,7 @@ def run(cfg, args, out):
         write_json(panel_path, panels)
         train(model, cfg, args.data, args.device, args.workers)
         save_model(checkpoint, model, metadata)
-    evaluate(model, args.data, args.device, cfg.block, panels, panel_ids, out)
+    evaluate(model, args.data, args.device, cfg.block, panels, panel_ids, out, ring_pairs=cfg.method == "ring")
     print(f"Test response by block and factor: {out / 'test_response.csv'}", flush=True)
 
 
@@ -100,8 +111,9 @@ def main(default_output=Path(__file__).parent / "results"):
     parser.add_argument("--data", type=Path, default=shapes3d.DEFAULT_ROOT)
     parser.add_argument("--output", type=Path, default=default_output)
     parser.add_argument("--method", choices=DEFAULT_DIMS, default="blockwise")
-    parser.add_argument("--dim", type=int, help="Projector width (blockwise: 64, full SIGReg: 128, hypercube: 6)")
+    parser.add_argument("--dim", type=int, help="Projector width (blockwise: 64, full SIGReg: 128, ring and hypercube: 6)")
     parser.add_argument("--block-size", type=int, help="Blockwise SIGReg width (default: 8)")
+    parser.add_argument("--projections-per-block", type=int, help="Fixed directions per block (default: 256 total)")
     parser.add_argument("--sigreg-alignment", action="store_true",
                         help="Scale the hypercube alignment by 1/(4 × dim), matching SIGReg's centroid MSE")
     parser.add_argument("--seed", type=int, default=0)
@@ -112,21 +124,34 @@ def main(default_output=Path(__file__).parent / "results"):
     args = parser.parse_args()
     blockwise = args.method == "blockwise"
     dim = args.dim if args.dim is not None else DEFAULT_DIMS[args.method]
-    width = args.block_size if args.block_size is not None else (8 if blockwise else 1)
+    default_width = {"blockwise": 8, "ring": 2}.get(args.method, 1)
+    width = args.block_size if args.block_size is not None else default_width
     if (args.steps is not None and args.steps < 1) or args.batch_size < 2 or args.workers < 0 or args.seed < 0:
         parser.error("Choose positive steps, batch size >= 2, and nonnegative workers and seed")
     if dim < 1 or width < 1 or dim % width:
         parser.error("Block size must be positive and divide the projector width")
-    if blockwise and DEFAULT_NUM_PROJECTIONS % (dim // width):
-        parser.error("The block count must divide the 256-slice budget")
-    if not blockwise and width != 1:
+    projections = DEFAULT_NUM_PROJECTIONS
+    if args.method == "ring":
+        if (dim, width) != (ring.DIM, 2) or args.projections_per_block not in (None, ring.SLICES_PER_PAIR):
+            parser.error("Ring SIGReg uses 6 coordinates, width 2 and 256 projections per sampled pair")
+        projections = ring.TOTAL_SLICES
+    elif args.projections_per_block is not None:
+        if not blockwise or args.projections_per_block < 1:
+            parser.error("--projections-per-block requires blockwise SIGReg and a positive count")
+        projections = args.projections_per_block * (dim // width)
+    if blockwise and dim // width > projections:
+        parser.error("Each block must receive at least one projection per update")
+    if args.method not in ("blockwise", "ring") and width != 1:
         parser.error(f"The {args.method} experiment evaluates individual coordinates")
     if args.sigreg_alignment and args.method not in HYPERCUBE_METHODS:
         parser.error("--sigreg-alignment applies to vertex and continuous hypercubes")
     steps = args.steps or 10 * math.ceil(shapes3d.PAIRS_PER_EPOCH / args.batch_size)
     alignment_weight = 1 / (4 * dim) if args.sigreg_alignment else 1.0
-    cfg = Config(args.method, dim, width, args.seed, steps, args.batch_size, alignment_weight=alignment_weight)
+    cfg = Config(args.method, dim, width, args.seed, steps, args.batch_size, projections=projections,
+                 alignment_weight=alignment_weight)
     run_name = f"{cfg.method}-d{dim}-b{width}"
+    if blockwise and projections != DEFAULT_NUM_PROJECTIONS:
+        run_name += f"-p{args.projections_per_block}perblock"
     if args.sigreg_alignment:
         run_name += "-sigreg-alignment"
     out = args.output / run_name / f"seed-{cfg.seed}"

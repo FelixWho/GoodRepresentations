@@ -2,11 +2,14 @@
 import numpy as np
 import torch
 
-from common.datasets.shapes3d import FACTORS, open_images
+from common.datasets.shapes3d import FACTORS, dataset_manifest, open_images
 from common.datasets.shapes3d.sweeps import (
     PANEL_SEED, SWEEPS_PER_FACTOR, factor_shares, independent_assignment, make_panels, response_matrix,
 )
 from hypercube.shared.report import plt, save, table
+from hypercube.coupled.core import write_json
+from hypercube.coupled.shapes import evaluation_plan
+from . import ring
 
 
 def write_matrix(path, matrix):
@@ -14,8 +17,11 @@ def write_matrix(path, matrix):
 
 
 @torch.inference_mode()
-def evaluate(model, data, device, width, panels, ids, out):
+def evaluate(model, data, device, width, panels, ids, out, *, ring_pairs=False):
     model.eval()
+    if ring_pairs:
+        plan = evaluation_plan("A", shared_sweeps=True)
+        ids = np.union1d(ids, plan["probe_fit"] + plan["probe_test"])
     pixels = open_images(data)
     bank = []
     for start in range(0, len(ids), 128):
@@ -26,11 +32,28 @@ def evaluate(model, data, device, width, panels, ids, out):
     def encode(indices):
         return bank[np.searchsorted(ids, indices)]
 
-    calibration = response_matrix(encode, panels["calibration"], width)
-    test = response_matrix(encode, panels["test"], width)
+    groups = None
+    if ring_pairs:
+        bank = bank.astype(np.float64)
+        write_json(out / "probe_split.json", {key: plan[key] for key in ("probe_fit", "probe_test")})
+        write_ring_probes(encode, plan, dataset_manifest(data)["levels"], out)
+        groups = ring.PAIRS
+    calibration = response_matrix(encode, panels["calibration"], width, groups=groups)
+    test = response_matrix(encode, panels["test"], width, groups=groups)
     write_sweep_tables(calibration, test, out)
 
     plot_response(test, out)
+
+
+def write_ring_probes(encode, plan, levels, out):
+    from hypercube.coupled.geometry import probe_metrics
+
+    groups = [(f"pair_{a + 1}_{b + 1}", [a, b]) for a, b in ring.PAIRS]
+    rows = []
+    for name, columns in [*groups, ("all_6", range(ring.DIM))]:
+        scores = probe_metrics(encode, plan, None, levels, linear_columns=columns)
+        rows.append(dict(representation=name, **scores))
+    table(out / "factor_probes.csv", rows)
 
 
 def write_sweep_tables(calibration, test, out):

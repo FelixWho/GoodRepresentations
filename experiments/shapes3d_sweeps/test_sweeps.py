@@ -8,7 +8,8 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from .evaluate import write_sweep_tables
+from .evaluate import write_ring_probes, write_sweep_tables
+from . import ring
 from common.datasets.shapes3d.sweeps import make_panels, response_matrix
 from hypercube.coupled.shapes import evaluation_plan
 from .run import Config, main, train
@@ -21,6 +22,47 @@ from hypercube.exp3_continuous import objective as hypercube_objective
 
 
 class SweepTests(unittest.TestCase):
+    def test_ring_update_matches_three_individual_pair_losses_and_gradients(self):
+        z = torch.randn(2, 12, 6, generator=torch.Generator().manual_seed(10), requires_grad=True)
+        rng = torch.Generator().manual_seed(3000)
+        reference_rng = torch.Generator().manual_seed(3000)
+        seen = set()
+        for _ in range(6):
+            actual = ring.loss(z, 0.05, rng)
+            starts = torch.randperm(6, generator=reference_rng)[:3].tolist()
+            seen.update(starts)
+            penalties = [sigreg(z[..., [i, (i + 1) % 6]], 256, generator=reference_rng) for i in starts]
+            expected = (z - z.mean(0)).square().mean() + 0.05 * torch.stack(penalties).mean()
+            torch.testing.assert_close(actual, expected)
+            torch.testing.assert_close(torch.autograd.grad(actual, z)[0], torch.autograd.grad(expected, z)[0])
+        self.assertEqual(seen, set(range(6)))
+
+    def test_ring_cli_and_wraparound_sweep(self):
+        with TemporaryDirectory() as tmp, patch("experiments.shapes3d_sweeps.run.run") as launch:
+            with patch("sys.argv", ["sweeps", "--method", "ring"]):
+                main(default_output=Path(tmp))
+            cfg, _, out = launch.call_args.args
+            self.assertEqual((cfg.dim, cfg.block, cfg.projections, cfg.steps), (6, 2, 768, 37500))
+            self.assertEqual(cfg.saved_settings()["pairs_1based"][-1], [6, 1])
+            self.assertEqual(out, Path(tmp) / "ring-d6-b2" / "seed-0")
+        z = np.array([[0] * 6, [1, 2, 3, 4, 5, 6]])
+        matrix = response_matrix(lambda ids: z[ids], [[[0, 1]]], 2, groups=ring.PAIRS)
+        np.testing.assert_array_equal(matrix[:, 0], [5, 13, 25, 41, 61, 37])
+
+    def test_ring_probes_read_the_specified_coordinates(self):
+        plan = evaluation_plan("A", shared_sweeps=True)
+        levels = [np.arange(size) for size in shapes3d.SIZES]
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            write_ring_probes(shapes3d.factors, plan, levels, out)
+            with (out / "factor_probes.csv").open() as file:
+                scores = {row["representation"]: row for row in csv.DictReader(file)}
+        self.assertEqual(len(scores), 7)
+        self.assertAlmostEqual(float(scores["pair_6_1"]["linear_floor_hue"]), 1)
+        self.assertAlmostEqual(float(scores["pair_6_1"]["linear_orientation"]), 1)
+        self.assertLess(float(scores["pair_6_1"]["linear_wall_hue"]), 0.05)
+        self.assertAlmostEqual(float(scores["all_6"]["linear_scale"]), 1)
+
     def test_full_sigreg_baseline_has_identical_gradients_in_both_campaigns(self):
         generator = torch.Generator().manual_seed(0)
         z = torch.randn(2, 16, 6, generator=generator, requires_grad=True)
@@ -37,6 +79,8 @@ class SweepTests(unittest.TestCase):
                     ("vertex", ["--dim", "24"], 24, 1), ("vertex", [], 6, 1),
                     ("continuous", [], 6, 1), ("blockwise", [], 64, 8),
                     ("blockwise", ["--block-size", "4"], 64, 4),
+                    ("blockwise", ["--dim", "6", "--block-size", "3"], 6, 3),
+                    ("blockwise", ["--dim", "6", "--block-size", "2"], 6, 2),
                     ("blockwise", ["--dim", "128", "--block-size", "16"], 128, 16),
                     ("vertex", ["--sigreg-alignment"], 6, 1), ("continuous", ["--sigreg-alignment"], 6, 1)]
         with TemporaryDirectory() as tmp, patch("experiments.shapes3d_sweeps.run.run") as launch:
@@ -52,6 +96,18 @@ class SweepTests(unittest.TestCase):
                     else:
                         self.assertNotIn("alignment_weight", cfg.saved_settings())
                     self.assertEqual(out, Path(tmp) / name / "seed-0")
+
+    def test_extra_projection_rotates_with_equal_block_weight(self):
+        cfg = Config("blockwise", 6, 2, 0, 3, 16)
+        rng = torch.Generator().manual_seed(12)
+        z = torch.randn(2, cfg.batch, cfg.dim, generator=rng, requires_grad=True)
+        for step, counts in enumerate([(86, 85, 85), (85, 86, 85), (85, 85, 86), (86, 85, 85)]):
+            actual, _ = objective(z, cfg, rng.manual_seed(3000), update_index=step)
+            rng.manual_seed(3000)
+            penalties = [sigreg(block, count, generator=rng) for block, count in zip(z.split(2, dim=-1), counts)]
+            expected = (z - z.mean(0)).square().mean() + cfg.weight * torch.stack(penalties).mean()
+            torch.testing.assert_close(actual, expected)
+            torch.testing.assert_close(torch.autograd.grad(actual, z)[0], torch.autograd.grad(expected, z)[0])
 
     def test_cifar_blockwise_presets_match_the_sweep_loss_and_gradient(self):
         z = torch.randn(2, 80, 32, generator=torch.Generator().manual_seed(17), requires_grad=True)
