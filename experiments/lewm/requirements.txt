@@ -1,0 +1,10 @@
+stable-worldmodel==0.1.1
+stable-pretraining==0.1.8
+transformers>=4.50,<5
+h5py
+hdf5plugin
+imageio
+imageio-ffmpeg
+pygame
+pymunk>=7,<8
+shapely
