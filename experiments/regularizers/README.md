@@ -22,6 +22,11 @@ The loss is the base term plus 0.05 times the regularizer. The base term is view
 
 The four blockwise Gaussian runs use view-to-centroid MSE plus 0.05 times blockwise SIGReg. Each run splits 256 random directions equally across its blocks. For CIFAR-10, `blockwise_b4` uses 8 blocks with 32 directions each and `blockwise_b8` uses 4 blocks with 64 directions each. For Shapes3D, block sizes 4 and 8 give 16 and 8 blocks with 16 and 32 directions each, respectively.
 
+Both datasets accept `dsr` (order 2), `dsr3` and `dsr4` with the same
+view-to-centroid alignment. The order selects how many Gaussian moments to
+match. All three average over projection directions analytically.
+See the [standalone loss](../../dsr/loss.py).
+
 ## Prepare the data
 
 Run from the repository root with PyTorch and matching torchvision installed. The evaluation and conversion dependencies are NumPy, SciPy, scikit-learn, matplotlib, and h5py.

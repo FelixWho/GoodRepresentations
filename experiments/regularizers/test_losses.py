@@ -2,6 +2,7 @@ import itertools
 import math
 import unittest
 
+import numpy as np
 import torch
 from torch import nn
 
@@ -9,6 +10,7 @@ from block_local_proxy.loss import BlockLocalPredictor
 from common.coordinate_groups import choose_groups
 from common.sigreg import sigreg
 from conditional.loss import ConditionalInnovations
+from dsr.loss import regularizer as dsr
 from energy.loss import helmert, regularizer as energy
 from interaction.loss import regularizer as interaction
 from kwise2.loss import regularizer as kwise2
@@ -19,7 +21,68 @@ def rng(seed=17):
     return torch.Generator().manual_seed(seed)
 
 
+def directional_dsr(y, order):
+    """Direct frequency integral for projected samples along axis 0."""
+    t = torch.linspace(0, 3, 17, dtype=y.dtype)
+    imag = t * y.mean(0)[..., None] - t.pow(3) * (y.pow(3) - 3 * y).mean(0)[..., None] / 6
+    real = -t.square() * (y.square() - 1).mean(0)[..., None] / 2
+    if order == 4:
+        h4 = (y.pow(4) - 6 * y.square() + 3).mean(0)[..., None]
+        real = real + t.pow(4) * h4 / 24
+    return len(y) * 2 * torch.trapezoid(torch.exp(-1.5 * t.square()) * (real.square() + imag.square()), t)
+
+
 class LossTests(unittest.TestCase):
+    def test_dsr_matches_projected_moments_and_gradients(self):
+        z = torch.tensor([[1., -2.], [0., 1.], [3., 2.]], dtype=torch.float64, requires_grad=True)
+        # Eight equally spaced directions integrate second and fourth powers exactly in 2D.
+        angles = torch.arange(8, dtype=z.dtype) * (math.pi / 4)
+        slices = z @ torch.stack((angles.cos(), angles.sin()))
+        t = torch.linspace(0, 3, 17, dtype=z.dtype)
+        window = torch.exp(-1.5 * t.square())
+        c1 = 2 * torch.trapezoid(window * t.square(), t)
+        c2 = torch.trapezoid(window * t.pow(4), t) / 2
+        expected = len(z) * (c1 * slices.mean(0).square()
+                             + c2 * (slices.square().mean(0) - 1).square()).mean()
+        actual = dsr(z)
+        torch.testing.assert_close(actual, expected)
+        torch.testing.assert_close(torch.autograd.grad(actual, z)[0], torch.autograd.grad(expected, z)[0])
+        torch.testing.assert_close(dsr(torch.stack((z, -z))), actual)
+
+    def test_higher_order_dsr_matches_directional_loss_and_gradients(self):
+        # This sphere quadrature integrates polynomials through degree eight exactly in 3D.
+        height, weight = map(torch.from_numpy, np.polynomial.legendre.leggauss(5))
+        angle = torch.arange(16, dtype=torch.float64) * (math.pi / 8)
+        radius = (1 - height.square()).sqrt()[:, None]
+        directions = torch.stack((radius * angle.cos(), radius * angle.sin(),
+                                  height[:, None].expand(-1, len(angle))), dim=-1)
+        z = (torch.randn(2, 7, 3, dtype=torch.float64, generator=rng()) + 0.7).requires_grad_()
+        y = torch.einsum("bnd,ijd->nbij", z, directions)
+        for order in (3, 4):
+            expected = (directional_dsr(y, order).mean(-1) * weight / 2).sum(-1).mean()
+            actual = dsr(z, order=order)
+            torch.testing.assert_close(actual, expected, rtol=1e-11, atol=1e-12)
+            grad = torch.autograd.grad(expected, z, retain_graph=True)[0]
+            torch.testing.assert_close(torch.autograd.grad(actual, z)[0], grad, rtol=1e-10, atol=1e-12)
+
+    def test_dsr_distinguishes_skew_and_symmetric_binary_data(self):
+        skew = torch.tensor([2., -1., -1.], dtype=torch.float64)[:, None] / math.sqrt(2)
+        binary = torch.tensor([[-1.], [1.]], dtype=torch.float64)
+        self.assertAlmostEqual(dsr(skew).item(), 0)
+        self.assertGreater(dsr(skew, order=3).item(), 0.01)
+        self.assertAlmostEqual(dsr(binary, order=3).item(), 0)
+        self.assertGreater(dsr(binary, order=4).item(), 0.01)
+
+    def test_dsr4_retains_small_float32_loss_and_gradient(self):
+        # The unperturbed six values match the first four standard Gaussian moments.
+        z = torch.tensor([0., 0., 0., 0., math.sqrt(3) + .001, -math.sqrt(3)] * 20)[:, None]
+        z.requires_grad_()
+        expected = directional_dsr(z[:, 0].double(), order=4)
+        actual = dsr(z, order=4)
+        torch.testing.assert_close(actual, expected.float(), rtol=1e-5, atol=1e-10)
+        torch.testing.assert_close(torch.autograd.grad(actual, z)[0], torch.autograd.grad(expected, z)[0],
+                                   rtol=1e-5, atol=1e-10)
+
     def test_all_objectives_use_actual_batch_size_and_propagate_gradients(self):
         for dim, n in ((6, 128), (32, 80)):
             for name in METHODS:

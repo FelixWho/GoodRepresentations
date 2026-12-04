@@ -1,11 +1,11 @@
-# Action-conditioned JEPA on Two-Room and Push-T
+# Action-conditioned JEPA on Two-Room, Push-T and OGBench Cube
 
 Compare the authors' SIGReg with a custom embedding regularizer using the
 [pinned LeWM engine](../../third_party/lewm/UPSTREAM.md). Training uses the
 released trajectories, a 192-dimensional embedding, batch size 128 and 10
 epochs. Each clip contains four frames spaced five simulator moves apart.
-Two-Room uses one frame of history. Push-T uses three frames with causal
-attention. Both predict the next embedding at each of the three positions and
+Two-Room uses one frame of history. Push-T and Cube use three frames with causal
+attention. All three predict the next embedding at each of the three positions and
 add 0.1 times the regularizer, evaluated across the batch at each of the four
 frame positions. Gradients flow through the predicted and target embeddings.
 A seed controls the model
@@ -48,6 +48,33 @@ The run directory contains `pusht_results.txt` and an MP4 per goal.
 ```bash
 python -m experiments.lewm.run pusht --seed 0
 python -m experiments.lewm.run pusht --regularizer custom --loss dsr.loss.regularizer --seed 0
+```
+
+### OGBench Cube on a pod
+
+Use LeWM's single-cube pick-and-place trajectories. The official compressed
+archive is 46.2 GB. Stream it into the dataset directory on the pod and
+allow space for the extracted HDF5 and checkpoints. [Official Cube dataset](https://huggingface.co/datasets/quentinll/lewm-cube/tree/f6fe469578297a910bd4c88b9857f572908d7a34)
+
+```bash
+python -m pip install 'ogbench==1.2.2'
+export MUJOCO_GL=egl
+set -o pipefail
+data="$STABLEWM_HOME/datasets/ogbench/cube_single_expert.h5"
+mkdir -p "$(dirname "$data")"
+curl -fL 'https://huggingface.co/datasets/quentinll/lewm-cube/resolve/f6fe469578297a910bd4c88b9857f572908d7a34/cube_single_expert.tar.zst' \
+  | zstd -dc | tar -xO --wildcards --no-anchored 'cube_single_expert.h5' > "$data.part" && mv "$data.part" "$data"
+```
+
+Training reads pixels and actions. Planning restores the recorded simulator
+state and uses the future cube pose to set the goal. It evaluates 50
+start–goal pairs with 10 CEM rounds, a 25-move goal offset and a 50-move
+budget. The run saves one checkpoint per epoch and writes the final planning
+results to `ogb_cube_results.txt`. [LeWM planning protocol](https://arxiv.org/html/2603.19312v3#A6.SS1)
+
+```bash
+python -m experiments.lewm.run cube --seed 0
+python -m experiments.lewm.run cube --regularizer custom --loss dsr.loss.regularizer --seed 0
 ```
 
 ## How the Two-Room baseline matches LeWM

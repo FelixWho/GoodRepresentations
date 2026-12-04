@@ -1,4 +1,4 @@
-"""Two-Room and Push-T regularizer comparisons using the LeWM trainer and planner."""
+"""Two-Room, Push-T and OGBench Cube experiments with the LeWM trainer and planner."""
 import argparse
 import json
 import os
@@ -14,18 +14,19 @@ def config(stage, name, *, training_dataset="tworoom"):
 
     with initialize_config_dir(version_base=None, config_dir=str(UPSTREAM / "config" / stage)):
         if stage == "train":
-            overrides = [f"data={training_dataset}", "data.dataset.num_steps=4",
+            data = "ogb" if training_dataset == "cube" else training_dataset
+            overrides = [f"data={data}", "data.dataset.num_steps=4",
                          "trainer.max_epochs=10", "trainer.devices=1", "loss.sigreg.weight=0.1"]
             if training_dataset == "tworoom":
                 overrides.append("history_size=1")
         else:
-            overrides = ["solver.n_steps=10"] if name == "tworoom" else []
+            overrides = ["solver.n_steps=10"] if name in ("tworoom", "cube") else []
         return compose(config_name=name, overrides=overrides)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", choices=["tworoom", "pusht"])
+    parser.add_argument("dataset", choices=["tworoom", "pusht", "cube"])
     parser.add_argument("--regularizer", choices=["sigreg", "custom"], default="sigreg")
     parser.add_argument("--loss", help="Dotted path to a custom function accepting [batch, dim]")
     parser.add_argument("--loss-kwargs", type=json.loads, default={})

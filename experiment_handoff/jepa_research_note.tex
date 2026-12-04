@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\section*{LeJEPA: two views of one image}
+
+An encoder \(f\) maps each image to a vector called an embedding.
+Take two crops of each image. Call their batches of embeddings \(Z_1\) and \(Z_2\).
+Together they form \(Z\).
+\[
+  \mathcal L =
+  \underbrace{\operatorname{MSE}(Z_1,Z_2)}_{\text{two-view alignment}}
+  + \underbrace{\lambda\,R(Z)}_{\text{regularizer}}.
+\]
+LeJEPA uses the average SIGReg loss across the two views for \(R(Z)\).
+
+\section*{Action-conditioned JEPA (LeWM): predict the next embedding}
+
+During training, we have both the current frame \(x_t\) and the next frame \(x_{t+1}\).
+The predictor \(g\) takes the current embedding \(f(x_t)\) and the action \(a_t\).
+Its target is \(f(x_{t+1})\), the embedding of the real next frame.
+Let \(Z\) collect the embeddings of all observed frames in the batch.
+\[
+  \mathcal L =
+  \underbrace{\operatorname{MSE}\!\left(g(f(x_t),a_t),\,f(x_{t+1})\right)}_{\text{mean squared prediction error}}
+  + \underbrace{\lambda\,R(Z)}_{\text{regularizer}}.
+\]
+LeWM uses SIGReg for \(R\). Our experiment changes \(R\) and keeps the same prediction error.
+
+\section*{See the prediction}
+
+\href{https://le-wm.github.io/}{LeWM} trains a separate decoder \(D\) to reconstruct a frame from its embedding.
+Give \(D\) the predicted embedding to see what the model expects to happen.
+\[
+  \underbrace{x_t}_{\text{frame}} \xrightarrow{f}
+  \underbrace{z_t}_{\text{embedding}} \xrightarrow{g(\cdot,\,a_t)}
+  \underbrace{\hat z_{t+1}}_{\text{predicted embedding}} \xrightarrow{D}
+  \underbrace{\hat x_{t+1}}_{\text{predicted frame}}
+\]
+Compare the predicted frame with the real next frame.
+
+\section*{Planning a path}
+
+In the Two-Room task, the red dot must reach a goal on the other side of a wall. To get there,
+it has to pass through the doorway. Each move has a horizontal and a
+vertical component, both clipped to \([-1,1]\) by the simulator.
+A full step right is \((1,0)\), a half step right is \((0.5,0)\), and
+\((0.5,-0.5)\) moves the dot diagonally up and right.
+
+\medskip
+\textbf{Try 300 paths.} The planner uses the cross-entropy method (CEM).
+Each candidate path is a list of 25 moves, \(a_{\rm candidate}=(a_1,\ldots,a_{25})\).
+To draw a path in the first round, sample its 50 numbers independently from
+\(\mathcal N(0,1)\).
+
+\medskip
+\textbf{Predict where each path ends.} The encoder \(f\) embeds the
+starting image as \(z_0\) and the goal image as \(z_{\rm goal}\). The predictor \(g\)
+takes five moves at once. It predicts \(\hat z_1\), the embedding after
+move 5. Then \(g\) takes \(\hat z_1\) and the next five moves.
+Each arrow is one call to the same predictor. Both \(f\) and \(g\) stay fixed.
+\[
+  z_0 \xrightarrow{(a_1,\ldots,a_5)} \hat z_1
+      \xrightarrow{(a_6,\ldots,a_{10})} \hat z_2
+      \xrightarrow{(a_{11},\ldots,a_{15})} \hat z_3
+      \xrightarrow{(a_{16},\ldots,a_{20})} \hat z_4
+      \xrightarrow{(a_{21},\ldots,a_{25})} \hat z_5
+\]
+The score is \(\|\hat z_5-z_{\rm goal}\|^2\). A lower score means the
+predicted embedding after move 25 is closer to the goal image's embedding.
+
+\medskip
+\textbf{Keep the best 30 and try again.} Picture one path per row, as in
+the table below. Suppose the first column (move 1, horizontal) has mean
+\(0.6\) and standard deviation \(0.1\) among the best 30 paths. Each new
+path draws its first horizontal move from a Gaussian with that mean and
+spread. Use each column's own mean and spread to draw 300 new paths.
+
+\medskip
+\textbf{Follow the final path.} After the final round, average the
+best 30 paths column by column. Here is a smaller example with three paths
+and two moves.
+\begin{center}
+\begin{tabular}{l rr@{\qquad}rr}
+ & \multicolumn{2}{c}{Move 1} & \multicolumn{2}{c}{Move 2} \\
+ & Horizontal & Vertical & Horizontal & Vertical \\ \hline
+Path 1 & \(0.4\) & \(0.0\) & \( 0.2\) & \(0.4\) \\
+Path 2 & \(0.6\) & \(0.2\) & \( 0.0\) & \(0.6\) \\
+Path 3 & \(0.8\) & \(0.1\) & \(-0.2\) & \(0.8\) \\ \hline
+\textbf{Final path (mean)} & \(\mathbf{0.6}\) & \(\mathbf{0.1}\) &
+  \(\mathbf{0.0}\) & \(\mathbf{0.6}\) \\
+\end{tabular}
+\end{center}
+Read the bold row from left to right. The dot takes move \((0.6,0.1)\),
+then \((0.0,0.6)\). In Two-Room it executes all 25 moves this way. If it
+still hasn't reached the goal, the planner starts again from the new image.\footnote{For Two-Room,
+the \href{https://arxiv.org/html/2603.19312v3\#A4}{paper (Appendix D)}
+reports up to 10 search rounds. The
+\href{https://github.com/lucas-maes/le-wm/blob/main/config/eval/solver/cem.yaml}{released CEM config}
+defaults to 30.}
+
+\section*{How to train \(f\) and \(g\)}
+
+One optimizer step updates \(f\) and \(g\) together. The prediction error
+trains \(g\) to predict the next embedding. Its gradient also reaches \(f\)
+through both the prediction \(g(f(x_t),a_t)\) and the target \(f(x_{t+1})\).
+The regularizer \(R(Z)\) measures the distribution of the embeddings that
+\(f\) produces from observed frames. Changing \(g\) alone leaves \(Z\)
+unchanged, so the regularizer sends a gradient only to \(f\).
+
+\section*{Choosing the datasets}
+
+We choose Two-Room and OGBench Cube because they are the only two tasks
+in the figure where another method beat LeWM.
+
+\begin{center}
+  \includegraphics[width=\linewidth]{lewm-planning-results.png}\par
+  \small Planning success on four tasks, from the
+  \href{https://arxiv.org/html/2603.19312v3#S4}{LeWM paper}.
+\end{center}
+
+\section*{Experimental setup}
+
+We compare SIGReg and DSR-V on the released Two-Room trajectories. Both runs
+use the same ViT-Tiny encoder, 192-dimensional embeddings, and training seed~0.
+We train for 10 epochs with 128 clips per batch. Only the regularizer changes.
+Its weight is \(\lambda=0.1\) in both runs.
+
+\medskip
+\textbf{One frame of history, five moves per prediction.}
+We follow the \href{https://arxiv.org/html/2603.19312v3\#A4}{LeWM paper's
+Two-Room setup}. A training clip shows four real frames: the start and the
+frames after 5, 10, and 15 moves. Call their embeddings \(z_0,z_1,z_2,z_3\).
+The predictor sees one frame's embedding and the next five moves at a time:
+\[
+  \hat z_1=g\bigl(z_0,(a_1,\ldots,a_5)\bigr),\qquad
+  \hat z_2=g\bigl(z_1,(a_6,\ldots,a_{10})\bigr).
+\]
+For the third prediction, \(g\) takes \(z_2\) and moves \(a_{11}\) through
+\(a_{15}\). We compare each prediction with the embedding of the next real
+frame and average the three errors.
+
+\medskip
+\textbf{One checkpoint per epoch.} At the end of each epoch, we save the
+weights of both the encoder \(f\) and the predictor \(g\) together. This gives
+us ten checkpoints per run. We can replay the same clip at different epochs
+to see how its embedding and predicted next embedding change. For the final
+planning comparison, we use the epoch-10 models on the same 50 start--goal pairs.
+
+\section*{Performance metrics}
+
+\textbf{1. Success rate.}
+How often does the model reach the goal before it runs out of moves?
+
+\medskip
+\textbf{2. Choosing between two actions.}
+From the same start, predict what happens after each move. Pick the move
+whose predicted embedding is closer to the goal image's embedding. Try both moves in
+the simulator. How often did the model pick the one that got closer?
+
+\medskip
+\textbf{3. Effective rank.}
+Across the test images, how many directions do the embeddings vary in?
+If every coordinate copies the same changing number, the effective rank is \(1\).
+% Use the covariance participation ratio; report complete collapse for constant embeddings.
+
+\end{document}

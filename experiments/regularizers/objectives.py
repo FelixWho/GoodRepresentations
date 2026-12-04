@@ -5,12 +5,14 @@ from block_local_proxy.loss import BlockLocalPredictor
 from blockwise.shared.objective import blockwise_sigreg_terms
 from common.sigreg import DEFAULT_NUM_PROJECTIONS, full_sigreg_terms
 from conditional.loss import ConditionalInnovations
+from dsr.loss import regularizer as dsr
 from energy.loss import regularizer as energy
 from interaction.loss import regularizer as interaction
 from kwise2.loss import regularizer as kwise2
 
 
-METHODS = ("sigreg_full", "kwise2", "interaction", "energy", "conditional", "block_local_proxy")
+METHODS = ("sigreg_full", "kwise2", "interaction", "energy", "conditional", "block_local_proxy",
+           "dsr", "dsr3", "dsr4")
 CIFAR_BLOCK_SIZES = {"blockwise_b4": 4, "blockwise_b8": 8}
 
 
@@ -26,6 +28,9 @@ def settings(method, dim):
     block = 2 if small else 8
     by_method = {
         "sigreg_full": dict(projections=256),
+        "dsr": {},
+        "dsr3": dict(order=3),
+        "dsr4": dict(order=4),
         "kwise2": dict(pairs=15 if small else 32, projections_per_pair=16 if small else 8),
         "interaction": dict(group_count=15 if small else 64),
         "energy": dict(block_size=block, directions=32),
@@ -55,7 +60,9 @@ class Objective(nn.Module):
             return full_sigreg_terms(z, options["projections"], projection_rng)
         if self.method in CIFAR_BLOCK_SIZES:
             return blockwise_sigreg_terms(z, **options, generator=projection_rng)
-        if self.method == "kwise2":
+        if self.method in ("dsr", "dsr3", "dsr4"):
+            reg = dsr(z, **options)
+        elif self.method == "kwise2":
             reg = kwise2(z, **options, subset_rng=subset_rng, projection_rng=projection_rng)
         elif self.method == "interaction":
             reg = interaction(z, **options, subset_rng=subset_rng)

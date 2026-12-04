@@ -117,3 +117,19 @@ class TestPushTProtocol(unittest.TestCase):
                          (30, 300, 30))
         self.assertEqual((plan.seed, plan.eval.num_eval, plan.eval.goal_offset_steps,
                           plan.eval.eval_budget), (42, 50, 25, 50))
+
+
+@unittest.skipUnless(find_spec("stable_pretraining"), "requires the LeWM environment")
+class TestCubeProtocol(unittest.TestCase):
+    def test_cube_training_and_planning_settings(self):
+        train = config("train", "lewm", training_dataset="cube")
+        plan = config("eval", "cube")
+        self.assertEqual(train.data.dataset.name, "ogbench/cube_single_expert.h5")
+        self.assertEqual(train.data.dataset.name, plan.eval.dataset_name + ".h5")
+        self.assertEqual(list(train.data.dataset.keys_to_load), ["pixels", "action"])
+        self.assertEqual((train.trainer.max_epochs, train.data.dataset.num_steps,
+                          train.history_size, train.data.dataset.frameskip), (10, 4, 3, 5))
+        self.assertEqual((plan.world.env_name, plan.world.env_type), ("swm/OGBCube-v0", "single"))
+        self.assertEqual((plan.solver.n_steps, plan.solver.num_samples, plan.solver.topk), (10, 300, 30))
+        self.assertEqual((plan.seed, plan.eval.num_eval, plan.eval.goal_offset_steps,
+                          plan.eval.eval_budget), (42, 50, 25, 50))
